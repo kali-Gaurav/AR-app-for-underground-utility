@@ -1,0 +1,290 @@
+# Unity generated files
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+
+# Unity3D generated meta files
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Unity3D Generated File On Crash Reports
+sysinfo.txt
+
+# Builds
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Crashlytics generated file
+crashlytics-build.properties
+
+# Packed Assets
+*.unity3d.resS
+*.resource
+
+# Compiled Dynamic libraries
+*.dll
+*.so
+*.dylib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Xcode
+*.xcodeproj
+*.xcworkspace
+*.xcscheme
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcuserstate
+
+# Android
+*.keystore
+*.jks
+*.cer
+*.p12
+*.pem
+*.key
+*.keychain
+
+# iOS
+*.ipa
+*.provisionprofile
+*.mobileprovision
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Package Manager
+Packages/packages-lock.json
+Packages/manifest.json.meta
+
+# Burst
+BurstDebugInformation_DoNotShip/
+
+# User Settings
+UserSettings/
+
+# Logs
+Logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Unity Test Framework
+TestResults/
+
+# Unity Collaborate
+Unity Collaborate/
+
+# Unity Hub
+Unity Hub/
+
+# Unity Analytics
+Unity Analytics/
+
+# Unity Ads
+Unity Ads/
+
+# Unity IAP
+Unity IAP/
+
+# Unity Purchasing
+Unity Purchasing/
+
+# Unity Services
+Unity Services/
+
+# Unity Cloud Build
+Unity Cloud Build/
+
+# Unity Performance Reporting
+Unity Performance Reporting/
+
+# Unity Remote Config
+Unity Remote Config/
+
+# Unity Addressables
+Unity Addressables/
+
+# Unity Localization
+Unity Localization/
+
+# Unity Cinemachine
+Unity Cinemachine/
+
+# Unity Input System
+Unity Input System/
+
+# Unity TextMesh Pro
+Unity TextMesh Pro/
+
+# Unity Timeline
+Unity Timeline/
+
+# Unity Visual Scripting
+Unity Visual Scripting/
+
+# Unity XR
+Unity XR/
+
+# Unity XR Interaction Toolkit
+Unity XR Interaction Toolkit/
+
+# Unity XR Hands
+Unity XR Hands/
+
+# Unity XR AR Foundation
+Unity XR AR Foundation/
+
+# Unity XR ARCore
+Unity XR ARCore/
+
+# Unity XR ARKit
+Unity XR ARKit/
+
+# Unity XR OpenXR
+Unity XR OpenXR/
+
+# Unity XR Management
+Unity XR Management/
+
+# Unity XR Legacy Input Helpers
+Unity XR Legacy Input Helpers/
+
+# Unity XR Core Utils
+Unity XR Core Utils/
+
+# Unity Render Pipelines
+Unity Render Pipelines/
+
+# Unity Shader Graph
+Unity Shader Graph/
+
+# Unity Burst
+Unity Burst/
+
+# Unity Collections
+Unity Collections/
+
+# Unity Mathematics
+Unity Mathematics/
+
+# Unity Test Framework
+Unity Test Framework/
+
+# Unity Searcher
+Unity Searcher/
+
+# Unity Editor Coroutines
+Unity Editor Coroutines/
+
+# Unity NuGet Mono Cecil
+Unity NuGet Mono Cecil/
+
+# Unity Rendering Light Transport
+Unity Rendering Light Transport/
+
+# Unity Test Framework Performance
+Unity Test Framework Performance/
+
+# Unity AI Navigation
+Unity AI Navigation/
+
+# Unity Collaborate Proxy
+Unity Collaborate Proxy/
+
+# Unity Input System
+Unity Input System/
+
+# Unity Multiplayer Center
+Unity Multiplayer Center/
+
+# Unity UGUI
+Unity UGUI/
+
+# Unity Timeline
+Unity Timeline/
+
+# Unity Visual Scripting
+Unity Visual Scripting/
+
+# Unity XR Hands Samples
+Unity XR Hands Samples/
+
+# Unity XR Interaction Toolkit Samples
+Unity XR Interaction Toolkit Samples/
+
+# Unity XR Spatial Keyboard Samples
+Unity XR Spatial Keyboard Samples/
+
+# Unity XR Starter Assets Samples
+Unity XR Starter Assets Samples/
+
+# Unity XR Device Simulator Samples
+Unity XR Device Simulator Samples/
+
+# Unity XR Hands Samples Visualizer
+Unity XR Hands Samples Visualizer/
+
+# Unity XR Interaction Toolkit Samples Hands
+Unity XR Interaction Toolkit Samples Hands/
+
+# Unity XR Interaction Toolkit Samples Spatial Keyboard
+Unity XR Interaction Toolkit Samples Spatial Keyboard/
+
+# Unity XR Interaction Toolkit Samples Starter Assets
+Unity XR Interaction Toolkit Samples Starter Assets/
+
+# Unity XR Interaction Toolkit Samples Device Simulator
+Unity XR Interaction Toolkit Samples Device Simulator/
+
+# MikeNspired XR Hand Poser
+MikeNspired XR Hand Poser/
+
+# BTPFinal
+BTPFinal/
+
+# .utmp
+.utmp/
+
+# unity_resolve.log
+unity_resolve.log
