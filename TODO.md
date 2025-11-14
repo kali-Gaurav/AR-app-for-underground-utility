@@ -1,10 +1,5 @@
-# TODO: Resolve Issues in AlignmentManager and UTMConverter
-
-## Tasks
-- [x] Fix UTMConverter.cs: Negate latitude for southern hemisphere in ToLatLon method
-- [x] Verify the fix by checking the conversion logic
-- [x] Create Assets/Plugins/Android directory
-- [x] Copy mainTemplate.gradle to Assets/Plugins/Android
-- [x] Create test script for UTMConverter southern hemisphere fix
-- [x] Add Cesium for Unity package to manifest.json
-- [ ] Resolve Cesium dependency for Geospatial Creator feature (packages not found in Unity registry)
+- [x] Edit GeospatialPlacer.cs to incorporate GeospatialPose heading for proper alignment
+- [x] Add logging for horizontal, vertical, and heading accuracy
+- [x] Fix CoordinateConverter.cs namespace issues by adding NuGet packages and correcting API usage
+- [x] Enhanced GeospatialAligner.cs to support UTM coordinates from FLX100 high-accuracy GNSS receivers
+- [ ] Test the improved placement in AR environment
