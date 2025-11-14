@@ -9,23 +9,18 @@ using System.Threading;
 
 /// <summary>
 /// Represents a single alignment point with geospatial coordinates and local model position.
+/// Prioritizes UTM coordinates from FLX100 GNSS receivers.
 /// </summary>
 [System.Serializable]
 public class AlignmentPoint
 {
-    [Tooltip("The real-world latitude for this alignment point.")]
-    public double Latitude;
-
-    [Tooltip("The real-world longitude for this alignment point.")]
-    public double Longitude;
-
-    [Tooltip("The UTM Easting coordinate for this alignment point.")]
+    [Tooltip("The UTM Easting coordinate for this alignment point (from FLX100 GNSS).")]
     public double Easting;
 
-    [Tooltip("The UTM Northing coordinate for this alignment point.")]
+    [Tooltip("The UTM Northing coordinate for this alignment point (from FLX100 GNSS).")]
     public double Northing;
 
-    [Tooltip("The UTM Height/Elevation for this alignment point.")]
+    [Tooltip("The UTM Height/Elevation for this alignment point (from FLX100 GNSS).")]
     public double Height;
 
     [Tooltip("The UTM zone number (e.g., 43 for India).")]
@@ -38,16 +33,44 @@ public class AlignmentPoint
     public Vector3 LocalPosition;
 
     /// <summary>
-    /// Converts UTM coordinates to Lat/Long if UTM data is available.
+    /// Gets the latitude, computed from UTM coordinates if available.
     /// </summary>
-    public void ConvertUtmToLatLong()
+    public double Latitude
     {
-        if (Easting != 0 && Northing != 0)
+        get
         {
-            var result = CoordinateConverter.ConvertUtmToWgs84(Easting, Northing, UtmZone, IsNorthernHemisphere);
-            Latitude = result.Latitude;
-            Longitude = result.Longitude;
+            if (Easting != 0 && Northing != 0)
+            {
+                var result = CoordinateConverter.ConvertUtmToWgs84(Easting, Northing, UtmZone, IsNorthernHemisphere);
+                return result.Latitude;
+            }
+            return 0; // Default value when no UTM data
         }
+    }
+
+    /// <summary>
+    /// Gets the longitude, computed from UTM coordinates if available.
+    /// </summary>
+    public double Longitude
+    {
+        get
+        {
+            if (Easting != 0 && Northing != 0)
+            {
+                var result = CoordinateConverter.ConvertUtmToWgs84(Easting, Northing, UtmZone, IsNorthernHemisphere);
+                return result.Longitude;
+            }
+            return 0; // Default value when no UTM data
+        }
+    }
+
+    /// <summary>
+    /// Validates that UTM coordinates are properly set.
+    /// </summary>
+    /// <returns>True if UTM coordinates are valid for conversion.</returns>
+    public bool HasValidUtmCoordinates()
+    {
+        return Easting != 0 && Northing != 0;
     }
 }
 
@@ -97,10 +120,14 @@ public class AlignmentPoint
             enabled = false;
         }
 
-        // Convert UTM coordinates to Lat/Long for all alignment points
+        // Validate that all alignment points have valid UTM coordinates
         foreach (var point in alignmentPoints)
         {
-            point.ConvertUtmToLatLong();
+            if (!point.HasValidUtmCoordinates())
+            {
+                UpdateStatus("Warning: Some alignment points missing UTM coordinates. Using default values.");
+                break;
+            }
         }
 
         // Try to load and resolve saved anchors on startup
