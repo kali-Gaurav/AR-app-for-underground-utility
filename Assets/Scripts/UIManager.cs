@@ -16,8 +16,8 @@ public class UIManager : MonoBehaviour
     [Tooltip("Text field to show the number of captured control points.")]
     public TextMeshProUGUI capturedPointsText;
 
-    [Tooltip("Text field to show the RTK fix status (e.g., 'RTK Fix: Acquired').")]
-    public TextMeshProUGUI rtkFixStatusText;
+    [Tooltip("Text field to show the location provider status (e.g., 'Provider: RTK Fixed').")]
+    public TextMeshProUGUI providerStatusText;
 
     [Tooltip("Text field to show the current GNSS accuracy in meters.")]
     public TextMeshProUGUI accuracyText;
@@ -47,6 +47,8 @@ public class UIManager : MonoBehaviour
 
     [Tooltip("The button to re-run the alignment calculation. Appears only after a successful alignment.")]
     public GameObject recalibrateButton;
+
+
 
     private void OnEnable()
     {
@@ -82,6 +84,8 @@ public class UIManager : MonoBehaviour
             if (currentPhaseText != null) currentPhaseText.text = "Status: Initializing...";
             Debug.LogWarning("UIManager: RTKAlignmentMonitor not found on Start. Waiting for it to initialize.");
         }
+
+
     }
 
     /// <summary>
@@ -155,13 +159,14 @@ public class UIManager : MonoBehaviour
             capturedPointsText.text = $"Points: {status.CapturedPoints}";
         }
 
-        // Update RTK Fix Status
-        if (rtkFixStatusText != null)
+        // Update Provider Status
+        if (providerStatusText != null)
         {
-            string fixStatus = status.RTKFixAcquired ? "Acquired" : "Not Acquired";
-            rtkFixStatusText.text = $"RTK Fix: {fixStatus}";
+            string currentProviderName = LocationProviderManager.Instance?.CurrentProviderName ?? "None";
+            string providerStatus = status.RTKFixAcquired ? "RTK Fixed" : "GPS";
+            providerStatusText.text = $"Provider: {currentProviderName} ({providerStatus})";
             // Optionally change color based on status
-            rtkFixStatusText.color = status.RTKFixAcquired ? Color.green : Color.yellow;
+            providerStatusText.color = status.RTKFixAcquired ? Color.green : Color.yellow;
         }
 
         // Update Accuracy
@@ -278,4 +283,6 @@ public class UIManager : MonoBehaviour
         if (AppManager.Instance != null)
             AppManager.Instance.Recalibrate();
     }
+
+
 }

@@ -111,6 +111,7 @@ public class AlignmentPoint
     private bool _isSavingAnchors = false;
     private readonly string _anchorIdsKey = "GeospatialAligner_AnchorIds";
     private float _lastUpdateTime = 0f;
+    private GameObject _instantiatedModel;
 
     private void Start()
     {
@@ -256,8 +257,8 @@ public class AlignmentPoint
         Vector3 finalPosition = worldP0 - positionOffset;
 
         // --- Apply Transformation ---
-        GameObject modelInstance = Instantiate(modelPrefab, finalPosition, finalRotation);
-        modelInstance.transform.localScale = finalScale;
+        _instantiatedModel = Instantiate(modelPrefab, finalPosition, finalRotation);
+        _instantiatedModel.transform.localScale = finalScale;
 
         UpdateStatus("Model aligned successfully!");
 
@@ -403,19 +404,119 @@ public class AlignmentPoint
 
     /// <summary>
     /// Processes live coordinate updates from FLX100 GNSS receiver.
-    /// This method would be called periodically to update alignment points with new coordinates.
+    /// Updates alignment points and triggers realignment if necessary.
     /// </summary>
     private void ProcessLiveCoordinateUpdates()
     {
-        // TODO: Implement live coordinate updates from FLX100
-        // This would typically involve:
-        // 1. Receiving updated UTM coordinates from the GNSS receiver
-        // 2. Converting them to Lat/Long if necessary
-        // 3. Updating the alignment points
-        // 4. Potentially re-aligning the model if coordinates have changed significantly
+        if (!enableLiveUpdates) return;
 
         UpdateStatus("Processing live coordinate updates...");
-        // Placeholder implementation - in real implementation, this would integrate with GNSS receiver
+
+        // In a real implementation, this would receive data from the LiveDataStreamer
+        // For now, we'll simulate receiving updated coordinates
+
+        // Check if coordinates have changed significantly enough to warrant realignment
+        bool needsRealignment = CheckIfRealignmentNeeded();
+
+        if (needsRealignment && _isAligned)
+        {
+            UpdateStatus("Significant coordinate change detected. Re-aligning model...");
+            StartCoroutine(RealignModelWithLiveData());
+        }
+        else
+        {
+            UpdateStatus("Live coordinates updated - no realignment needed");
+        }
+    }
+
+    /// <summary>
+    /// Checks if the live coordinate changes require model realignment.
+    /// </summary>
+    private bool CheckIfRealignmentNeeded()
+    {
+        // This is a simplified check - in practice, you'd compare the new coordinates
+        // with the original survey points and determine if the change exceeds a threshold
+
+        // Placeholder logic - implement actual coordinate comparison
+        return false; // For now, don't trigger realignment
+    }
+
+    /// <summary>
+    /// Realigns the model using updated live coordinate data.
+    /// </summary>
+    private System.Collections.IEnumerator RealignModelWithLiveData()
+    {
+        UpdateStatus("Re-aligning model with live data...");
+
+        // 1. Update alignment points with new coordinates
+        // This would involve getting the latest data from LiveDataStreamer
+
+        // 2. Clear existing anchors
+        foreach (var anchor in _spawnedAnchors)
+        {
+            if (anchor != null)
+            {
+                Destroy(anchor.gameObject);
+            }
+        }
+        _spawnedAnchors.Clear();
+
+        // 3. Wait for geospatial services to be ready again
+        yield return new WaitUntil(() => earthManager.EarthTrackingState == TrackingState.Tracking);
+
+        // 4. Create new anchors with updated coordinates
+        CreateGeospatialAnchors();
+
+        // 5. Wait for anchors to track
+        yield return new WaitUntil(() => AreAllAnchorsTracking());
+
+        // 6. Perform realignment
+        AlignModel();
+
+        UpdateStatus("Model re-aligned with live coordinate data");
+    }
+
+    /// <summary>
+    /// Public method to reset the alignment system.
+    /// Clears saved data, destroys instantiated model, and resets state for fresh alignment.
+    /// </summary>
+    public void ResetAlignment()
+    {
+        UpdateStatus("Resetting alignment system...");
+
+        // 1. Clear saved anchor IDs
+        if (PlayerPrefs.HasKey(_anchorIdsKey))
+        {
+            PlayerPrefs.DeleteKey(_anchorIdsKey);
+            PlayerPrefs.Save();
+        }
+
+        // 2. Destroy the instantiated model if it exists
+        if (_instantiatedModel != null)
+        {
+            Destroy(_instantiatedModel);
+            _instantiatedModel = null;
+        }
+
+        // 3. Destroy all spawned anchors
+        foreach (var anchor in _spawnedAnchors)
+        {
+            if (anchor != null)
+            {
+                Destroy(anchor.gameObject);
+            }
+        }
+        _spawnedAnchors.Clear();
+
+        // 4. Reset state variables
+        _isAligned = false;
+        _isSavingAnchors = false;
+        _lastUpdateTime = 0f;
+
+        // 5. Re-enable the script if it was disabled
+        enabled = true;
+
+        UpdateStatus("Alignment system reset. Ready for new alignment.");
     }
     #endregion
 }

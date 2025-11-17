@@ -39,6 +39,14 @@ public class AppManager : MonoBehaviour
     /// </summary>
     public bool IsMovementLocked { get; set; } = false;
 
+    [Header("Connection Settings")]
+    [Tooltip("Time in seconds to wait for an RTK fix before timing out.")]
+    [SerializeField]
+    private float _connectionTimeout = 30.0f;
+
+    // To keep track of the running timeout coroutine
+    private Coroutine _connectionTimeoutCoroutine;
+
     private bool m_HasAlignedOnce = false;
 
     /// <summary>
@@ -77,49 +85,71 @@ public class AppManager : MonoBehaviour
         Debug.Log("Entering High Accuracy Mode...");
         CurrentState = AppState.Connecting;
 
-        // Start connecting to the GNSS/RTK device.
-        var gnss = GNSS_RTK_Interface.Instance;
-        if (gnss == null)
+        // Use the location provider manager to select the best available provider
+        var providerManager = LocationProviderManager.Instance;
+        if (providerManager == null)
         {
-            Debug.LogError("GNSS_RTK_Interface not found in scene!");
+            Debug.LogError("LocationProviderManager not found in scene!");
             CurrentState = AppState.Idle;
             return;
         }
 
-        if (!gnss.useSimulation)
-        {
-            gnss.AttemptRTKConnection();
-        }
+        // --- NEW: Start a timeout for the connection attempt ---
+        _connectionTimeoutCoroutine = StartCoroutine(ConnectionTimeoutRoutine());
 
-        // Subscribe to the fix status. Once we have a fix, we can start capturing points.
-        GNSS_RTK_Interface.Instance.OnRTKFixStatusChanged += OnFixStatusChangedForCapture;
+        // Subscribe to provider changes and location updates
+        providerManager.OnProviderChanged += OnProviderChanged;
+        providerManager.OnLocationUpdate += OnLocationUpdateForCapture;
     }
 
     /// <summary>
-    /// Called when the RTK fix status changes. If a fix is acquired, moves to the PointCapture state.
+    /// Called when the provider changes. Updates status and transitions to PointCapture when ready.
     /// </summary>
-    private void OnFixStatusChangedForCapture(bool hasFix)
+    private void OnProviderChanged(ILocationProvider provider)
     {
-        if (hasFix && CurrentState == AppState.Connecting)
+        Debug.Log($"Provider changed to: {provider.ProviderName}");
+
+        if (CurrentState == AppState.Connecting && provider.CurrentState == ProviderState.Active)
         {
-            Debug.Log("RTK Fix acquired. Ready for point capture.");
+            Debug.Log("Location provider active. Ready for point capture.");
+
+            // --- NEW: Stop the timeout since we have an active provider ---
+            if (_connectionTimeoutCoroutine != null)
+            {
+                StopCoroutine(_connectionTimeoutCoroutine);
+                _connectionTimeoutCoroutine = null;
+            }
+
             CurrentState = AppState.PointCapture;
         }
-
-        // Always unsubscribe to prevent multiple calls
-        if (GNSS_RTK_Interface.Instance != null)
-            GNSS_RTK_Interface.Instance.OnRTKFixStatusChanged -= OnFixStatusChangedForCapture;
     }
 
     /// <summary>
-    /// Called by the 'Capture Point' UI button. Assigns the current RTK position
+    /// Called when location updates are received during capture phase.
+    /// </summary>
+    private void OnLocationUpdateForCapture(GeoCoordinate coordinate)
+    {
+        // Could use this for additional validation or logging
+        Debug.Log($"Location update during capture: {coordinate.Source} - Accuracy: {coordinate.Accuracy}m");
+    }
+
+    /// <summary>
+    /// Called by the 'Capture Point' UI button. Assigns the current location from the active provider
     /// to the next available ControlPoint.
     /// </summary>
     public void CaptureControlPoint()
     {
-        if (CurrentState != AppState.PointCapture || !GNSS_RTK_Interface.Instance.HasRTKFix)
+        if (CurrentState != AppState.PointCapture)
         {
-            Debug.LogWarning("Cannot capture point. Not in PointCapture state or no RTK fix.");
+            Debug.LogWarning("Cannot capture point. Not in PointCapture state.");
+            return;
+        }
+
+        var providerManager = LocationProviderManager.Instance;
+        if (providerManager == null || providerManager.CurrentProvider == null ||
+            providerManager.CurrentProvider.CurrentState != ProviderState.Active)
+        {
+            Debug.LogWarning("Cannot capture point. No active location provider.");
             return;
         }
 
@@ -133,10 +163,11 @@ public class AppManager : MonoBehaviour
             return;
         }
 
-        // Get current high-accuracy pose and assign it.
-        // The GNSS interface will now correctly assign either UTM or Lat/Lon data.
+        // Get current location from the active provider and assign it.
+        // For now, we'll use the GNSS interface for backward compatibility,
+        // but this should be updated to use the provider manager directly.
         GNSS_RTK_Interface.Instance.CaptureCurrentPoseToControlPoint(nextPoint);
-        
+
         // Log the captured pose. We need to check if it was captured as UTM or Lat/Lon.
         if (nextPoint.inputSystem == ControlPoint.CoordinateSystem.UTM)
         {
@@ -164,7 +195,7 @@ public class AppManager : MonoBehaviour
     public void LoadAndAlign()
     {
         // Allow alignment from Idle (for pre-loaded points) or after capturing points.
-        if (CurrentState != AppState.PointCapture) return;
+        if (CurrentState != AppState.Idle && CurrentState != AppState.PointCapture) return;
         
         Debug.Log("Attempting alignment with available control point data.");
         AlignModel();
@@ -227,13 +258,19 @@ public class AppManager : MonoBehaviour
 
         Debug.Log("Cancelling connection/capture and returning to Idle state.");
 
-        var gnss = GNSS_RTK_Interface.Instance;
-        if (gnss != null)
+        var providerManager = LocationProviderManager.Instance;
+        if (providerManager != null)
         {
-            // Unsubscribe from the event we were listening to, to prevent it from firing later.
-            gnss.OnRTKFixStatusChanged -= OnFixStatusChangedForCapture;
-            // Tell the device to stop trying to connect.
-            gnss.DisconnectFromDevice();
+            // Unsubscribe from provider events
+            providerManager.OnProviderChanged -= OnProviderChanged;
+            providerManager.OnLocationUpdate -= OnLocationUpdateForCapture;
+        }
+
+        // --- NEW: Ensure any running timeout is stopped ---
+        if (_connectionTimeoutCoroutine != null)
+        {
+            StopCoroutine(_connectionTimeoutCoroutine);
+            _connectionTimeoutCoroutine = null;
         }
 
         // --- NEW: Disable live correction when we cancel ---
@@ -249,5 +286,22 @@ public class AppManager : MonoBehaviour
     public AppState GetCurrentState()
     {
         return CurrentState;
+    }
+
+    /// <summary>
+    /// A coroutine that waits for a specified duration. If the app is still
+    /// in the Connecting state after the timeout, it cancels the operation.
+    /// </summary>
+    private IEnumerator ConnectionTimeoutRoutine()
+    {
+        yield return new WaitForSeconds(_connectionTimeout);
+
+        // If we are still trying to connect after the timeout period...
+        if (CurrentState == AppState.Connecting)
+        {
+            Debug.LogError($"Connection timed out after {_connectionTimeout} seconds. No RTK fix acquired.");
+            // Here you would typically show a UI message to the user.
+            GoBackToIdle(); // Reset the app state.
+        }
     }
 }

@@ -73,9 +73,15 @@ public static class KabschSolver
                 refVar += refCentered[i].sqrMagnitude;
             }
 
-            // The scale is the ratio of the standard deviations, adjusted by the trace of the SVD
-            var traceS = S.x + S.y + S.z;
-            scale = traceS / inVar;
+            if (inVar > 1e-6)
+            {
+                // The optimal scale is the ratio of the root-mean-square deviations of the point sets.
+                scale = (float)System.Math.Sqrt(refVar / inVar);
+            }
+            else
+            {
+                scale = 1.0f; // Avoid division by zero if input points are all at the centroid
+            }
         }
 
         // 7. Calculate translation

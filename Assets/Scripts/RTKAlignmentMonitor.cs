@@ -2,6 +2,8 @@
 using UnityEngine;
 using System;
 using System.Linq;
+using AssetManager;
+using System.Collections.Generic; // Added to support potential generic types
 
 public class RTKAlignmentMonitor : MonoBehaviour
 {
@@ -54,26 +56,26 @@ public class RTKAlignmentMonitor : MonoBehaviour
         {
             AppManager.Instance.OnAlignmentComplete -= HandleAlignmentComplete;
         }
-        if (GNSS_RTK_Interface.Instance != null)
+        if (LocationProviderManager.Instance != null)
         {
-            GNSS_RTK_Interface.Instance.OnRTKFixStatusChanged -= HandleRTKFixChanged;
-            GNSS_RTK_Interface.Instance.OnPositionUpdate -= HandlePositionUpdate;
+            LocationProviderManager.Instance.OnProviderChanged -= HandleProviderChanged;
+            LocationProviderManager.Instance.OnLocationUpdate -= HandleLocationUpdate;
         }
     }
 
     private void SubscribeToEvents()
     {
         if (AppManager.Instance != null)
-        if (AppManager.Instance != null)
         {
             AppManager.Instance.OnAlignmentComplete += HandleAlignmentComplete;
         }
+        if (LocationProviderManager.Instance != null)
         {
             // Remove first to prevent double-subscription
-            GNSS_RTK_Interface.Instance.OnRTKFixStatusChanged -= HandleRTKFixChanged;
-            GNSS_RTK_Interface.Instance.OnRTKFixStatusChanged += HandleRTKFixChanged;
-            GNSS_RTK_Interface.Instance.OnPositionUpdate -= HandlePositionUpdate;
-            GNSS_RTK_Interface.Instance.OnPositionUpdate += HandlePositionUpdate;
+            LocationProviderManager.Instance.OnProviderChanged -= HandleProviderChanged;
+            LocationProviderManager.Instance.OnProviderChanged += HandleProviderChanged;
+            LocationProviderManager.Instance.OnLocationUpdate -= HandleLocationUpdate;
+            LocationProviderManager.Instance.OnLocationUpdate += HandleLocationUpdate;
         }
     }
 
@@ -131,8 +133,14 @@ public class RTKAlignmentMonitor : MonoBehaviour
         UpdateAlignmentStatus();
     }
 
-    private void HandlePositionUpdate(HighAccuracyPose pose)
+    private void HandleLocationUpdate(GeoCoordinate coordinate)
     {
+        UpdateAlignmentStatus();
+    }
+
+    private void HandleProviderChanged(ILocationProvider provider)
+    {
+        // Update the UI status whenever the location provider changes.
         UpdateAlignmentStatus();
     }
 

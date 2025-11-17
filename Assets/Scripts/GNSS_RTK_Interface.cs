@@ -3,6 +3,9 @@
 using UnityEngine;
 using System;
 using System.Globalization;
+using System.Collections.Concurrent;
+using System.Threading;
+
 
 /// <summary>
 /// Custom attribute to make a field read-only in the Unity Inspector.
@@ -84,6 +87,12 @@ public class GNSS_RTK_Interface : MonoBehaviour
 
     private bool _isConnecting = false;
 
+    // --- NEW: Thread-safe queues and worker thread for background parsing ---
+    private ConcurrentQueue<string> _nmeaQueue = new ConcurrentQueue<string>();
+    private ConcurrentQueue<HighAccuracyPose> _poseQueue = new ConcurrentQueue<HighAccuracyPose>();
+    private Thread? _parsingThread;
+    private bool _stopParsingThread = false;
+
     /// <summary>
     /// Event fired when the RTK fix status changes (e.g., from no fix to fixed).
     /// The boolean parameter is true if there is an RTK fix, false otherwise.
@@ -131,6 +140,10 @@ public class GNSS_RTK_Interface : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        // --- NEW: Start the background parsing thread ---
+        _parsingThread = new Thread(ParseNmeaQueue);
+        _parsingThread.Start();
     }
 
     private void Start()
@@ -167,6 +180,9 @@ public class GNSS_RTK_Interface : MonoBehaviour
     private void Update()
     {
 #if !UNITY_EDITOR
+        // --- NEW: Process poses parsed by the background thread ---
+        ProcessPoseQueue();
+
         if (useSimulation)
         {
             return;
@@ -243,6 +259,10 @@ public class GNSS_RTK_Interface : MonoBehaviour
         {
             _rtkDevice.Disconnect();
         }
+
+        // --- NEW: Stop the background thread ---
+        _stopParsingThread = true;
+        _parsingThread?.Join(); // Wait for the thread to finish
     }
     
     /// <summary>
@@ -327,6 +347,37 @@ public class GNSS_RTK_Interface : MonoBehaviour
     /// <param name="data">A string containing one or more NMEA sentences.</param>
     public void OnNmeaDataReceived(string data)
     {
+        // --- NEW: Instead of parsing here, just add data to the queue for the background thread. ---
+        if (!string.IsNullOrEmpty(data))
+        {
+            _nmeaQueue.Enqueue(data);
+        }
+    }
+
+    /// <summary>
+    /// This method runs on a background thread, continuously processing the NMEA queue.
+    /// </summary>
+    private void ParseNmeaQueue()
+    {
+        while (!_stopParsingThread)
+        {
+            if (_nmeaQueue.TryDequeue(out string data))
+            {
+                ParseNmeaChunk(data);
+            }
+            else
+            {
+                // Sleep briefly when the queue is empty to avoid busy-waiting
+                Thread.Sleep(10);
+            }
+        }
+    }
+
+    /// <summary>
+    /// The actual parsing logic, now called from the background thread.
+    /// </summary>
+    private void ParseNmeaChunk(string data)
+    {
         // NMEA data can contain multiple sentences in one chunk.
         string[] lines = data.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
         foreach (string line in lines)
@@ -336,10 +387,8 @@ public class GNSS_RTK_Interface : MonoBehaviour
             {
                 ParseGgaSentence_Enhanced(line);
             }
-            // --- NEW: Check for our hypothetical UTM sentence ---
             else if (line.Length > 6 && line.StartsWith("$") && line.Substring(1, 5).Equals("PGRTM", StringComparison.Ordinal))
             {
-                // This is a new method we will create
                 ParseUtmSentence(line);
             }
         }
@@ -366,6 +415,13 @@ public class GNSS_RTK_Interface : MonoBehaviour
             float hdop = float.Parse(parts[8], CultureInfo.InvariantCulture);
             
             // Validate data quality
+            // --- NEW: Add validation for coordinate range ---
+            if (!IsValidCoordinate(parts[2], parts[4]))
+            {
+                Debug.LogWarning($"GNSS: Invalid coordinates received: Lat '{parts[2]}', Lon '{parts[4]}'");
+                return;
+            }
+
             var validation = ValidateGpsData(fixQuality, satCount, hdop);
             if (!validation.IsValid)
             {
@@ -395,11 +451,9 @@ public class GNSS_RTK_Interface : MonoBehaviour
                 if (!double.TryParse(parts[9], NumberStyles.Float, CultureInfo.InvariantCulture, out newPose.Altitude))
                     newPose.Altitude = 0;
 
-                CurrentPose = newPose;
-                _lastSuccessfulReadTime = Time.time;
-                OnPositionUpdate?.Invoke(newPose);
-                
                 LastSentenceType = NmeaSentenceType.GGA;
+                _poseQueue.Enqueue(newPose); // Enqueue the result for the main thread
+
                 Debug.Log($"RTK Update: Lat={CurrentPose.Latitude:F8}, Lon={CurrentPose.Longitude:F8}, " +
                          $"Alt={CurrentPose.Altitude:F2}m, Sats={satCount}, HDOP={hdop:F2}, Fix={fixQuality}");
             }
@@ -440,11 +494,9 @@ public class GNSS_RTK_Interface : MonoBehaviour
             // We will use the Longitude and Latitude fields of HighAccuracyPose to store Easting and Northing.
             // This avoids changing the struct and allows the rest of the system to handle it,
             // as long as we are consistent.
-            CurrentPose = newPose;
-            _lastSuccessfulReadTime = Time.time;
-            OnPositionUpdate?.Invoke(newPose);
             LastSentenceType = NmeaSentenceType.PGRTM;
-
+            _poseQueue.Enqueue(newPose); // Enqueue the result for the main thread
+            
             Debug.Log($"UTM Update: E={CurrentPose.Longitude:F4}, N={CurrentPose.Latitude:F4}, " +
                       $"Alt={CurrentPose.Altitude:F2}m, Sats={newPose.SatelliteCount}, HDOP={newPose.HorizontalAccuracy:F2}, Fix={newPose.FixQuality}");
         }
@@ -454,6 +506,24 @@ public class GNSS_RTK_Interface : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// This method runs on the main thread (via Update) to process parsed poses.
+    /// </summary>
+    private void ProcessPoseQueue()
+    {
+        while (_poseQueue.TryDequeue(out HighAccuracyPose newPose))
+        {
+            CurrentPose = newPose;
+            _lastSuccessfulReadTime = Time.time;
+            OnPositionUpdate?.Invoke(newPose);
+        }
+    }
+
+    private bool IsValidCoordinate(string lat, string lon)
+    {
+        // A simple check to filter out empty or obviously invalid "0" coordinates.
+        return !string.IsNullOrEmpty(lat) && !string.IsNullOrEmpty(lon) && lat[0] != '0' && lon[0] != '0';
+    }
 
     private NmeaValidationResult ValidateGpsData(int fixQuality, int satCount, float hdop)
     {

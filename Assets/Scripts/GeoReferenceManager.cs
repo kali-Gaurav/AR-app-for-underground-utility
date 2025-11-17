@@ -145,6 +145,30 @@ namespace AssetManager
 
             return new Vector3d(east, north, up);
         }
+        /// <summary>
+        /// Converts WGS84 coordinates to UTM Easting and Northing.
+        /// This is a simplified conversion and assumes a single UTM zone for the local area.
+        /// It is primarily for normalizing points relative to a UTM origin.
+        /// </summary>
+        /// <returns>A tuple containing (Easting, Northing).</returns>
+        public (double Easting, double Northing) Wgs84ToUtm(double latitude, double longitude)
+        {
+            if (!_isUtmReference)
+            {
+                Debug.LogWarning("GeoReferenceManager: Wgs84ToUtm called without a UTM reference. Result may be inaccurate if point is far from origin.");
+            }
+
+            Wgs84ToEcef(latitude, longitude, _refAlt, out double x, out double y, out double z);
+
+            double dx = x - _refX;
+            double dy = y - _refY;
+
+            // This is a simplified local tangent plane projection, which is sufficient for normalization.
+            double easting = _refEasting + dy;
+            double northing = _refNorthing + dx;
+
+            return (easting, northing);
+        }
 
         private void Wgs84ToEcef(double lat, double lon, double alt, out double x, out double y, out double z)
         {
