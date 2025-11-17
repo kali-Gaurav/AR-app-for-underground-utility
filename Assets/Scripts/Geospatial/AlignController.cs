@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
+using Unity.Mathematics;
 
 // All new scripts should be in the GeospatialTesting folder.
 namespace GeospatialTesting
@@ -39,37 +40,32 @@ namespace GeospatialTesting
         [Tooltip("The UTM height/elevation for this survey point.")]
         public double utmHeight;
 
-        /// <summary>
-        /// Gets the latitude, computed from UTM coordinates if lat/long are not set.
-        /// </summary>
+        private double _cachedLatitude;
+        private double _cachedLongitude;
+
+        public void CacheWgs84()
+        {
+            if (easting != 0 && northing != 0)
+            {
+                (_cachedLatitude, _cachedLongitude) = CoordinateConverter.ConvertUtmToWgs84(easting, northing, utmZone, isNorthernHemisphere);
+            }
+            else
+            {
+                _cachedLatitude = latitude;
+                _cachedLongitude = longitude;
+            }
+        }
+
         public double GetLatitude()
         {
-            if (latitude != 0) return latitude;
-            if (easting != 0 && northing != 0)
-            {
-                var (lat, _) = CoordinateConverter.ConvertUtmToWgs84(easting, northing, utmZone, isNorthernHemisphere);
-                return lat;
-            }
-            return 0;
+            return _cachedLatitude;
         }
 
-        /// <summary>
-        /// Gets the longitude, computed from UTM coordinates if lat/long are not set.
-        /// </summary>
         public double GetLongitude()
         {
-            if (longitude != 0) return longitude;
-            if (easting != 0 && northing != 0)
-            {
-                var (_, lon) = CoordinateConverter.ConvertUtmToWgs84(easting, northing, utmZone, isNorthernHemisphere);
-                return lon;
-            }
-            return 0;
+            return _cachedLongitude;
         }
 
-        /// <summary>
-        /// Gets the altitude, using UTM height if WGS84 altitude is not set.
-        /// </summary>
         public double GetAltitude()
         {
             return altitude != 0 ? altitude : utmHeight;
@@ -126,6 +122,8 @@ namespace GeospatialTesting
 
         private void Start()
         {
+            MessageBus.Subscribe<GameStateChanged>(OnGameStateChanged);
+
             // Initial validation checks - make this optional for tap-to-place flow
             if (modelSurveyPoints == null || realWorldSurveyPoints == null ||
                 modelSurveyPoints.Count == 0 || realWorldSurveyPoints.Count == 0)
@@ -142,6 +140,13 @@ namespace GeospatialTesting
                 // Don't disable - allow partial configuration
             }
 
+            for (int i = 0; i < realWorldSurveyPoints.Count; i++)
+            {
+                var point = realWorldSurveyPoints[i];
+                point.CacheWgs84();
+                realWorldSurveyPoints[i] = point;
+            }
+
             if (alignButton != null)
             {
                 alignButton.onClick.AddListener(OnAlignButtonPressed);
@@ -154,13 +159,25 @@ namespace GeospatialTesting
             }
 
             // Subscribe to live data events
+            MessageBus.Subscribe<LiveDataUpdate>(OnLiveDataUpdate);
             if (liveDataStreamer != null)
             {
-                liveDataStreamer.OnCoordinateUpdate += OnLiveCoordinateUpdate;
                 liveDataStreamer.OnAccuracyThresholdChanged += OnAccuracyThresholdChanged;
             }
 
             UpdateStatus("Ready to start alignment. Ensure high-accuracy GPS is active.");
+        }
+
+        private void OnGameStateChanged(GameStateChanged message)
+        {
+            if (message.NewState == GameState.Alignment)
+            {
+                enabled = true;
+            }
+            else
+            {
+                enabled = false;
+            }
         }
 
         private void Update()
@@ -177,9 +194,10 @@ namespace GeospatialTesting
         private void OnDestroy()
         {
             // Unsubscribe from events
+            MessageBus.Unsubscribe<GameStateChanged>(OnGameStateChanged);
+            MessageBus.Unsubscribe<LiveDataUpdate>(OnLiveDataUpdate);
             if (liveDataStreamer != null)
             {
-                liveDataStreamer.OnCoordinateUpdate -= OnLiveCoordinateUpdate;
                 liveDataStreamer.OnAccuracyThresholdChanged -= OnAccuracyThresholdChanged;
             }
         }
@@ -255,40 +273,25 @@ namespace GeospatialTesting
             UpdateStatus("All anchors placed. Calculating model transformation...");
 
             // Get the positions of the three virtual points in the model's local space
-            Vector3 p1_local = modelSurveyPoints[0].localPosition;
-            Vector3 p2_local = modelSurveyPoints[1].localPosition;
-            Vector3 p3_local = modelSurveyPoints[2].localPosition;
+            var localPoints = new List<Vector3>();
+            foreach (var point in modelSurveyPoints)
+            {
+                localPoints.Add(point.localPosition);
+            }
 
             // Get the world positions of the three newly created real-world anchors
-            Vector3 q1_world = _placedAnchors[0].transform.position;
-            Vector3 q2_world = _placedAnchors[1].transform.position;
-            Vector3 q3_world = _placedAnchors[2].transform.position;
+            var worldPoints = new List<Vector3>();
+            foreach (var anchor in _placedAnchors)
+            {
+                worldPoints.Add(anchor.transform.position);
+            }
 
-            // --- Calculate the transformation ---
-            // This is a simplified version of the Kabsch algorithm for 3 points.
+            // --- Calculate the transformation using Kabsch algorithm ---
+            var (rotation, translation) = Kabsch(localPoints, worldPoints);
 
-            // 1. Find the centroids of both point sets
-            Vector3 p_centroid = (p1_local + p2_local + p3_local) / 3.0f;
-            Vector3 q_centroid = (q1_world + q2_world + q3_world) / 3.0f;
-
-            // 2. Define two basis vectors for each coordinate system
-            Vector3 p_vec1 = (p1_local - p_centroid).normalized;
-            Vector3 p_vec2 = (p2_local - p_centroid).normalized;
-            Vector3 q_vec1 = (q1_world - q_centroid).normalized;
-            Vector3 q_vec2 = (q2_world - q_centroid).normalized;
-
-            // 3. Create rotation matrices (as Quaternions) for both systems
-            // This aligns the local model's coordinate system with the world anchor's coordinate system.
-            Quaternion p_rotation = Quaternion.LookRotation(Vector3.Cross(p_vec1, p_vec2), p_vec1);
-            Quaternion q_rotation = Quaternion.LookRotation(Vector3.Cross(q_vec1, q_vec2), q_vec1);
-
-            // 4. Calculate the final rotation and position for the model
-            // The final rotation aligns the model's orientation with the anchor's orientation.
-            modelToAlign.rotation = q_rotation * Quaternion.Inverse(p_rotation);
-
-            // The final position moves the model so its centroid aligns with the anchor's centroid,
-            // adjusted for the new rotation.
-            modelToAlign.position = q_centroid - modelToAlign.rotation * p_centroid;
+            // Apply the transformation to the model
+            modelToAlign.rotation = rotation;
+            modelToAlign.position = translation;
 
             // --- End of Calculation ---
 
@@ -303,11 +306,74 @@ namespace GeospatialTesting
             // Optional: Clean up the anchor GameObjects if they are not needed for visualization
             foreach (var anchor in _placedAnchors)
             {
-                 // You might want to keep them for debugging
-                 // Destroy(anchor.gameObject);
+                // You might want to keep them for debugging
+                // Destroy(anchor.gameObject);
             }
 
             ResetAlignmentProcess();
+        }
+
+        /// <summary>
+        /// Implementation of the Kabsch algorithm to find the optimal rotation and translation
+        /// between two sets of corresponding points.
+        /// </summary>
+        /// <param name="points1">The first set of points.</param>
+        /// <param name="points2">The second set of points.</param>
+        /// <returns>A tuple containing the optimal rotation and translation.</returns>
+        public static (quaternion, float3) Kabsch(List<Vector3> points1, List<Vector3> points2)
+        {
+            if (points1.Count != points2.Count)
+            {
+                throw new ArgumentException("The number of points in both lists must be equal.");
+            }
+
+            // 1. Find the centroids of both point sets
+            var centroid1 = float3.zero;
+            var centroid2 = float3.zero;
+            for (int i = 0; i < points1.Count; i++)
+            {
+                centroid1 += (float3)points1[i];
+                centroid2 += (float3)points2[i];
+            }
+            centroid1 /= points1.Count;
+            centroid2 /= points2.Count;
+
+            // 2. Center the points around their centroids
+            var centeredPoints1 = new List<float3>();
+            var centeredPoints2 = new List<float3>();
+            for (int i = 0; i < points1.Count; i++)
+            {
+                centeredPoints1.Add((float3)points1[i] - centroid1);
+                centeredPoints2.Add((float3)points2[i] - centroid2);
+            }
+
+            // 3. Calculate the covariance matrix
+            var covarianceMatrix = float3x3.zero;
+            for (int i = 0; i < centeredPoints1.Count; i++)
+            {
+                covarianceMatrix.c0 += centeredPoints1[i] * centeredPoints2[i].x;
+                covarianceMatrix.c1 += centeredPoints1[i] * centeredPoints2[i].y;
+                covarianceMatrix.c2 += centeredPoints1[i] * centeredPoints2[i].z;
+            }
+
+            // 4. Perform Singular Value Decomposition (SVD)
+            var svd = math.svd(covarianceMatrix);
+
+            // 5. Calculate the rotation
+            var rotation = math.mul(svd.v, math.transpose(svd.u));
+
+            // 6. Handle reflection
+            if (math.determinant(rotation) < 0)
+            {
+                var v = svd.v;
+                v.c2 *= -1;
+                rotation = math.mul(v, math.transpose(svd.u));
+            }
+
+            // 7. Calculate the translation
+            var translation = centroid2 - math.mul(rotation, centroid1);
+
+            return (new quaternion(rotation), translation);
         }
 
         /// <summary>
@@ -320,53 +386,70 @@ namespace GeospatialTesting
             // Get current live coordinate data
             var liveData = liveDataStreamer.GetLastValidData();
 
-            // Calculate correction based on reference point movement
-            // This is a simplified approach - in practice, you'd use all three points
-            Vector3 correctionVector = CalculateCorrectionVector(liveData);
+            // Recalculate the alignment with the new live data
+            var (rotation, translation) = RecalculateAlignment(liveData);
 
-            if (correctionVector.magnitude > realignmentThreshold)
+            // Apply the correction if it's above the threshold
+            if (Vector3.Distance(translation, _originalModelPosition) > realignmentThreshold)
             {
-                // Apply correction
-                modelToAlign.position = _originalModelPosition + correctionVector;
-                UpdateStatus($"Applied live correction: {correctionVector.magnitude:F3}m");
+                modelToAlign.rotation = rotation;
+                modelToAlign.position = translation;
+                UpdateStatus($"Applied live correction: {Vector3.Distance(translation, _originalModelPosition):F3}m");
             }
         }
 
-        /// <summary>
-        /// Calculates the correction vector based on live coordinate data.
-        /// </summary>
-        private Vector3 CalculateCorrectionVector(LiveCoordinateData liveData)
+        private void OnLiveCoordinateUpdate(List<LiveCoordinateData> liveData)
         {
-            // This is a simplified implementation
-            // In a full implementation, you'd compare the live coordinates of all three survey points
-            // and recalculate the full transformation matrix
+            if (!_isAligned || !enableLiveCorrection) return;
 
-            // For now, assume the first survey point is being updated
-            var referencePoint = realWorldSurveyPoints[0];
-            var modelPoint = modelSurveyPoints[0];
+            // Recalculate the alignment with the new live data
+            var (rotation, translation) = RecalculateAlignment(liveData);
 
-            // Calculate the difference between expected and actual coordinates
-            double deltaLat = liveData.Latitude - referencePoint.latitude;
-            double deltaLon = liveData.Longitude - referencePoint.longitude;
-            double deltaAlt = liveData.height - referencePoint.altitude;
-
-            // Convert to Unity world space (approximate conversion)
-            float metersPerDegreeLat = 111320f; // Approximate
-            float metersPerDegreeLon = 111320f * Mathf.Cos(Mathf.Deg2Rad * (float)referencePoint.latitude);
-
-            Vector3 correction = new Vector3(
-                (float)(deltaLon * metersPerDegreeLon),
-                (float)deltaAlt,
-                (float)(deltaLat * metersPerDegreeLat)
-            );
-
-            return correction;
+            // Apply the correction if it's above the threshold
+            if (Vector3.Distance(translation, modelToAlign.position) > realignmentThreshold)
+            {
+                modelToAlign.rotation = rotation;
+                modelToAlign.position = translation;
+                UpdateStatus($"Applied live correction: {Vector3.Distance(translation, modelToAlign.position):F3}m");
+            }
         }
 
-        private void OnLiveCoordinateUpdate(LiveCoordinateData data)
+        private (Quaternion, Vector3) RecalculateAlignment(List<LiveCoordinateData> liveData)
         {
-            // Handle live coordinate updates if needed
-            // This could trigger accuracy-based UI updates
+            // Create a new list of real-world points with the live data
+            var liveRealWorldPoints = new List<SurveyPoint>();
+            for (int i = 0; i < liveData.Count; i++)
+            {
+                liveRealWorldPoints.Add(new SurveyPoint
+                {
+                    latitude = liveData[i].Latitude,
+                    longitude = liveData[i].Longitude,
+                    altitude = liveData[i].height,
+                    utmZone = liveData[i].utmZone,
+                    isNorthernHemisphere = liveData[i].isNorthernHemisphere
+                });
+            }
+
+            // Create a new list of world points from the live data by creating new anchors
+            var liveWorldPoints = new List<Vector3>();
+            foreach (var point in liveRealWorldPoints)
+            {
+                var anchor = anchorManager.AddAnchor(point.GetLatitude(), point.GetLongitude(), point.GetAltitude(), Quaternion.identity);
+                liveWorldPoints.Add(anchor.transform.position);
+                Destroy(anchor.gameObject); // Destroy the temporary anchor
+            }
+
+            // Get the local points
+            var localPoints = new List<Vector3>();
+            foreach (var point in modelSurveyPoints)
+            {
+                localPoints.Add(point.localPosition);
+            }
+
+            // Recalculate the transformation using Kabsch algorithm
+            var (rotation, translation) = Kabsch(localPoints, liveWorldPoints);
+
+            return (new Quaternion(rotation.value.x, rotation.value.y, rotation.value.z, rotation.value.w), new Vector3(translation.x, translation.y, translation.z));
         }
 
         private void OnAccuracyThresholdChanged(bool isHighAccuracy)

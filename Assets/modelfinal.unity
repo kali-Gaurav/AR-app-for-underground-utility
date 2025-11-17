@@ -282,8 +282,8 @@ MonoBehaviour:
   cameraClearFlags: 3
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   fieldOfView: 60
-  enableDepthTexture: 1
-  enableOpaqueTexture: 1
+  enableDepthTexture: 0
+  enableOpaqueTexture: 0
   targetFrameRate: 30
   skyboxReplacementMaterial: {fileID: 2100000, guid: 3220897379e13334880b9096cd149468, type: 2}
   urpAsset: {fileID: 11400000, guid: 5e6cbd92db86f4b18aec3ed561671858, type: 2}

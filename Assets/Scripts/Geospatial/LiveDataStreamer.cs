@@ -51,11 +51,10 @@ namespace GeospatialTesting
 
         // Note: UI text fields removed as requested - status updates handled by GeospatialUIManager
 
-        public event Action<LiveCoordinateData> OnCoordinateUpdate;
         public event Action<bool> OnAccuracyThresholdChanged;
 
         private Coroutine _streamingCoroutine;
-        private LiveCoordinateData _lastValidData;
+        private List<LiveCoordinateData> _lastValidData;
         private bool _isHighAccuracy = false;
         private float _lastUpdateTime;
 
@@ -111,7 +110,7 @@ namespace GeospatialTesting
                     {
                         try
                         {
-                            LiveCoordinateData data = JsonUtility.FromJson<LiveCoordinateData>(request.downloadHandler.text);
+                            var data = JsonUtility.FromJson<List<LiveCoordinateData>>(request.downloadHandler.text);
                             ProcessCoordinateData(data);
                         }
                         catch (Exception e)
@@ -130,17 +129,25 @@ namespace GeospatialTesting
         /// <summary>
         /// Processes incoming coordinate data and validates accuracy.
         /// </summary>
-        private void ProcessCoordinateData(LiveCoordinateData data)
+        private void ProcessCoordinateData(List<LiveCoordinateData> data)
         {
             // Validate data integrity
-            if (!IsValidCoordinateData(data))
+            if (data == null || data.Count == 0)
             {
                 UpdateStatus("Invalid coordinate data received from FLX100.");
                 return;
             }
 
             // Check accuracy thresholds
-            bool currentHighAccuracy = IsHighAccuracy(data);
+            bool currentHighAccuracy = true;
+            foreach (var d in data)
+            {
+                if (!IsHighAccuracy(d))
+                {
+                    currentHighAccuracy = false;
+                    break;
+                }
+            }
 
             if (currentHighAccuracy != _isHighAccuracy)
             {
@@ -155,7 +162,7 @@ namespace GeospatialTesting
             // Note: UI updates removed - handled by GeospatialUIManager via events
 
             // Notify listeners
-            OnCoordinateUpdate?.Invoke(data);
+            MessageBus.Publish(new LiveDataUpdate(data));
 
             UpdateStatus($"FLX100 data updated - High Accuracy: {_isHighAccuracy}");
         }
@@ -192,11 +199,11 @@ namespace GeospatialTesting
         /// <summary>
         /// Gets the last valid coordinate data.
         /// </summary>
-        public LiveCoordinateData GetLastValidData()
+        public List<LiveCoordinateData> GetLastValidData()
         {
             return _lastValidData;
         }
-
+        
         /// <summary>
         /// Checks if high accuracy mode is currently active.
         /// </summary>

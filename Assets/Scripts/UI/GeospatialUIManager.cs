@@ -2,13 +2,15 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 
-/// <summary>
-/// Manages UI status messages and object information display.
-/// All UI elements are directly in the main Canvas.
-/// Enhanced with timed status messages.
-/// </summary>
-public class GeospatialUIManager : MonoBehaviour
+namespace GeospatialTesting
 {
+    /// <summary>
+    /// Manages UI status messages and object information display.
+    /// All UI elements are directly in the main Canvas.
+    /// Enhanced with timed status messages.
+    /// </summary>
+    public class GeospatialUIManager : MonoBehaviour
+    {
     // Note: All UI elements are now directly in the main Canvas, no panels used
     
 
@@ -164,4 +166,5 @@ public class GeospatialUIManager : MonoBehaviour
     }
 
     // Note: ClearGuideAfterDelay removed as guide text was removed
+    }
 }
