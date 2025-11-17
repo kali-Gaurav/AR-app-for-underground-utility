@@ -493,7 +493,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentPhaseText: {fileID: 428531455}
   capturedPointsText: {fileID: 2079768459}
-  providerStatusText: {fileID: 0}
+  providerStatusText: {fileID: 1755324853}
   accuracyText: {fileID: 1575875521}
   residualErrorText: {fileID: 235763961}
   coordinateStatusText: {fileID: 1755324853}
@@ -644,6 +644,28 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 539635380256474615, guid: db3288991d7f84c40b876049a2fcedd6, type: 3}
   m_PrefabInstance: {fileID: 8346419302202257693}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1651932315 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7340872396703379439, guid: e5dba42b3b2e3884f8140909840b6fa9, type: 3}
+  m_PrefabInstance: {fileID: 5599421142369901792}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1651932318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651932315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cea7dbb996dd2264fa93c421a5174bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftJoystick: {fileID: 1782544299}
+  rightJoystick: {fileID: 1946488300}
+  moveSpeed: 5
+  verticalSpeed: 3
+  turnSpeed: 100
 --- !u!114 &1755324853 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5384893421426335049, guid: db3288991d7f84c40b876049a2fcedd6, type: 3}
@@ -771,14 +793,29 @@ PrefabInstance:
       propertyPath: _alignmentManager
       value: 
       objectReference: {fileID: 923241774}
+    - target: {fileID: 6456986030061306185, guid: 62736947679806e42aa88dd496a6850f, type: 3}
+      propertyPath: m_AutoFocus
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456986030061306185, guid: 62736947679806e42aa88dd496a6850f, type: 3}
+      propertyPath: m_ImageStabilization
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7298734529977643577, guid: 62736947679806e42aa88dd496a6850f, type: 3}
       propertyPath: Session
       value: 
       objectReference: {fileID: 451593636}
+    - target: {fileID: 7930981721584898024, guid: 62736947679806e42aa88dd496a6850f, type: 3}
+      propertyPath: m_RendererIndex
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8730347870669882288, guid: 62736947679806e42aa88dd496a6850f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 62736947679806e42aa88dd496a6850f, type: 3}
 --- !u!114 &1534996218704521687 stripped
 MonoBehaviour:
@@ -869,7 +906,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7340872396703379439, guid: e5dba42b3b2e3884f8140909840b6fa9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1651932318}
   m_SourcePrefab: {fileID: 100100000, guid: e5dba42b3b2e3884f8140909840b6fa9, type: 3}
 --- !u!114 &6628428644041096918 stripped
 MonoBehaviour:
@@ -906,6 +946,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 923241772}
+    - target: {fileID: 2126696577246361652, guid: db3288991d7f84c40b876049a2fcedd6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 820
+      objectReference: {fileID: 0}
+    - target: {fileID: 2126696577246361652, guid: db3288991d7f84c40b876049a2fcedd6, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 381
+      objectReference: {fileID: 0}
     - target: {fileID: 2353042237615470184, guid: db3288991d7f84c40b876049a2fcedd6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -914,6 +962,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 923241772}
+    - target: {fileID: 5064950688964673489, guid: db3288991d7f84c40b876049a2fcedd6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 818
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064950688964673489, guid: db3288991d7f84c40b876049a2fcedd6, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 506
+      objectReference: {fileID: 0}
     - target: {fileID: 5525959258277792727, guid: db3288991d7f84c40b876049a2fcedd6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

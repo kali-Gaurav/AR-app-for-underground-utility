@@ -344,17 +344,27 @@ MonoBehaviour:
   anchorManager: {fileID: 160419537}
   modelPrefab: {fileID: 7340872396703379439, guid: e5dba42b3b2e3884f8140909840b6fa9, type: 3}
   alignmentPoints:
-  - Latitude: 0
-    Longitude: 0
+  - Easting: 0
+    Northing: 0
+    Height: 0
+    UtmZone: 43
+    IsNorthernHemisphere: 1
     LocalPosition: {x: -18.18, y: -5.03, z: -24.82}
-  - Latitude: 0
-    Longitude: 0
+  - Easting: 0
+    Northing: 0
+    Height: 0
+    UtmZone: 43
+    IsNorthernHemisphere: 1
     LocalPosition: {x: -18.18, y: -5.03, z: -4.42}
-  - Latitude: 0
-    Longitude: 0
+  - Easting: 0
+    Northing: 0
+    Height: 0
+    UtmZone: 43
+    IsNorthernHemisphere: 1
     LocalPosition: {x: 17.87, y: -5.03, z: -4.42}
   applyScale: 1
-  statusText: {fileID: 1755324853}
+  enableLiveUpdates: 0
+  updateInterval: 1
 --- !u!114 &160419539
 MonoBehaviour:
   m_ObjectHideFlags: 0

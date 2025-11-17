@@ -1,0 +1,110 @@
+apply plugin: 'com.android.library'
+apply from: '../shared/keepUnitySymbols.gradle'
+**APPLY_PLUGINS**
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+// Android Resolver Dependencies Start
+    implementation 'com.google.android.gms:play-services-location:17+' // Google.XR.ARCoreExtensions.Editor.Internal.ExternalDependencyResolverHelper.RegisterAndroidDependencies
+// Android Resolver Dependencies End
+**DEPS**
+
+    // Force exclude all old com.android.support libraries to resolve conflicts
+    configurations.all {
+        exclude group: 'com.android.support'
+    }
+}
+
+// Android Resolver Exclusions Start
+android {
+  packagingOptions {
+      exclude ('/lib/armeabi/*' + '*')
+      exclude ('/lib/armeabi-v7a/*' + '*')
+      exclude ('/lib/mips/*' + '*')
+      exclude ('/lib/mips64/*' + '*')
+      exclude ('/lib/x86/*' + '*')
+      exclude ('/lib/x86_64/*' + '*')
+  }
+}
+// Android Resolver Exclusions End
+android {
+    namespace "com.unity3d.player"
+    ndkPath "**NDKPATH**"
+    ndkVersion "**NDKVERSION**"
+
+    compileSdk **APIVERSION**
+    buildToolsVersion = "**BUILDTOOLS**"
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        minSdk **MINSDK**
+        targetSdk **TARGETSDK**
+        ndk {
+            abiFilters **ABIFILTERS**
+            debugSymbolLevel **DEBUGSYMBOLLEVEL**
+        }
+        versionCode **VERSIONCODE**
+        versionName '**VERSIONNAME**'
+        consumerProguardFiles 'proguard-unity.txt'**USER_PROGUARD**
+**DEFAULT_CONFIG_SETUP**
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    androidResources {
+        noCompress = **BUILTIN_NOCOMPRESS** + unityStreamingAssets.tokenize(', ')
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }**PACKAGING**
+
+    // Patch UnityPlayerGameActivity.java to fix UnityPlayer.Builder deprecation
+    afterEvaluate {
+        tasks.whenTaskAdded { task ->
+            if (task.name == 'compileReleaseJavaWithJavac') {
+                task.doFirst {
+                    def generatedUnityPlayerGameActivityFile = file("${buildDir}/../src/main/java/com/unity3d/player/UnityPlayerGameActivity.java")
+                    def customUnityPlayerGameActivityFile = file("${project.projectDir}/UnityPlayerGameActivity.java")
+
+                    if (generatedUnityPlayerGameActivityFile.exists()) {
+                        println "Deleting generated UnityPlayerGameActivity.java at ${generatedUnityPlayerGameActivityFile.absolutePath}"
+                        generatedUnityPlayerGameActivityFile.delete()
+                    }
+
+                    if (customUnityPlayerGameActivityFile.exists()) {
+                        println "Copying custom UnityPlayerGameActivity.java from ${customUnityPlayerGameActivityFile.absolutePath} to ${generatedUnityPlayerGameActivityFile.absolutePath}"
+                        customUnityPlayerGameActivityFile.copyTo(generatedUnityPlayerGameActivityFile)
+                        // Now, modify the copied file to fix the Builder issue
+                        def content = generatedUnityPlayerGameActivityFile.text
+                        content = content.replace(
+                            'mUnityPlayer = new UnityPlayer.Builder(this).build();',
+                            'mUnityPlayer = new UnityPlayer(this);'
+                        )
+                        content = content.replace(
+                            'setContentView(mUnityPlayer.getView());',
+                            'setContentView(mUnityPlayer);'
+                        )
+                        content = content.replace(
+                            'mUnityPlayer.getView().requestFocus();',
+                            'mUnityPlayer.requestFocus();'
+                        )
+                        generatedUnityPlayerGameActivityFile.write(content)
+                        println "Patched UnityPlayerGameActivity.java to fix UnityPlayer.Builder deprecation."
+                    } else {
+                        println "Custom UnityPlayerGameActivity.java not found at ${customUnityPlayerGameActivityFile.absolutePath}"
+                    }
+                }
+            }
+        }
+    }
+}
+**IL_CPP_BUILD_SETUP**
+**SOURCE_BUILD_SETUP**
+**EXTERNAL_SOURCES**
+
+
+

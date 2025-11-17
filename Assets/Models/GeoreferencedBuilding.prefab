@@ -3921,9 +3921,6 @@ PrefabInstance:
     - {fileID: 6161887991732078531, guid: 504b3dbcef622504eb79022d5d14e31b, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4475657132912188958, guid: 504b3dbcef622504eb79022d5d14e31b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3201295476475976632}
     - targetCorrespondingSourceObject: {fileID: 4388358930536193848, guid: 504b3dbcef622504eb79022d5d14e31b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5221526332788162991}
@@ -3990,28 +3987,6 @@ MonoBehaviour:
     Latitude: 0
     Longitude: 0
     Altitude: 0
---- !u!1 &7340872396703379439 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4475657132912188958, guid: 504b3dbcef622504eb79022d5d14e31b, type: 3}
-  m_PrefabInstance: {fileID: 6628382750205620721}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3201295476475976632
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7340872396703379439}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cea7dbb996dd2264fa93c421a5174bd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  leftJoystick: {fileID: 0}
-  rightJoystick: {fileID: 0}
-  moveSpeed: 5
-  verticalSpeed: 3
-  turnSpeed: 100
 --- !u!1 &7429298692568444617 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4388358930536193848, guid: 504b3dbcef622504eb79022d5d14e31b, type: 3}
