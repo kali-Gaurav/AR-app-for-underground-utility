@@ -10,6 +10,7 @@ namespace GeospatialTesting
     {
         [Header("AR Components")]
         public ARRaycastManager arRaycastManager;
+        public ARPlaneManager arPlaneManager;
         public GameObject modelToPlace;
         public Camera arCamera;
 
@@ -23,6 +24,11 @@ namespace GeospatialTesting
 
         void Start()
         {
+            if (arPlaneManager != null)
+            {
+                arPlaneManager.requestedDetectionMode = UnityEngine.XR.ARSubsystems.PlaneDetectionMode.Horizontal | UnityEngine.XR.ARSubsystems.PlaneDetectionMode.Vertical;
+            }
+
             if (alignButton != null)
             {
                 alignButton.onClick.AddListener(OnAlignButtonPressed);
