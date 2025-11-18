@@ -11,6 +11,7 @@ namespace GeospatialTesting
         [Header("AR Components")]
         public ARRaycastManager arRaycastManager;
         public ARPlaneManager arPlaneManager;
+        public Camera arCamera;
         public GameObject modelToPlace;
 
         [Header("UI Elements")]
