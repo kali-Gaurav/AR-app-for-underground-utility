@@ -115,7 +115,7 @@ public class GeospatialAdvancedTest
         // --- TestManager Setup ---
         var modelToPlaceGo = new GameObject("ModelToPlace");
         _testGameObjects.Add(modelToPlaceGo);
-        testManager.modelToPlace = modelToPlaceGo;
+        testManager.modelPrefab = modelToPlaceGo;
         var raycastManagerGo = new GameObject("RaycastManager");
         _testGameObjects.Add(raycastManagerGo);
         testManager.arRaycastManager = raycastManagerGo.AddComponent<ARRaycastManager>();
