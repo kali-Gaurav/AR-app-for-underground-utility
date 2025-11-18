@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "com.cesium.unity": "1.19.0",
     "com.google.ar.core.arfoundation.extensions": "https://github.com/google-ar/arcore-unity-extensions.git#arf6",
     "com.unity.ai.navigation": "2.0.8",
     "com.unity.collab-proxy": "2.10.2",

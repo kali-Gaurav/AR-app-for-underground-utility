@@ -16,8 +16,6 @@ namespace GeospatialTesting
         [Header("AR Components")]
         [Tooltip("The AR Raycast Manager to detect surfaces.")]
         public ARRaycastManager raycastManager;
-        [Tooltip("The camera used for raycasting.")]
-        public Camera arCamera;
 
         [Header("Object to Place")]
         [Tooltip("The prefab to place on the detected surface.")]
@@ -33,6 +31,10 @@ namespace GeospatialTesting
         void Start()
         {
             MessageBus.Subscribe<GameStateChanged>(OnGameStateChanged);
+
+            if (raycastManager == null) Debug.LogWarning("[ARSurfacePlacer] raycastManager is not assigned.");
+            if (objectPrefab == null) Debug.LogWarning("[ARSurfacePlacer] objectPrefab is not assigned.");
+            if (placementIndicatorPrefab == null) Debug.LogWarning("[ARSurfacePlacer] placementIndicatorPrefab is not assigned.");
 
             if (placementIndicatorPrefab != null)
             {

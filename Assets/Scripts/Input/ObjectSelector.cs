@@ -12,6 +12,12 @@ namespace GeospatialTesting
 
         void Update()
         {
+            if (arCamera == null)
+            {
+                Debug.LogWarning("[ObjectSelector] AR Camera is not assigned.");
+                return;
+            }
+
             if (InputManager.GetTouch(out var touchPosition))
             {
                 if (!EventSystem.current.IsPointerOverGameObject())

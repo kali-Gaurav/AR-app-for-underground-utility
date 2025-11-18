@@ -46,10 +46,22 @@ namespace GeospatialTesting
 
         private void Start()
         {
-            _arCamera = Camera.main;
             if (_arCamera == null)
             {
-                Debug.LogError("[TapToPlaceController] No main camera found!");
+                var renderingConfigurator = FindObjectOfType<RenderingConfigurator>();
+                if (renderingConfigurator != null)
+                {
+                    _arCamera = renderingConfigurator.arCamera;
+                }
+                else
+                {
+                    _arCamera = Camera.main;
+                }
+            }
+
+            if (_arCamera == null)
+            {
+                Debug.LogError("[TapToPlaceController] No camera found!");
                 enabled = false;
                 return;
             }
@@ -57,6 +69,13 @@ namespace GeospatialTesting
             // Note: Joystick controls are now handled by the main Canvas, not a separate canvas
 
             UpdateStatus("Point your camera at a flat surface and tap to place the model.");
+
+            if (raycastManager == null) Debug.LogWarning("[TapToPlaceController] raycastManager is not assigned.");
+            if (planeManager == null) Debug.LogWarning("[TapToPlaceController] planeManager is not assigned.");
+            if (modelPrefab == null) Debug.LogWarning("[TapToPlaceController] modelPrefab is not assigned.");
+            if (joystickController == null) Debug.LogWarning("[TapToPlaceController] joystickController is not assigned.");
+            if (interactiveModel == null) Debug.LogWarning("[TapToPlaceController] interactiveModel is not assigned.");
+            if (statusText == null) Debug.LogWarning("[TapToPlaceController] statusText is not assigned.");
         }
 
         private void Update()

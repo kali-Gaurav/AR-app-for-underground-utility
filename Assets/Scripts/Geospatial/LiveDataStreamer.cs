@@ -34,6 +34,7 @@ namespace GeospatialTesting
     {
         [Header("FLX100 Connection Settings")]
         [Tooltip("IP address of the FLX100 receiver")]
+        // TODO: This should be made configurable, e.g., by reading it from a configuration file.
         [SerializeField] private string flx100IPAddress = "192.168.1.100";
 
         [Tooltip("Port for FLX100 data stream")]
@@ -110,6 +111,11 @@ namespace GeospatialTesting
                     {
                         try
                         {
+                            // Note: JsonUtility does not support deserializing a top-level JSON array.
+                            // The JSON response from the server must be a JSON object that contains the array.
+                            // For example: {"coordinates": [...]}.
+                            // If the server returns a raw array, you will need to use a different JSON library (e.g., Newtonsoft.Json)
+                            // or wrap the JSON response in a wrapper class.
                             var data = JsonUtility.FromJson<List<LiveCoordinateData>>(request.downloadHandler.text);
                             ProcessCoordinateData(data);
                         }
@@ -136,6 +142,15 @@ namespace GeospatialTesting
             {
                 UpdateStatus("Invalid coordinate data received from FLX100.");
                 return;
+            }
+
+            foreach (var d in data)
+            {
+                if (!IsValidCoordinateData(d))
+                {
+                    UpdateStatus("Invalid coordinate data received from FLX100.");
+                    return;
+                }
             }
 
             // Check accuracy thresholds

@@ -99,6 +99,12 @@ namespace GeospatialTesting
         {
             Debug.Log("[HighAccuracySceneManager] Starting scene initialization...");
 
+            // Check for API key
+            if (googleMapsApiKey == "YOUR_API_KEY_HERE" || string.IsNullOrEmpty(googleMapsApiKey))
+            {
+                Debug.LogWarning("[HighAccuracySceneManager] Google Maps API Key is not set. Geospatial features may not work correctly.");
+            }
+
             // Step 1: Configure rendering first
             yield return StartCoroutine(ConfigureRendering());
 
@@ -131,7 +137,24 @@ namespace GeospatialTesting
         {
             if (renderingConfigurator == null)
             {
-                renderingConfigurator = gameObject.AddComponent<RenderingConfigurator>();
+                renderingConfigurator = FindObjectOfType<RenderingConfigurator>();
+                if (renderingConfigurator == null)
+                {
+                    renderingConfigurator = gameObject.AddComponent<RenderingConfigurator>();
+                }
+            }
+
+            if (renderingConfigurator.settings == null)
+            {
+                var allSettings = Resources.FindObjectsOfTypeAll<RenderingSettings>();
+                if (allSettings.Length > 0)
+                {
+                    renderingConfigurator.settings = allSettings[0];
+                }
+                else
+                {
+                    Debug.LogError("[HighAccuracySceneManager] RenderingSettings asset not found!");
+                }
             }
 
             // Wait a frame for component to initialize
@@ -159,8 +182,8 @@ namespace GeospatialTesting
                 earthManager = FindFirstObjectByType<AREarthManager>();
                 if (earthManager == null)
                 {
-                    Debug.LogError("[HighAccuracySceneManager] AREarthManager not found!");
-                    yield break;
+                    Debug.LogWarning("[HighAccuracySceneManager] AREarthManager not found! Adding one to the session origin.");
+                    earthManager = sessionOrigin.gameObject.AddComponent<AREarthManager>();
                 }
             }
 
@@ -169,8 +192,8 @@ namespace GeospatialTesting
                 anchorManager = FindFirstObjectByType<ARAnchorManager>();
                 if (anchorManager == null)
                 {
-                    Debug.LogError("[HighAccuracySceneManager] ARAnchorManager not found!");
-                    yield break;
+                    Debug.LogWarning("[HighAccuracySceneManager] ARAnchorManager not found! Adding one to the session origin.");
+                    anchorManager = sessionOrigin.gameObject.AddComponent<ARAnchorManager>();
                 }
             }
             // Configure geospatial origin - Cesium removed, using ARCore only
@@ -265,9 +288,9 @@ namespace GeospatialTesting
             }
 
             // Configure interactive model
-            if (modelToAlign != null)
+            if (modelToAlign != null && renderingConfigurator != null)
             {
-                interactiveModel.arCamera = Camera.main;
+                interactiveModel.arCamera = renderingConfigurator.arCamera;
                 // Additional configuration can be done here
             }
 

@@ -61,7 +61,16 @@ namespace GeospatialTesting
         {
             if (arCamera == null)
             {
-                arCamera = Camera.main;
+                var renderingConfigurator = FindObjectOfType<RenderingConfigurator>();
+                if (renderingConfigurator != null)
+                {
+                    arCamera = renderingConfigurator.arCamera;
+                }
+                else
+                {
+                    arCamera = Camera.main;
+                }
+
                 if (arCamera == null)
                 {
                     Debug.LogError("[InteractiveModel] No camera assigned and no main camera found!");
@@ -77,11 +86,28 @@ namespace GeospatialTesting
             }
 
             UpdateUI("", "");
+
+            if (objectInfoText == null)
+            {
+                Debug.LogWarning("[InteractiveModel] objectInfoText is not assigned.");
+            }
+            if (selectionMaterial == null)
+            {
+                Debug.LogWarning("[InteractiveModel] selectionMaterial is not assigned.");
+            }
+            if (highlightMaterial == null)
+            {
+                Debug.LogWarning("[InteractiveModel] highlightMaterial is not assigned.");
+            }
+            _isInteracting = true;
         }
 
         private void Update()
         {
-            HandleInteraction();
+            if (_isInteracting)
+            {
+                HandleInteraction();
+            }
         }
 
         /// <summary>

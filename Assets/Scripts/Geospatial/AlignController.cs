@@ -163,6 +163,7 @@ namespace GeospatialTesting
             if (alignButton != null)
             {
                 alignButton.onClick.AddListener(OnAlignButtonPressed);
+                alignButton.gameObject.SetActive(true);
             }
 
             if (goBackButton != null)
@@ -174,7 +175,7 @@ namespace GeospatialTesting
             if (resetButton != null)
             {
                 resetButton.onClick.AddListener(OnResetButtonPressed);
-                resetButton.gameObject.SetActive(false);
+                resetButton.gameObject.SetActive(true);
             }
 
             // Subscribe to live data events
@@ -185,6 +186,15 @@ namespace GeospatialTesting
             }
 
             UpdateStatus("Ready to start alignment. Ensure high-accuracy GPS is active.");
+
+            if (anchorManager == null) Debug.LogWarning("[AlignController] anchorManager is not assigned.");
+            if (modelToAlign == null) Debug.LogWarning("[AlignController] modelToAlign is not assigned.");
+            if (droneController == null) Debug.LogWarning("[AlignController] droneController is not assigned.");
+            if (liveDataStreamer == null) Debug.LogWarning("[AlignController] liveDataStreamer is not assigned.");
+            if (alignButton == null) Debug.LogWarning("[AlignController] alignButton is not assigned.");
+            if (statusText == null) Debug.LogWarning("[AlignController] statusText is not assigned.");
+            if (goBackButton == null) Debug.LogWarning("[AlignController] goBackButton is not assigned.");
+            if (resetButton == null) Debug.LogWarning("[AlignController] resetButton is not assigned.");
         }
 
         private void OnGameStateChanged(GameStateChanged message)
@@ -192,18 +202,10 @@ namespace GeospatialTesting
             if (message.NewState == GameState.Alignment)
             {
                 enabled = true;
-                if (alignButton != null) alignButton.gameObject.SetActive(true);
-                if (goBackButton != null) goBackButton.gameObject.SetActive(false);
-                if (resetButton != null) resetButton.gameObject.SetActive(false);
             }
             else // Testing state
             {
                 enabled = false;
-                // In testing mode, only alignment-specific buttons (goBack, reset) should be hidden.
-                // The alignButton should remain visible to allow starting alignment again.
-                if (alignButton != null) alignButton.gameObject.SetActive(true); // Keep align button visible
-                if (goBackButton != null) goBackButton.gameObject.SetActive(false);
-                if (resetButton != null) resetButton.gameObject.SetActive(false);
             }
         }
 
@@ -236,10 +238,6 @@ namespace GeospatialTesting
             Debug.Log("[AlignController] Align button pressed!");
 
             _isAligning = true;
-            if (alignButton != null)
-            {
-                alignButton.gameObject.SetActive(false);
-            }
             if (goBackButton != null)
             {
                 goBackButton.gameObject.SetActive(true);
@@ -649,6 +647,9 @@ namespace GeospatialTesting
 
         private (Quaternion, Vector3) RecalculateAlignment(List<LiveCoordinateData> liveData)
         {
+            // TODO: This method creates and destroys anchors on every update, which can be inefficient.
+            // A better approach would be to update the position of the existing anchors.
+
             // Create a new list of real-world points with the live data
             var liveRealWorldPoints = new List<SurveyPoint>();
             for (int i = 0; i < liveData.Count; i++)
@@ -744,7 +745,7 @@ namespace GeospatialTesting
             }
             if (resetButton != null)
             {
-                resetButton.gameObject.SetActive(false);
+                resetButton.gameObject.SetActive(true);
             }
 
             // Clear existing anchors

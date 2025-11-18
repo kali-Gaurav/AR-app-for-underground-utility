@@ -95,6 +95,12 @@ namespace GeospatialTesting
 
         private void PlaceObject(GeospatialObject obj)
         {
+            if (obj.prefab == null)
+            {
+                Debug.LogWarning($"[GeospatialPlacer] Prefab for a geospatial object is not assigned.");
+                return;
+            }
+
             // Get the current GeospatialPose to access heading and accuracy information.
             GeospatialPose pose = earthManager.CameraGeospatialPose;
 

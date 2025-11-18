@@ -12,7 +12,6 @@ namespace GeospatialTesting
         public ARRaycastManager arRaycastManager;
         public ARPlaneManager arPlaneManager;
         public GameObject modelToPlace;
-        public Camera arCamera;
 
         [Header("UI Elements")]
         public Button alignButton;
@@ -24,6 +23,13 @@ namespace GeospatialTesting
 
         void Start()
         {
+            if (arRaycastManager == null) Debug.LogWarning("[GeospatialTestManager] arRaycastManager is not assigned.");
+            if (arPlaneManager == null) Debug.LogWarning("[GeospatialTestManager] arPlaneManager is not assigned.");
+            if (modelToPlace == null) Debug.LogWarning("[GeospatialTestManager] modelToPlace is not assigned.");
+            if (alignButton == null) Debug.LogWarning("[GeospatialTestManager] alignButton is not assigned.");
+            if (joystickControls == null) Debug.LogWarning("[GeospatialTestManager] joystickControls is not assigned.");
+            if (infoText == null) Debug.LogWarning("[GeospatialTestManager] infoText is not assigned.");
+
             if (arPlaneManager != null)
             {
                 arPlaneManager.requestedDetectionMode = UnityEngine.XR.ARSubsystems.PlaneDetectionMode.Horizontal | UnityEngine.XR.ARSubsystems.PlaneDetectionMode.Vertical;
@@ -41,9 +47,9 @@ namespace GeospatialTesting
 
         void Update()
         {
-            if (_currentState == GameState.Testing && Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
+            if (_currentState == GameState.Testing && UnityEngine.InputSystem.Touchscreen.current != null && UnityEngine.InputSystem.Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
             {
-                PlaceModelOnSurface(Input.GetTouch(0).position);
+                PlaceModelOnSurface(UnityEngine.InputSystem.Touchscreen.current.primaryTouch.position.ReadValue());
             }
         }
 

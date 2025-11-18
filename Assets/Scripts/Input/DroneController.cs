@@ -42,6 +42,12 @@ namespace GeospatialTesting
 
     void Update()
     {
+        if (leftJoystick == null || rightJoystick == null)
+        {
+            Debug.LogWarning("[DroneController] Joysticks are not assigned.");
+            return;
+        }
+
         // Get input from joysticks
         float horizontal = leftJoystick.Horizontal;
         float vertical = leftJoystick.Vertical;

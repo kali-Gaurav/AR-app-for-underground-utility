@@ -116,6 +116,10 @@ namespace GeospatialTesting
 
         private void Start()
         {
+            if (earthManager == null) Debug.LogWarning("[GeospatialAligner] earthManager is not assigned.");
+            if (anchorManager == null) Debug.LogWarning("[GeospatialAligner] anchorManager is not assigned.");
+            if (modelPrefab == null) Debug.LogWarning("[GeospatialAligner] modelPrefab is not assigned.");
+
             if (alignmentPoints.Count != 3)
             {
                 GeospatialUIManager.Instance?.UpdateStatus("Error: Exactly 3 alignment points are required.");
@@ -300,7 +304,14 @@ namespace GeospatialTesting
 
         private void UpdateStatus(string message)
         {
-            GeospatialUIManager.Instance?.UpdateStatus(message);
+            if (GeospatialUIManager.Instance != null)
+            {
+                GeospatialUIManager.Instance.UpdateStatus(message);
+            }
+            else
+            {
+                Debug.LogWarning("[GeospatialAligner] GeospatialUIManager.Instance is null. Cannot update status.");
+            }
         }
 
         /// <summary>
@@ -434,10 +445,8 @@ namespace GeospatialTesting
         /// </summary>
         private bool CheckIfRealignmentNeeded()
         {
-            // This is a simplified check - in practice, you'd compare the new coordinates
-            // with the original survey points and determine if the change exceeds a threshold
-
-            // Placeholder logic - implement actual coordinate comparison
+            // TODO: This is a simplified check. In practice, you'd compare the new coordinates
+            // with the original survey points and determine if the change exceeds a threshold.
             return false; // For now, don't trigger realignment
         }
 
