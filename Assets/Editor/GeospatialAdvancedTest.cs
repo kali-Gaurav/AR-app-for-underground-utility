@@ -47,36 +47,52 @@ public class GeospatialAdvancedTest
     private MockARAnchorManager mockAnchorManager;
     private GameObject modelToAlign;
     private TextMeshProUGUI statusText, guideText, coordinateText;
+    private List<GameObject> _testGameObjects = new List<GameObject>();
 
     [SetUp]
     public void Setup()
     {
         // --- GameObjects ---
         var testManagerGo = new GameObject("TestManager");
+        _testGameObjects.Add(testManagerGo);
         testManager = testManagerGo.AddComponent<GeospatialTestManager>();
 
         var alignControllerGo = new GameObject("AlignController");
+        _testGameObjects.Add(alignControllerGo);
         alignController = alignControllerGo.AddComponent<AlignController>();
 
         var uiManagerGo = new GameObject("UIManager");
+        _testGameObjects.Add(uiManagerGo);
         uiManager = uiManagerGo.AddComponent<GeospatialUIManager>();
         // Instance is set in Awake, no need to assign manually
 
         var liveDataStreamerGo = new GameObject("LiveDataStreamer");
+        _testGameObjects.Add(liveDataStreamerGo);
         liveDataStreamer = liveDataStreamerGo.AddComponent<LiveDataStreamer>();
 
         var droneControllerGo = new GameObject("DroneController");
+        _testGameObjects.Add(droneControllerGo);
         droneController = droneControllerGo.AddComponent<DroneController>();
 
         var anchorManagerGo = new GameObject("AnchorManager");
+        _testGameObjects.Add(anchorManagerGo);
         mockAnchorManager = anchorManagerGo.AddComponent<MockARAnchorManager>();
 
         modelToAlign = new GameObject("ModelToAlign");
+        _testGameObjects.Add(modelToAlign);
 
         // --- UI Mocks ---
-        statusText = new GameObject("StatusText").AddComponent<TextMeshProUGUI>();
-        guideText = new GameObject("GuideText").AddComponent<TextMeshProUGUI>();
-        coordinateText = new GameObject("CoordinateText").AddComponent<TextMeshProUGUI>();
+        var statusTextGo = new GameObject("StatusText");
+        _testGameObjects.Add(statusTextGo);
+        statusText = statusTextGo.AddComponent<TextMeshProUGUI>();
+
+        var guideTextGo = new GameObject("GuideText");
+        _testGameObjects.Add(guideTextGo);
+        guideText = guideTextGo.AddComponent<TextMeshProUGUI>();
+
+        var coordinateTextGo = new GameObject("CoordinateText");
+        _testGameObjects.Add(coordinateTextGo);
+        coordinateText = coordinateTextGo.AddComponent<TextMeshProUGUI>();
 
         uiManager.GetType().GetField("statusText", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(uiManager, statusText);
         uiManager.GetType().GetField("guideText", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(uiManager, guideText);
@@ -88,28 +104,41 @@ public class GeospatialAdvancedTest
         alignController.modelToAlign = modelToAlign.transform;
         alignController.droneController = droneController;
         alignController.liveDataStreamer = liveDataStreamer;
-        alignController.alignButton = new GameObject("AlignButton").AddComponent<Button>();
+        var alignButtonGo = new GameObject("AlignButton");
+        _testGameObjects.Add(alignButtonGo);
+        alignController.alignButton = alignButtonGo.AddComponent<Button>();
         alignController.statusText = statusText;
-        alignController.goBackButton = new GameObject("GoBackButton").AddComponent<Button>();
+        var goBackButtonGo = new GameObject("GoBackButton");
+        _testGameObjects.Add(goBackButtonGo);
+        alignController.goBackButton = goBackButtonGo.AddComponent<Button>();
 
         // --- TestManager Setup ---
-        testManager.alignController = alignController;
-        testManager.droneController = droneController;
-        testManager.modelToPlace = new GameObject("ModelToPlace");
-        testManager.arRaycastManager = new GameObject("RaycastManager").AddComponent<ARRaycastManager>();
-        testManager.arCamera = new GameObject("ARCamera").AddComponent<Camera>();
+        var modelToPlaceGo = new GameObject("ModelToPlace");
+        _testGameObjects.Add(modelToPlaceGo);
+        testManager.modelToPlace = modelToPlaceGo;
+        var raycastManagerGo = new GameObject("RaycastManager");
+        _testGameObjects.Add(raycastManagerGo);
+        testManager.arRaycastManager = raycastManagerGo.AddComponent<ARRaycastManager>();
+        var arCameraGo = new GameObject("ARCamera");
+        _testGameObjects.Add(arCameraGo);
+        testManager.arCamera = arCameraGo.AddComponent<Camera>();
         testManager.alignButton = alignController.alignButton;
-        testManager.joystickControls = new GameObject("Joystick");
-        testManager.infoText = new GameObject("InfoText").AddComponent<TextMeshProUGUI>();
+        var joystickGo = new GameObject("Joystick");
+        _testGameObjects.Add(joystickGo);
+        testManager.joystickControls = joystickGo;
+        var infoTextGo = new GameObject("InfoText");
+        _testGameObjects.Add(infoTextGo);
+        testManager.infoText = infoTextGo.AddComponent<TextMeshProUGUI>();
     }
 
     [TearDown]
     public void Teardown()
     {
-        foreach (var go in Object.FindObjectsOfType<GameObject>())
+        foreach (var go in _testGameObjects)
         {
             Object.DestroyImmediate(go);
         }
+        _testGameObjects.Clear();
     }
 
     // --- Tests ---

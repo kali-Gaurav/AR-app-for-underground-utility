@@ -124,7 +124,7 @@ namespace GeospatialTesting
         }
 
         /// <summary>
-        * Restores original camera settings.
+        /// Restores original camera settings.
         /// </summary>
         private void RestoreCameraSettings()
         {

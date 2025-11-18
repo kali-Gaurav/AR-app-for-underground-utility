@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace GeospatialTesting
 {
@@ -6,7 +7,7 @@ namespace GeospatialTesting
     public class RenderingSettings : ScriptableObject
     {
         [Header("Camera Settings")]
-        public CameraClearFlags cameraClearFlags = CameraClearFlags.Depth;
+        public CameraClearFlags cameraClearFlags = CameraClearFlags.SolidColor;
         public Color backgroundColor = Color.clear;
         public float fieldOfView = 60f;
 

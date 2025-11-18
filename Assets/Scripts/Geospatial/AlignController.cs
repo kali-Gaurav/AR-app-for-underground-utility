@@ -104,6 +104,8 @@ namespace GeospatialTesting
         public TextMeshProUGUI statusText;
         [Tooltip("The button that navigates back from the alignment process.")]
         public Button goBackButton;
+        [Tooltip("The button that resets the alignment process.")]
+        public Button resetButton;
 
         [Header("Dynamic Correction Settings")]
         [Tooltip("Enable live correction of alignment based on streaming data.")]
@@ -158,6 +160,12 @@ namespace GeospatialTesting
                 goBackButton.gameObject.SetActive(false);
             }
 
+            if (resetButton != null)
+            {
+                resetButton.onClick.AddListener(OnResetButtonPressed);
+                resetButton.gameObject.SetActive(false);
+            }
+
             // Subscribe to live data events
             MessageBus.Subscribe<LiveDataUpdate>(OnLiveDataUpdate);
             if (liveDataStreamer != null)
@@ -173,10 +181,17 @@ namespace GeospatialTesting
             if (message.NewState == GameState.Alignment)
             {
                 enabled = true;
+                if (alignButton != null) alignButton.gameObject.SetActive(true);
+                if (goBackButton != null) goBackButton.gameObject.SetActive(false);
+                if (resetButton != null) resetButton.gameObject.SetActive(false);
             }
-            else
+            else // Testing state
             {
                 enabled = false;
+                // In testing mode, all alignment-specific buttons should be hidden.
+                if (alignButton != null) alignButton.gameObject.SetActive(false);
+                if (goBackButton != null) goBackButton.gameObject.SetActive(false);
+                if (resetButton != null) resetButton.gameObject.SetActive(false);
             }
         }
 
@@ -208,22 +223,18 @@ namespace GeospatialTesting
 
             Debug.Log("[AlignController] Align button pressed!");
 
-            // Note: No panel switching since all UI is directly in Canvas
-
-            if (droneController != null)
-            {
-                // DroneController doesn't have IsControllable property, just disable the script
-                droneController.enabled = false;
-            }
-
             _isAligning = true;
             if (alignButton != null)
             {
-                alignButton.interactable = false;
+                alignButton.gameObject.SetActive(false);
             }
             if (goBackButton != null)
             {
                 goBackButton.gameObject.SetActive(true);
+            }
+            if (resetButton != null)
+            {
+                resetButton.gameObject.SetActive(true);
             }
             _placedAnchors.Clear(); // Clear any previous anchors
 
@@ -243,6 +254,14 @@ namespace GeospatialTesting
         private void OnGoBackButtonPressed()
         {
             ResetAlignment();
+            MessageBus.Publish(new GameStateChanged(GameState.Testing));
+        }
+
+        private void OnResetButtonPressed()
+        {
+            ResetAlignment();
+            // After resetting, immediately start the alignment process again.
+            OnAlignButtonPressed();
         }
 
         private void PlaceGeospatialAnchor(double lat, double lon, double alt, Quaternion rot)
@@ -301,7 +320,7 @@ namespace GeospatialTesting
 
             modelToAlign.gameObject.SetActive(true);
             _isAligned = true;
-            UpdateStatus("Alignment complete! Model is now placed with live correction active.", false);
+            UpdateStatus("Model has jumped into its real world coordinates space.", false);
 
             // Optional: Clean up the anchor GameObjects if they are not needed for visualization
             foreach (var anchor in _placedAnchors)
@@ -357,17 +376,16 @@ namespace GeospatialTesting
             }
 
             // 4. Perform Singular Value Decomposition (SVD)
-            var svd = math.svd(covarianceMatrix);
+            Svd(covarianceMatrix, out var u, out var s, out var v);
 
             // 5. Calculate the rotation
-            var rotation = math.mul(svd.v, math.transpose(svd.u));
+            var rotation = math.mul(v, math.transpose(u));
 
             // 6. Handle reflection
             if (math.determinant(rotation) < 0)
             {
-                var v = svd.v;
                 v.c2 *= -1;
-                rotation = math.mul(v, math.transpose(svd.u));
+                rotation = math.mul(v, math.transpose(u));
             }
 
             // 7. Calculate the translation
@@ -375,6 +393,209 @@ namespace GeospatialTesting
 
             return (new quaternion(rotation), translation);
         }
+
+        // Self-contained SVD for 3x3 matrix, based on "Numerical Recipes in C"
+        private static void Svd(float3x3 a, out float3x3 u, out float3 s, out float3x3 v)
+        {
+            u = float3x3.identity;
+            v = float3x3.identity;
+            s = float3.zero;
+
+            float[] g = new float[3];
+            float[] w = new float[3];
+            float anorm = 0, c = 0, f = 0, h = 0, scale = 0, x = 0, y = 0, z = 0;
+
+            for (int i = 0; i < 3; i++)
+            {
+                g[i] = 0;
+                scale = 0;
+                for (int k = 0; k < 3; k++)
+                {
+                    scale += math.abs(a[i][k]);
+                }
+
+                if (scale > 0)
+                {
+                    for (int k = 0; k < 3; k++)
+                    {
+                        a[i][k] /= scale;
+                        anorm += a[i][k] * a[i][k];
+                    }
+                    f = a[i][i];
+                    g[i] = -math.sqrt(anorm) * (f >= 0 ? 1 : -1);
+                    h = f * g[i] - anorm;
+                    a[i][i] = f - g[i];
+
+                    for (int j = i + 1; j < 3; j++)
+                    {
+                        f = 0;
+                        for (int k = 0; k < 3; k++)
+                        {
+                            f += a[i][k] * a[j][k];
+                        }
+                        f /= h;
+                        for (int k = 0; k < 3; k++)
+                        {
+                            a[j][k] += f * a[i][k];
+                        }
+                    }
+                    for (int k = 0; k < 3; k++)
+                    {
+                        a[i][k] *= scale;
+                    }
+                }
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                w[i] = g[i];
+            }
+
+            for (int i = 2; i >= 0; i--)
+            {
+                if (g[i] != 0)
+                {
+                    for (int j = i + 1; j < 3; j++)
+                    {
+                        float sum = 0;
+                        for (int k = i; k < 3; k++)
+                        {
+                            sum += a[k][i] * a[k][j];
+                        }
+                        sum /= (a[i][i] * g[i]);
+                        for (int k = i; k < 3; k++)
+                        {
+                            a[k][j] += sum * a[k][i];
+                        }
+                    }
+                    for (int j = i; j < 3; j++)
+                    {
+                        a[j][i] /= g[i];
+                    }
+                }
+                else
+                {
+                    for (int j = i; j < 3; j++)
+                    {
+                        a[j][i] = 0;
+                    }
+                }
+                a[i][i] += 1;
+            }
+
+            for (int k = 2; k >= 0; k--)
+            {
+                for (int its = 0; its < 30; its++)
+                {
+                    bool flag = true;
+                    int l;
+                    for (l = k; l >= 0; l--)
+                    {
+                        int nm = l - 1;
+                        if (math.abs(g[l]) + anorm == anorm)
+                        {
+                            flag = false;
+                            break;
+                        }
+                        if (nm >= 0 && math.abs(w[nm]) + anorm == anorm)
+                        {
+                            c = 0;
+                            float s_val = 1;
+                            for (int i = l; i <= k; i++)
+                            {
+                                f = s_val * g[i];
+                                g[i] = c * g[i];
+                                if (math.abs(f) + anorm == anorm) break;
+                                h = w[i];
+                                float r = math.sqrt(f * f + h * h);
+                                w[i] = r;
+                                c = h / r;
+                                s_val = -f / r;
+                                for (int j = 0; j < 3; j++)
+                                {
+                                    y = a[j][nm];
+                                    z = a[j][i];
+                                    a[j][nm] = y * c + z * s_val;
+                                    a[j][i] = z * c - y * s_val;
+                                }
+                            }
+                        }
+                    }
+                    if (flag)
+                    {
+                        z = w[k];
+                        if (l == k)
+                        {
+                            if (z < 0)
+                            {
+                                w[k] = -z;
+                                for (int j = 0; j < 3; j++)
+                                {
+                                    v[j][k] = -v[j][k];
+                                }
+                            }
+                            break;
+                        }
+                        x = w[l];
+                        y = w[k - 1];
+                        g[k] = y;
+                        h = g[k];
+                        f = ((y - z) * (y + z) + (g[k] - h) * (g[k] + h)) / (2 * h * y);
+                        g[k] = math.sqrt(f * f + 1);
+                        f = ((x - z) * (x + z) + h * (y / (f + (f >= 0 ? g[k] : -g[k])) - h)) / x;
+
+                        c = 1;
+                        float s_val2 = 1;
+                        for (int j = l; j < k; j++)
+                        {
+                            int i = j + 1;
+                            g[i] = w[i];
+                            y = g[i];
+                            h = s_val2 * y;
+                            y = c * y;
+                            z = math.sqrt(f * f + h * h);
+                            w[i] = z;
+                            c = f / z;
+                            s_val2 = h / z;
+                            f = x * c + g[j] * s_val2;
+                            g[j] = g[j] * c - x * s_val2;
+                            h = y * s_val2;
+                            y = y * c;
+                            for (int nm2 = 0; nm2 < 3; nm2++)
+                            {
+                                x = v[nm2][j];
+                                z = v[nm2][i];
+                                v[nm2][j] = x * c + z * s_val2;
+                                v[nm2][i] = z * c - x * s_val2;
+                            }
+                            z = math.sqrt(f * f + h * h);
+                            w[j] = z;
+                            if (z != 0)
+                            {
+                                c = f / z;
+                                s_val2 = h / z;
+                            }
+                            f = c * g[j] + s_val2 * y;
+                            x = c * y - s_val2 * g[j];
+                            for (int nm2 = 0; nm2 < 3; nm2++)
+                            {
+                                y = a[nm2][j];
+                                z = a[nm2][i];
+                                a[nm2][j] = y * c + z * s_val2;
+                                a[nm2][i] = z * c - y * s_val2;
+                            }
+                        }
+                        g[l] = 0;
+                        g[k] = f;
+                        w[k] = x;
+                    }
+                }
+            }
+
+            s = new float3(w[0], w[1], w[2]);
+            u = a;
+        }
+
 
         /// <summary>
         /// Performs live correction of the model alignment based on streaming GNSS data.
@@ -398,12 +619,12 @@ namespace GeospatialTesting
             }
         }
 
-        private void OnLiveCoordinateUpdate(List<LiveCoordinateData> liveData)
+        private void OnLiveDataUpdate(LiveDataUpdate message)
         {
             if (!_isAligned || !enableLiveCorrection) return;
 
             // Recalculate the alignment with the new live data
-            var (rotation, translation) = RecalculateAlignment(liveData);
+            var (rotation, translation) = RecalculateAlignment(message.LiveData);
 
             // Apply the correction if it's above the threshold
             if (Vector3.Distance(translation, modelToAlign.position) > realignmentThreshold)
@@ -493,19 +714,25 @@ namespace GeospatialTesting
         /// </summary>
         public void ResetAlignment()
         {
-            // Note: No panel switching since all UI is directly in Canvas
-
             if (droneController != null)
             {
-                // DroneController doesn't have IsControllable property, just enable the script
                 droneController.enabled = true;
             }
 
             _isAligned = false;
             _isAligning = false;
+
             if (alignButton != null)
             {
-                alignButton.interactable = true;
+                alignButton.gameObject.SetActive(true);
+            }
+            if (goBackButton != null)
+            {
+                goBackButton.gameObject.SetActive(false);
+            }
+            if (resetButton != null)
+            {
+                resetButton.gameObject.SetActive(false);
             }
 
             // Clear existing anchors
@@ -518,7 +745,6 @@ namespace GeospatialTesting
             }
             _placedAnchors.Clear();
 
-            // Don't deactivate modelToAlign - keep it visible for testing mode
             UpdateStatus("Alignment reset. Ready to start again.");
         }
 

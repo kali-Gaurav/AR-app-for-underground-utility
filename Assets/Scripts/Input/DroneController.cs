@@ -67,4 +67,5 @@ namespace GeospatialTesting
         transform.Rotate(0, yaw, 0);
         transform.localEulerAngles = new Vector3(_pitch, transform.localEulerAngles.y, 0);
     }
+    }
 }
