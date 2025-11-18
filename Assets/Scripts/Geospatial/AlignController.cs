@@ -149,6 +149,17 @@ namespace GeospatialTesting
                 realWorldSurveyPoints[i] = point;
             }
 
+            if (realWorldSurveyPoints.Count > 1) // Ensure there's a second point
+            {
+                var secondPoint = realWorldSurveyPoints[1];
+                Debug.Log($"CESIUM ORIGIN SETUP: Use these values for the CesiumGeoreference origin -> Latitude: {secondPoint.GetLatitude()}, Longitude: {secondPoint.GetLongitude()}, Height: {secondPoint.GetAltitude()}");
+            }
+            else if (realWorldSurveyPoints.Count > 0)
+            {
+                var firstPoint = realWorldSurveyPoints[0];
+                Debug.LogWarning($"CESIUM ORIGIN SETUP: Only one survey point available. Using first point for CesiumGeoreference origin -> Latitude: {firstPoint.GetLatitude()}, Longitude: {firstPoint.GetLongitude()}, Height: {firstPoint.GetAltitude()}");
+            }
+
             if (alignButton != null)
             {
                 alignButton.onClick.AddListener(OnAlignButtonPressed);
