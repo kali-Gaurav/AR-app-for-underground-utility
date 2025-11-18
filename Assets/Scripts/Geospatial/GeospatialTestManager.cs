@@ -97,9 +97,11 @@ namespace GeospatialTesting
             if (arRaycastManager.Raycast(touchPosition, _hits, UnityEngine.XR.ARSubsystems.TrackableType.PlaneWithinPolygon))
             {
                 var hitPose = _hits[0].pose;
-                _instantiatedModel.transform.position = hitPose.position;
-                _instantiatedModel.transform.rotation = hitPose.rotation;
-                _instantiatedModel.SetActive(true);
+                if (_instantiatedModel != null)
+                {
+                    _instantiatedModel.transform.position = hitPose.position;
+                    _instantiatedModel.transform.rotation = hitPose.rotation;
+                    _instantiatedModel.SetActive(true);
                     infoText.text = "TESTING MODE: Model placed. Tap to move.";
                 }
             }
