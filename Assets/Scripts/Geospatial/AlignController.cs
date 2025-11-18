@@ -188,8 +188,9 @@ namespace GeospatialTesting
             else // Testing state
             {
                 enabled = false;
-                // In testing mode, all alignment-specific buttons should be hidden.
-                if (alignButton != null) alignButton.gameObject.SetActive(false);
+                // In testing mode, only alignment-specific buttons (goBack, reset) should be hidden.
+                // The alignButton should remain visible to allow starting alignment again.
+                if (alignButton != null) alignButton.gameObject.SetActive(true); // Keep align button visible
                 if (goBackButton != null) goBackButton.gameObject.SetActive(false);
                 if (resetButton != null) resetButton.gameObject.SetActive(false);
             }
