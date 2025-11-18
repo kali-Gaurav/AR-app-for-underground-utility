@@ -82,13 +82,18 @@ namespace GeospatialTesting
         {
             if (settings.urpAsset != null)
             {
-                // Configure URP settings for AR
+                // It is recommended to move these settings to the RenderingSettings scriptable object
+                // to make them configurable without modifying the code.
                 settings.urpAsset.msaaSampleCount = 4; // Multi-sample anti-aliasing
                 settings.urpAsset.renderScale = 1.0f; // Full resolution rendering
                 settings.urpAsset.shadowDistance = 50f; // Reasonable shadow distance
                 settings.urpAsset.shadowCascadeCount = 2; // Balanced shadow cascades
 
                 Debug.Log("[RenderingConfigurator] URP configured for AR rendering.");
+            }
+            else
+            {
+                Debug.LogWarning("[RenderingConfigurator] URP asset is not assigned in RenderingSettings. Skipping URP configuration.");
             }
 
             // Configure quality settings
