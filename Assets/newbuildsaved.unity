@@ -128,14 +128,17 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 27381025}
+  - component: {fileID: 27381037}
+  - component: {fileID: 27381036}
+  - component: {fileID: 27381035}
+  - component: {fileID: 27381034}
+  - component: {fileID: 27381033}
   - component: {fileID: 27381032}
-  - component: {fileID: 27381026}
   - component: {fileID: 27381031}
-  - component: {fileID: 27381027}
   - component: {fileID: 27381030}
   - component: {fileID: 27381029}
   - component: {fileID: 27381028}
-  - component: {fileID: 27381033}
+  - component: {fileID: 27381027}
   m_Layer: 0
   m_Name: AlignmentManager
   m_TagString: Untagged
@@ -152,13 +155,13 @@ Transform:
   m_GameObject: {fileID: 27381023}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 183.01527, y: 213.13225, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &27381026
+--- !u!114 &27381027
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -167,12 +170,154 @@ MonoBehaviour:
   m_GameObject: {fileID: 27381023}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 209cd8e6844ee294b8ada43778bd0a90, type: 3}
+  m_Script: {fileID: 11500000, guid: 378802633b51809468e0ac2bfc824bf3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anchorManager: {fileID: 1978363830}
+  raycastManager: {fileID: 714436192}
+  arCamera: {fileID: 2078268852}
+  objectPrefab: {fileID: 5243809703032214973, guid: 2026625612c038f4cb68b0b80ff7a4eb, type: 3}
+  placementIndicatorPrefab: {fileID: 0}
+  onObjectPlaced:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &27381028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27381023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a2e4a0a2af718f4e8adf8b764445677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arRaycastManager: {fileID: 714436192}
+  modelToPlace: {fileID: 955919725}
+  arCamera: {fileID: 2078268852}
+  alignButton: {fileID: 1142448049}
+  joystickControls: {fileID: 864996949}
+  infoText: {fileID: 231692092}
+--- !u!114 &27381029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27381023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 091b1c60833d74c44b9c9247a18df6e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statusText: {fileID: 2017510938}
+  objectInfoText: {fileID: 231692092}
+  statusMessageDuration: 5
+--- !u!114 &27381030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27381023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b27f4dd9416a812428bec5ca94088129, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  settings: {fileID: 11400000, guid: 69c98ac0ff2b4d74e89f7176906a2be5, type: 2}
+  arCamera: {fileID: 2078268852}
+--- !u!114 &27381031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27381023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b28e0f772173a1a49bf363e63ab25864, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftJoystick: {fileID: 1685536558}
+  rightJoystick: {fileID: 957567808}
+  moveSpeed: 10
+  verticalSpeed: 10
+  turnSpeed: 100
+  pitchSpeed: 50
+  smoothing: 0.1
+--- !u!114 &27381032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27381023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c99946af222f07447b1545bc4f3d71b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  raycastManager: {fileID: 714436192}
+  planeManager: {fileID: 714436188}
+  modelPrefab: {fileID: 955919725}
+  placedModel: {fileID: 955919725}
+  placementOffset: 0.1
+  joystickController: {fileID: 27381031}
+  interactiveModel: {fileID: 27381034}
+  statusText: {fileID: 231692092}
+--- !u!114 &27381033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27381023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e656be14412bfc439ecfb30ad473a78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statusText: {fileID: 2017510938}
+  objectInfoText: {fileID: 231692092}
+  fadeDuration: 0.5
+  messageDisplayTime: 5
+--- !u!114 &27381034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27381023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b44cea7962bcdab428885d354caa8697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arCamera: {fileID: 2078268852}
+  maxRaycastDistance: 100
+  selectableLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  objectInfoText: {fileID: 231692092}
+  selectionMaterial: {fileID: 2100000, guid: 6acb80e3907a0854d96a68888ecee3bf, type: 2}
+  highlightMaterial: {fileID: 2100000, guid: b05086d5bf5f4ca49b2d2a19aa18a711, type: 2}
+  selectionParticles: {fileID: 0}
+--- !u!114 &27381035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27381023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261a06966e529d2419bd48725dee6abe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorManager: {fileID: 714436191}
   modelToAlign: {fileID: 1129514531}
-  droneController: {fileID: 1784543264}
+  droneController: {fileID: 27381031}
   modelSurveyPoints:
   - {fileID: 1130610362}
   - {fileID: 39012824}
@@ -186,7 +331,7 @@ MonoBehaviour:
     northing: 1195481.0322
     utmZone: 43
     isNorthernHemisphere: 0
-    utmHeight: 117
+    utmHeight: 117.046
   - name: SurveyPoint02
     latitude: 0
     longitude: 0
@@ -195,7 +340,7 @@ MonoBehaviour:
     northing: 1195471.9084
     utmZone: 43
     isNorthernHemisphere: 0
-    utmHeight: 115.9715
+    utmHeight: 115
   - name: SurveyPoint03
     latitude: 0
     longitude: 0
@@ -205,14 +350,15 @@ MonoBehaviour:
     utmZone: 43
     isNorthernHemisphere: 0
     utmHeight: 117.2287
-  liveDataStreamer: {fileID: 27381027}
+  liveDataStreamer: {fileID: 27381036}
   alignButton: {fileID: 1142448049}
   statusText: {fileID: 2017510938}
   goBackButton: {fileID: 711612295}
+  resetButton: {fileID: 0}
   enableLiveCorrection: 1
   realignmentThreshold: 0.1
   correctionUpdateInterval: 1
---- !u!114 &27381027
+--- !u!114 &27381036
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -221,15 +367,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 27381023}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a02fc38fa1839f84c8fef5a985460c80, type: 3}
+  m_Script: {fileID: 11500000, guid: 28f59729b9b70ca4f9fa5896554a8ca8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   flx100IPAddress: 192.168.1.100
   flx100Port: 8080
-  updateInterval: 1
+  updateInterval: 0.5
   minHorizontalAccuracy: 0.02
   minVerticalAccuracy: 0.05
---- !u!114 &27381028
+--- !u!114 &27381037
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -238,71 +384,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 27381023}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9eb73daf3e32844c8c34400d4fd01ba, type: 3}
+  m_Script: {fileID: 11500000, guid: 2913691afb77ac3498d7b5a20104771a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  arCamera: {fileID: 2078268852}
-  maxRaycastDistance: 1000
-  selectableLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  objectInfoText: {fileID: 231692092}
-  selectionMaterial: {fileID: 2100000, guid: caa497ef8999afe4bb95e361ccb0f80f, type: 2}
-  highlightMaterial: {fileID: 2100000, guid: 765bf73ff0e3a0048a9866feeb8a8560, type: 2}
-  selectionParticles: {fileID: 0}
---- !u!114 &27381029
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 27381023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d522a602bd4da6049822e70012d8c6ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  statusText: {fileID: 2017510938}
-  objectInfoText: {fileID: 231692092}
-  fadeDuration: 0.5
-  messageDisplayTime: 3
---- !u!114 &27381030
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 27381023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 031d1ef57e5f42f4bad96f5dd6ab93ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  arCamera: {fileID: 2078268852}
-  cameraClearFlags: 3
-  backgroundColor: {r: 0, g: 0, b: 0, a: 0}
-  fieldOfView: 60
-  enableDepthTexture: 1
-  enableOpaqueTexture: 1
-  targetFrameRate: 30
-  skyboxReplacementMaterial: {fileID: 2100000, guid: 3220897379e13334880b9096cd149468, type: 2}
-  urpAsset: {fileID: 11400000, guid: 5e6cbd92db86f4b18aec3ed561671858, type: 2}
---- !u!114 &27381031
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 27381023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa1d65c858290b548a563fb3e60510d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sessionOrigin: {fileID: 1978363831}
-  geospatialOrigin: {fileID: 1978363829}
-  earthManager: {fileID: 1978363836}
-  anchorManager: {fileID: 1978363830}
+  sessionOrigin: {fileID: 714436190}
+  geospatialOrigin: {fileID: 714436185}
+  earthManager: {fileID: 714436193}
+  anchorManager: {fileID: 714436191}
   modelToAlign: {fileID: 1129514531}
   modelSurveyPoints:
   - {fileID: 1130610362}
@@ -311,67 +399,15 @@ MonoBehaviour:
   mainCanvas: {fileID: 864996952}
   alignButton: {fileID: 1142448049}
   statusText: {fileID: 2017510938}
-  liveDataStreamer: {fileID: 27381027}
-  alignController: {fileID: 27381026}
-  interactiveModel: {fileID: 27381028}
-  dynamicUI: {fileID: 27381029}
-  tapToPlaceController: {fileID: 1569370640}
-  droneController: {fileID: 1784543264}
+  liveDataStreamer: {fileID: 27381036}
+  alignController: {fileID: 27381035}
+  interactiveModel: {fileID: 27381034}
+  dynamicUI: {fileID: 27381033}
+  tapToPlaceController: {fileID: 27381032}
+  droneController: {fileID: 27381031}
   renderingConfigurator: {fileID: 27381030}
   googleMapsApiKey: AIzaSyBwrTNjeXCnvdh7BR-z1oaGQzf3EkcuEiI
   enableDebugLogging: 1
---- !u!114 &27381032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 27381023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4797fb176cfb3a7459ea0a552804c8c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  earthManager: {fileID: 1978363836}
-  anchorManager: {fileID: 1978363830}
-  modelPrefab: {fileID: 955919725}
-  alignmentPoints:
-  - Easting: 689462.7245
-    Northing: 1195481.0322
-    Height: 117.046
-    UtmZone: 43
-    IsNorthernHemisphere: 0
-    LocalPosition: {x: -18.18, y: -5.03, z: -24.82}
-  - Easting: 689445.0473
-    Northing: 1195471.9084
-    Height: 115.9715
-    UtmZone: 43
-    IsNorthernHemisphere: 0
-    LocalPosition: {x: -18.18, y: -5.03, z: -4.42}
-  - Easting: 689427.51
-    Northing: 1195502.1273
-    Height: 117.2287
-    UtmZone: 43
-    IsNorthernHemisphere: 0
-    LocalPosition: {x: 17.87, y: -5.03, z: -4.42}
-  applyScale: 0
-  enableLiveUpdates: 1
-  updateInterval: 1
---- !u!114 &27381033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 27381023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00c24bcc335a9554e9545ca84cfeeb5e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  statusText: {fileID: 2017510938}
-  objectInfoText: {fileID: 231692092}
-  statusMessageDuration: 10
 --- !u!4 &39012824 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2993601872436110620, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
@@ -634,6 +670,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 231692090}
   m_CullTransparentMesh: 1
+--- !u!1 &239653010 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8443948872354737650, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &239653016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239653010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
 --- !u!1 &283192683
 GameObject:
   m_ObjectHideFlags: 0
@@ -717,7 +775,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 27381031}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: GeospatialTesting.HighAccuracySceneManager, Assembly-CSharp
         m_MethodName: ResetSystem
         m_Mode: 1
@@ -767,6 +825,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 283192683}
   m_CullTransparentMesh: 1
+--- !u!1 &389177968 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7169903965571136604, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &389177974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389177968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
+--- !u!1 &407150856 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7306504734670479977, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &407150862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 407150856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
 --- !u!1 &409619323
 GameObject:
   m_ObjectHideFlags: 0
@@ -778,6 +880,7 @@ GameObject:
   - component: {fileID: 409619326}
   - component: {fileID: 409619325}
   - component: {fileID: 409619324}
+  - component: {fileID: 409619327}
   m_Layer: 0
   m_Name: AR Session
   m_TagString: Untagged
@@ -827,53 +930,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &435209991
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 435209993}
-  - component: {fileID: 435209992}
-  m_Layer: 0
-  m_Name: ARSurfacePlacer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &435209992
+--- !u!114 &409619327
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 435209991}
+  m_GameObject: {fileID: 409619323}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5c1e5dc4d57e674a93496b638231265, type: 3}
+  m_Script: {fileID: 11500000, guid: 1b50ad3f5d9024549b0a549c5a03a084, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  raycastManager: {fileID: 714436192}
-  arCamera: {fileID: 2078268852}
-  objectToPlace: {fileID: 955919725}
---- !u!4 &435209993
-Transform:
+  Session: {fileID: 409619325}
+  Origin: {fileID: 714436190}
+  CameraManager: {fileID: 2078268856}
+  ARCoreExtensionsConfig: {fileID: 11400000, guid: 6b62fc8c2f196354785246d187ca30d6, type: 2}
+  CameraConfigFilter: {fileID: 11400000, guid: 8739681c0bafa684dac171845cc022a0, type: 2}
+--- !u!1 &517816301 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1980957904090898951, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &517816307
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 435209991}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 517816301}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
+--- !u!1 &595404193 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 586242592405445395, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &595404199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595404193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
 --- !u!1 &612057248
 GameObject:
   m_ObjectHideFlags: 0
@@ -920,60 +1037,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &645720222
+--- !u!1 &616222637 stripped
 GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 3299665814858814649, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 645720224}
-  - component: {fileID: 645720223}
-  m_Layer: 0
-  m_Name: GeospatialTestManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &645720223
+--- !u!114 &616222643
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 645720222}
+  m_GameObject: {fileID: 616222637}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 637a312835b958e4a8f8982095583222, type: 3}
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  alignController: {fileID: 27381026}
-  droneController: {fileID: 955919732}
-  modelToPlace: {fileID: 955919725}
-  testingModelPrefab: {fileID: 5243809703032214973, guid: 2026625612c038f4cb68b0b80ff7a4eb, type: 3}
-  alignmentModelPrefab: {fileID: 0}
-  arRaycastManager: {fileID: 714436192}
-  arCamera: {fileID: 2078268852}
-  alignButton: {fileID: 1142448049}
-  joystickControls: {fileID: 864996949}
-  infoText: {fileID: 231692092}
---- !u!4 &645720224
-Transform:
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
+--- !u!1 &709057480 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1828150763439857396, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &709057486
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 645720222}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 709057480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
 --- !u!1 &711612293
 GameObject:
   m_ObjectHideFlags: 0
@@ -1057,7 +1164,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 27381032}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: GeospatialTesting.GeospatialAligner, Assembly-CSharp
         m_MethodName: CancelAlignment
         m_Mode: 1
@@ -1121,6 +1228,9 @@ GameObject:
   - component: {fileID: 714436188}
   - component: {fileID: 714436191}
   - component: {fileID: 714436192}
+  - component: {fileID: 714436193}
+  - component: {fileID: 714436195}
+  - component: {fileID: 714436194}
   m_Layer: 0
   m_Name: XR Origin (Mobile AR)
   m_TagString: Untagged
@@ -1141,7 +1251,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2078268858}
+  - {fileID: 1712328563}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &714436188
@@ -1223,6 +1333,49 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_RaycastPrefab: {fileID: 955919725}
+--- !u!114 &714436193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714436185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04013b89158ee479c9d622e942e3b60b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &714436194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714436185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b28e0f772173a1a49bf363e63ab25864, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftJoystick: {fileID: 1685536558}
+  rightJoystick: {fileID: 957567808}
+  moveSpeed: 5
+  verticalSpeed: 3
+  turnSpeed: 100
+  pitchSpeed: 50
+  smoothing: 0.1
+--- !u!114 &714436195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714436185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75a955f18f200b34ba07d82013cdd0f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &854905691
 GameObject:
   m_ObjectHideFlags: 0
@@ -1410,59 +1563,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1 &877608019
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 877608020}
-  m_Layer: 0
-  m_Name: Cesium3DTileset
-  m_TagString: EditorOnly
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &877608020
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 877608019}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1978363835}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &955919725 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5243809703032214973, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
   m_PrefabInstance: {fileID: 1129514530}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &955919732
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 955919725}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd03a413d6014764097c65106a20f06a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  leftJoystick: {fileID: 1685536558}
-  rightJoystick: {fileID: 957567808}
-  moveSpeed: 5
-  verticalSpeed: 5
-  turnSpeed: 70
 --- !u!224 &957567807 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2929252283123773938, guid: aaa2c939c0359ac4dbce3f49e8b90252, type: 3}
@@ -1479,6 +1584,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45977bbae16431c46a013576a1aea384, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &963845452 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2611955924755028980, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &963845458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963845452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
+--- !u!1 &972306604 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8192970180608961797, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &972306610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972306604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
 --- !u!1 &1012293449
 GameObject:
   m_ObjectHideFlags: 0
@@ -1615,6 +1764,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1012293449}
   m_CullTransparentMesh: 1
+--- !u!1 &1028783252 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1099150214904908353, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1028783258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1028783252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
 --- !u!1001 &1129514530
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1691,19 +1862,97 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5806412239857557241, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+    - {fileID: 7249925754252294953, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5243809703032214973, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 955919732}
+      addedObject: {fileID: 1129514532}
+    - targetCorrespondingSourceObject: {fileID: 1828150763439857396, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 709057486}
+    - targetCorrespondingSourceObject: {fileID: 7306504734670479977, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 407150862}
+    - targetCorrespondingSourceObject: {fileID: 8443948872354737650, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 239653016}
+    - targetCorrespondingSourceObject: {fileID: 8192970180608961797, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 972306610}
+    - targetCorrespondingSourceObject: {fileID: 1099150214904908353, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1028783258}
+    - targetCorrespondingSourceObject: {fileID: 8013141473563591614, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1334522415}
+    - targetCorrespondingSourceObject: {fileID: 3353035272163853938, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1898501242}
+    - targetCorrespondingSourceObject: {fileID: 7169903965571136604, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 389177974}
+    - targetCorrespondingSourceObject: {fileID: 586242592405445395, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 595404199}
+    - targetCorrespondingSourceObject: {fileID: 4361542413723252412, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1532287793}
+    - targetCorrespondingSourceObject: {fileID: 2611955924755028980, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 963845458}
+    - targetCorrespondingSourceObject: {fileID: 7360612179613904854, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1311138104}
+    - targetCorrespondingSourceObject: {fileID: 7590582604288005909, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1626543194}
+    - targetCorrespondingSourceObject: {fileID: 3109958093539498774, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1504144467}
+    - targetCorrespondingSourceObject: {fileID: 1980957904090898951, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 517816307}
+    - targetCorrespondingSourceObject: {fileID: 104600993719248661, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1818772080}
+    - targetCorrespondingSourceObject: {fileID: 8155303535196286845, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1507595817}
+    - targetCorrespondingSourceObject: {fileID: 7461647028851157695, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1834306828}
+    - targetCorrespondingSourceObject: {fileID: 3299665814858814649, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 616222643}
   m_SourcePrefab: {fileID: 100100000, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
 --- !u!4 &1129514531 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7882933115147211831, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
   m_PrefabInstance: {fileID: 1129514530}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1129514532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955919725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b28e0f772173a1a49bf363e63ab25864, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftJoystick: {fileID: 1685536558}
+  rightJoystick: {fileID: 957567808}
+  moveSpeed: 5
+  verticalSpeed: 3
+  turnSpeed: 100
+  pitchSpeed: 50
+  smoothing: 0.1
 --- !u!4 &1130610362 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2590273778782768681, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
@@ -1830,6 +2079,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1142448047}
   m_CullTransparentMesh: 1
+--- !u!1 &1311138098 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7360612179613904854, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1311138104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311138098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
+--- !u!1 &1334522409 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8013141473563591614, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1334522415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334522409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
 --- !u!1 &1348612339
 GameObject:
   m_ObjectHideFlags: 0
@@ -1966,58 +2259,94 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1348612339}
   m_CullTransparentMesh: 1
---- !u!1 &1569370639
+--- !u!1 &1504144461 stripped
 GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 3109958093539498774, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1569370641}
-  - component: {fileID: 1569370640}
-  m_Layer: 0
-  m_Name: TapToPlaceController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1569370640
+--- !u!114 &1504144467
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1569370639}
+  m_GameObject: {fileID: 1504144461}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0eb396f0eef72d249a21546b0ed9db93, type: 3}
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  raycastManager: {fileID: 714436192}
-  planeManager: {fileID: 714436188}
-  modelPrefab: {fileID: 955919725}
-  placedModel: {fileID: 5243809703032214973, guid: 2026625612c038f4cb68b0b80ff7a4eb, type: 3}
-  placementOffset: 0.1
-  joystickController: {fileID: 1784543264}
-  interactiveModel: {fileID: 27381028}
-  statusText: {fileID: 2017510938}
---- !u!4 &1569370641
-Transform:
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
+--- !u!1 &1507595811 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8155303535196286845, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1507595817
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1569370639}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 1507595811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
+--- !u!1 &1532287787 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4361542413723252412, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1532287793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532287787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
+--- !u!1 &1626543188 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7590582604288005909, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1626543194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626543188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
 --- !u!224 &1685536557 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2929252283123773938, guid: aaa2c939c0359ac4dbce3f49e8b90252, type: 3}
@@ -2175,6 +2504,38 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aaa2c939c0359ac4dbce3f49e8b90252, type: 3}
+--- !u!1 &1712328562
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1712328563}
+  m_Layer: 0
+  m_Name: camera offset
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1712328563
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1712328562}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2078268858}
+  m_Father: {fileID: 714436186}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1757472779
 GameObject:
   m_ObjectHideFlags: 0
@@ -2311,55 +2672,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1757472779}
   m_CullTransparentMesh: 1
---- !u!1 &1784543261
+--- !u!1 &1818772074 stripped
 GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 104600993719248661, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1784543263}
-  - component: {fileID: 1784543264}
-  m_Layer: 0
-  m_Name: GeospatialDroneController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1784543263
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1784543261}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1784543264
+--- !u!114 &1818772080
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1784543261}
+  m_GameObject: {fileID: 1818772074}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd03a413d6014764097c65106a20f06a, type: 3}
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  leftJoystick: {fileID: 1685536558}
-  rightJoystick: {fileID: 957567808}
-  moveSpeed: 5
-  verticalSpeed: 3
-  turnSpeed: 100
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
+--- !u!1 &1834306822 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7461647028851157695, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1834306828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1834306822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
 --- !u!1001 &1841767430
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2497,99 +2853,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aaa2c939c0359ac4dbce3f49e8b90252, type: 3}
---- !u!1 &1978363829
+--- !u!1 &1898501236 stripped
 GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 3353035272163853938, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
+  m_PrefabInstance: {fileID: 1129514530}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1978363835}
-  - component: {fileID: 1978363834}
-  - component: {fileID: 1978363831}
-  - component: {fileID: 1978363830}
-  - component: {fileID: 1978363836}
-  m_Layer: 0
-  m_Name: AR Geospatial Creator Origin
-  m_TagString: EditorOnly
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1978363830
+--- !u!114 &1898501242
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1978363829}
+  m_GameObject: {fileID: 1898501236}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 728ad7fae8e460a4ba41265c7308d757, type: 3}
+  m_Script: {fileID: 11500000, guid: faf5463a7eec97042b4325d537825fcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <trackablesChanged>k__BackingField:
-    m_PersistentCalls:
-      m_Calls: []
-  m_AnchorPrefab: {fileID: 189413763999085297, guid: 752c11afccb0ca644a21028eab63ab03, type: 3}
---- !u!114 &1978363831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1978363829}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0cb9aa70a22847b5925ee5f067c10a9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Camera: {fileID: 2078268852}
-  m_OriginBaseGameObject: {fileID: 1978363829}
-  m_CameraFloorOffsetObject: {fileID: 0}
-  m_RequestedTrackingOriginMode: 1
-  m_CameraYOffset: 1.1176
---- !u!114 &1978363834
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1978363829}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 75a955f18f200b34ba07d82013cdd0f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &1978363835
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1978363829}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 877608020}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1978363836
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1978363829}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04013b89158ee479c9d622e942e3b60b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  objectName: Underground utilities
+  description: 'These pipes and manholes '
+  highlightMaterial: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  originalMaterials:
+  - {fileID: 0}
 --- !u!1 &2017510936
 GameObject:
   m_ObjectHideFlags: 0
@@ -2741,8 +3026,6 @@ GameObject:
   - component: {fileID: 2078268855}
   - component: {fileID: 2078268854}
   - component: {fileID: 2078268853}
-  - component: {fileID: 2078268862}
-  - component: {fileID: 2078268863}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3008,45 +3291,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 714436186}
+  m_Father: {fileID: 1712328563}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2078268862
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2078268851}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0eb396f0eef72d249a21546b0ed9db93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  raycastManager: {fileID: 714436192}
-  planeManager: {fileID: 714436188}
-  modelPrefab: {fileID: 5243809703032214973, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
-  placedModel: {fileID: 5243809703032214973, guid: 2026625612c038f4cb68b0b80ff7a4eb, type: 3}
-  placementOffset: 0.1
-  joystickController: {fileID: 955919732}
-  interactiveModel: {fileID: 27381028}
-  statusText: {fileID: 2017510938}
---- !u!114 &2078268863
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2078268851}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b15f82cc229284894964d2d30806969d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_HumanSegmentationStencilMode: 3
-  m_HumanSegmentationDepthMode: 2
-  m_EnvironmentDepthMode: 2
-  m_EnvironmentDepthTemporalSmoothing: 0
-  m_OcclusionPreferenceMode: 0
 --- !u!4 &2084704497 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1561493557737939799, guid: a7d4bbae3e20f1849ba440fd3859960e, type: 3}
@@ -3059,13 +3305,8 @@ SceneRoots:
   - {fileID: 203844589}
   - {fileID: 409619326}
   - {fileID: 714436186}
-  - {fileID: 1978363835}
-  - {fileID: 27381025}
   - {fileID: 864996953}
   - {fileID: 854905694}
   - {fileID: 612057250}
-  - {fileID: 645720224}
-  - {fileID: 435209993}
-  - {fileID: 1784543263}
-  - {fileID: 1569370641}
+  - {fileID: 27381025}
   - {fileID: 1129514530}

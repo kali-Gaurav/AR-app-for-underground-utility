@@ -1389,9 +1389,8 @@ PrefabInstance:
       value: STORM-002
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 5628901010780684591, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
     - {fileID: 2089426265764210357, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
-    - {fileID: 3694416780194229569, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
+    - {fileID: 0}
     - {fileID: 2430138937861865252, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
     - {fileID: 7025787718113760336, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
     - {fileID: 8655481961133068804, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
@@ -4421,6 +4420,7 @@ PrefabInstance:
     - {fileID: 1075588468901897158, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
     - {fileID: 8048219068846694306, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
     - {fileID: 8482664999762747133, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
+    - {fileID: 5628901010780684591, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
     m_RemovedGameObjects:
     - {fileID: 8539829436319882430, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}
     - {fileID: 7140099928944062864, guid: d3ac69d1e60e3754e94e2914d830aaff, type: 3}

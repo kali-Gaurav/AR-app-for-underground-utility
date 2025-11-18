@@ -11,12 +11,15 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/modelScene.unity
     guid: fae687829e276a84c824a5d8f73c5a51
-  - enabled: 1
+  - enabled: 0
     path: Assets/modelfinal.unity
     guid: edc4b2dc2bb258642a49bd1a6c66fefd
   - enabled: 0
     path: Assets/untiltiled.unity
     guid: 2da25141c1c8687478e84da94c57f904
+  - enabled: 1
+    path: Assets/newbuildsaved.unity
+    guid: 780cce0a8ab74664a9fc7bd032d4d89c
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 11a049a492d943443a3c7d5bf497c436, type: 2}
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: b719745353e0f9d4a9dad11d13d82f8d, type: 2}
