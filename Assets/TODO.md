@@ -1,12 +1,9 @@
-# TODO List for Fixing Camera Feed and Model Visibility in Testing Mode
+# TODO: Implement Real Alignment Mode Features
 
-## Tasks
-- [x] Modify Scripts/UI/DynamicUI.cs to activate AR components in testing mode instead of deactivating them
-- [ ] Verify that model is visible and placeable in testing mode
-- [ ] Test the app to ensure camera feed is active in testing mode and model placement works
-
-## Progress
-- [x] Analyze the issue: DynamicUI.cs deactivates AR session and camera in testing mode, overriding GeospatialTestManager.cs
-- [x] Get user approval for plan
-- [x] Implement fix in DynamicUI.cs
-- [x] Test the fix
+- [ ] Modify EnterAlignmentMode to activate the active model and enable placement/scaling in Alignment mode.
+- [ ] Update Update() method to handle model placement in Alignment mode.
+- [ ] Add methods to save and load alignment data (position, rotation, scale) using PlayerPrefs.
+- [ ] Add listener to reset button for realignment (load saved alignment without saving current).
+- [ ] Modify OnAlignButtonPressed or add back button listener to save alignment when exiting to Testing mode.
+- [ ] Ensure initial scaling uses saved or default values correctly.
+- [ ] Test placement, scaling, saving, and loading in Alignment mode.
