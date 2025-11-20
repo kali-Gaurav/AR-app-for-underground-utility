@@ -22,7 +22,7 @@
 		{
 			if (Application.isEditor)
 			{
-				AbstractMap abstractMap = UnityEngine.Object.FindObjectOfType<AbstractMap>();
+				AbstractMap abstractMap = UnityEngine.Object.FindFirstObjectByType<AbstractMap>();
 
 				if (abstractMap == null)
 				{

@@ -19,9 +19,6 @@ namespace GeospatialTesting
         [Tooltip("AR Session Origin for the scene.")]
         public XROrigin sessionOrigin;
 
-        [Tooltip("AR Geospatial Creator Origin.")]
-        public GameObject geospatialOrigin;
-
         [Tooltip("AR Earth Manager for geospatial tracking.")]
         public AREarthManager earthManager;
 
@@ -193,13 +190,6 @@ namespace GeospatialTesting
                     anchorManager = sessionOrigin.gameObject.AddComponent<ARAnchorManager>();
                 }
             }
-            // Configure geospatial origin - Cesium removed, using ARCore only
-            if (geospatialOrigin != null)
-            {
-                // Note: Cesium georeference removed. Using ARCore's built-in geospatial features
-                Debug.Log("[HighAccuracySceneManager] Using ARCore geospatial features only");
-            }
-
             UpdateStatus("AR components ready");
             yield return null;
         }

@@ -135,7 +135,7 @@ namespace Mapbox.MapboxSdkCs.UnitTest
 #if UNITY_ANDROID || UNITY_IOS
 					UnityEngine.Debug.LogWarning("test 'RequestCancel' not run");
 					return;
-#endif
+#else
 
 					Assert.IsTrue(res.HasError);
 
@@ -146,6 +146,7 @@ namespace Mapbox.MapboxSdkCs.UnitTest
 					WebException wex = res.Exceptions[0] as WebException;
 					Assert.IsNotNull(wex);
 					Assert.AreEqual(wex.Status, WebExceptionStatus.RequestCanceled);
+#endif
 #endif
 				},
 				_timeout
