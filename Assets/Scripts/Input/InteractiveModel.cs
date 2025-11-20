@@ -61,7 +61,7 @@ namespace GeospatialTesting
         {
             if (arCamera == null)
             {
-                var renderingConfigurator = FindObjectOfType<RenderingConfigurator>();
+                var renderingConfigurator = FindFirstObjectByType<RenderingConfigurator>();
                 if (renderingConfigurator != null)
                 {
                     arCamera = renderingConfigurator.arCamera;

@@ -11,7 +11,7 @@ public class PlaneDetectionSetup : MonoBehaviour
 {
     void Awake()
     {
-        ARPlaneManager planeManager = FindObjectOfType<ARPlaneManager>();
+        ARPlaneManager planeManager = FindFirstObjectByType<ARPlaneManager>();
         if (planeManager != null)
         {
             if (planeManager.requestedDetectionMode != (PlaneDetectionMode.Horizontal | PlaneDetectionMode.Vertical))

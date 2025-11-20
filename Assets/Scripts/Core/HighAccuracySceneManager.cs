@@ -134,7 +134,7 @@ namespace GeospatialTesting
         {
             if (renderingConfigurator == null)
             {
-                renderingConfigurator = FindObjectOfType<RenderingConfigurator>();
+                renderingConfigurator = FindFirstObjectByType<RenderingConfigurator>();
                 if (renderingConfigurator == null)
                 {
                     renderingConfigurator = gameObject.AddComponent<RenderingConfigurator>();
