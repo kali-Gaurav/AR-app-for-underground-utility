@@ -125,6 +125,7 @@ namespace GeospatialTesting
         private void Start()
         {
             MessageBus.Subscribe<GameStateChanged>(OnGameStateChanged);
+            MessageBus.Subscribe<ModelSelectedEvent>(OnModelSelected);
 
             // Initial validation checks - make this optional for tap-to-place flow
             if (modelSurveyPoints == null || realWorldSurveyPoints == null ||
@@ -224,11 +225,20 @@ namespace GeospatialTesting
         {
             // Unsubscribe from events
             MessageBus.Unsubscribe<GameStateChanged>(OnGameStateChanged);
+            MessageBus.Unsubscribe<ModelSelectedEvent>(OnModelSelected);
             MessageBus.Unsubscribe<LiveDataUpdate>(OnLiveDataUpdate);
             if (liveDataStreamer != null)
             {
                 liveDataStreamer.OnAccuracyThresholdChanged -= OnAccuracyThresholdChanged;
             }
+        }
+
+        private void OnModelSelected(ModelSelectedEvent message)
+        {
+            // Update the model to align based on the selected model from the dropdown
+            // Note: This assumes the model prefabs are instantiated and assigned to modelToAlign
+            // In a full implementation, you might need to instantiate the selected model here
+            UpdateStatus($"Model selected for alignment: {message.SelectedModelName}");
         }
 
         public void OnAlignButtonPressed()

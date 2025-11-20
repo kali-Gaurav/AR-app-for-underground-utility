@@ -53,15 +53,8 @@ PrefabInstance:
       value: blender_Model 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 1585055934648929826, guid: ff056f674503c834fb97121149029170, type: 3}
-    - {fileID: 5516228982248299924, guid: ff056f674503c834fb97121149029170, type: 3}
     - {fileID: 4454071442065339460, guid: ff056f674503c834fb97121149029170, type: 3}
-    - {fileID: -9008689624359887661, guid: ff056f674503c834fb97121149029170, type: 3}
-    - {fileID: 5280982611955873341, guid: ff056f674503c834fb97121149029170, type: 3}
-    - {fileID: 6439475612198668979, guid: ff056f674503c834fb97121149029170, type: 3}
     - {fileID: -3580291308652068606, guid: ff056f674503c834fb97121149029170, type: 3}
-    - {fileID: 5632671735974963340, guid: ff056f674503c834fb97121149029170, type: 3}
-    - {fileID: -710256169865633756, guid: ff056f674503c834fb97121149029170, type: 3}
     - {fileID: 577170780505423089, guid: ff056f674503c834fb97121149029170, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

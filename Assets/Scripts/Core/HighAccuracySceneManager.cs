@@ -58,9 +58,6 @@ namespace GeospatialTesting
         [Tooltip("Reference to the DynamicUI component.")]
         public DynamicUI dynamicUI;
 
-        [Tooltip("Reference to the TapToPlaceController component.")]
-        public TapToPlaceController tapToPlaceController;
-
         [Tooltip("Reference to the DroneController component.")]
         public DroneController droneController;
 
@@ -316,34 +313,18 @@ namespace GeospatialTesting
             yield return null;
         }
 
-        /// <summary>
+/// <summary>
         /// Sets up the alignment and placement systems.
         /// </summary>
         private IEnumerator SetupAlignmentSystem()
         {
             UpdateStatus("Setting up alignment and placement systems...");
 
-            // Set up Tap-to-Place Controller
-            if (tapToPlaceController == null)
-            {
-                tapToPlaceController = gameObject.AddComponent<TapToPlaceController>();
-            }
-
-            // Configure tap-to-place controller
-            tapToPlaceController.raycastManager = FindFirstObjectByType<ARRaycastManager>();
-            tapToPlaceController.planeManager = FindFirstObjectByType<ARPlaneManager>();
-            tapToPlaceController.modelPrefab = modelToAlign != null ? modelToAlign.gameObject : null;
-            tapToPlaceController.statusText = statusText;
-
             // Set up Drone Controller
             if (droneController == null)
             {
                 droneController = gameObject.AddComponent<DroneController>();
             }
-
-            // Configure drone controller
-            tapToPlaceController.joystickController = droneController;
-            tapToPlaceController.interactiveModel = interactiveModel;
 
             // Set up Align Controller (for high-accuracy alignment)
             if (alignController == null)
@@ -359,12 +340,6 @@ namespace GeospatialTesting
             alignController.statusText = statusText;
             alignController.liveDataStreamer = liveDataStreamer;
             alignController.droneController = droneController;
-
-            // Connect button event
-            if (alignButton != null && alignController != null)
-            {
-                alignButton.onClick.AddListener(() => alignController.OnAlignButtonPressed());
-            }
 
             UpdateStatus("Alignment and placement systems ready");
             yield return null;
