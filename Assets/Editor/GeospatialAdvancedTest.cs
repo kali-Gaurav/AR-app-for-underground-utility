@@ -222,8 +222,7 @@ public class GeospatialAdvancedTest
         {
             ComponentName = "Pipe_Test.001",
             Category = "Pipes",
-            Type = "TestPipe",
-            Description = "This is a test pipe."
+            Type = "TestPipe"
         };
         bimDict.Add("Pipe_Test.001", testData);
 
