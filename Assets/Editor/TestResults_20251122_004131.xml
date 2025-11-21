@@ -1,0 +1,1310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="111" result="Failed(Child)" total="111" passed="81" failed="29" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:11:13Z" duration="52.9537919">
+  <test-suite type="TestSuite" id="1159" name="BTPFinal" fullname="BTPFinal" runstate="Runnable" testcasecount="111" result="Failed" site="Child" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:11:13Z" duration="52.953792" total="111" passed="81" failed="29" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1143" name="Assembly-CSharp-Editor.dll" fullname="C:/Users/Gaurav Nagar/BTPFinal/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="111" result="Failed" site="Child" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:11:13Z" duration="52.946604" total="111" passed="81" failed="29" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="33644" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1001" name="GeospatialAdvancedTest" fullname="GeospatialAdvancedTest" classname="GeospatialAdvancedTest" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.032818" total="6" passed="0" failed="6" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1003" name="Test_AbsoluteOrientation_HandlesCollinearPoints" fullname="GeospatialAdvancedTest.Test_AbsoluteOrientation_HandlesCollinearPoints" methodname="Test_AbsoluteOrientation_HandlesCollinearPoints" classname="GeospatialAdvancedTest" runstate="Runnable" seed="1950627314" result="Failed" label="Error" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.002052" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.]]></message>
+            <stack-trace><![CDATA[--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1002" name="Test_AbsoluteOrientation_ScaleRotationTranslation" fullname="GeospatialAdvancedTest.Test_AbsoluteOrientation_ScaleRotationTranslation" methodname="Test_AbsoluteOrientation_ScaleRotationTranslation" classname="GeospatialAdvancedTest" runstate="Runnable" seed="157882812" result="Failed" label="Error" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.000832" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.]]></message>
+            <stack-trace><![CDATA[--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1006" name="Test_AlignController_FullProcessWithLiveCorrection" fullname="GeospatialAdvancedTest.Test_AlignController_FullProcessWithLiveCorrection" methodname="Test_AlignController_FullProcessWithLiveCorrection" classname="GeospatialAdvancedTest" runstate="Runnable" seed="1084635353" result="Failed" label="Error" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.007336" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.]]></message>
+            <stack-trace><![CDATA[--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1004" name="Test_BimInteraction_FullWorkflow" fullname="GeospatialAdvancedTest.Test_BimInteraction_FullWorkflow" methodname="Test_BimInteraction_FullWorkflow" classname="GeospatialAdvancedTest" runstate="Runnable" seed="1067815704" result="Failed" label="Error" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.008388" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.]]></message>
+            <stack-trace><![CDATA[--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1005" name="Test_CoordinateConverter_UTMtoWGS84" fullname="GeospatialAdvancedTest.Test_CoordinateConverter_UTMtoWGS84" methodname="Test_CoordinateConverter_UTMtoWGS84" classname="GeospatialAdvancedTest" runstate="Runnable" seed="139002328" result="Failed" label="Error" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.001131" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.]]></message>
+            <stack-trace><![CDATA[--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1007" name="Test_GeospatialTestManager_FullWorkflow" fullname="GeospatialAdvancedTest.Test_GeospatialTestManager_FullWorkflow" methodname="Test_GeospatialTestManager_FullWorkflow" classname="GeospatialAdvancedTest" runstate="Runnable" seed="1911148475" result="Failed" label="Error" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.010008" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.]]></message>
+            <stack-trace><![CDATA[--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestSuite" id="1144" name="Mapbox" fullname="Mapbox" runstate="Runnable" testcasecount="105" result="Failed" site="Child" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:11:13Z" duration="52.910489" total="105" passed="81" failed="23" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1152" name="CheapRulerCs" fullname="Mapbox.CheapRulerCs" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.008781" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1153" name="UnitTest" fullname="Mapbox.CheapRulerCs.UnitTest" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.004320" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1138" name="CheapRulerCsTest" fullname="Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest" classname="Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.002751" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1139" name="FixturesLoaded" fullname="Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.FixturesLoaded" methodname="FixturesLoaded" classname="Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest" runstate="Runnable" seed="981101635" result="Failed" label="Error" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.000188" asserts="0">
+                <properties>
+                  <property name="Order" value="1" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[SetUp : System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[--SetUp
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.loadFixtures () [0x0000a] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:102 
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.SetUp () [0x00000] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:41 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1140" name="DistanceInMiles" fullname="Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.DistanceInMiles" methodname="DistanceInMiles" classname="Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest" runstate="Runnable" seed="1812953268" result="Failed" label="Error" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.000125" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[SetUp : System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[--SetUp
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.loadFixtures () [0x0000a] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:102 
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.SetUp () [0x00000] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:41 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1141" name="DistanceInNauticalMiles" fullname="Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.DistanceInNauticalMiles" methodname="DistanceInNauticalMiles" classname="Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest" runstate="Runnable" seed="348259295" result="Failed" label="Error" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.000104" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[SetUp : System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[--SetUp
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.loadFixtures () [0x0000a] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:102 
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.SetUp () [0x00000] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:41 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1142" name="FromTile" fullname="Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.FromTile" methodname="FromTile" classname="Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest" runstate="Runnable" seed="1680143617" result="Failed" label="Error" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.000096" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[SetUp : System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[--SetUp
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.loadFixtures () [0x0000a] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:102 
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.SetUp () [0x00000] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:41 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+        <test-suite type="TestSuite" id="1147" name="Editor" fullname="Mapbox.Editor" runstate="Runnable" testcasecount="6" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.016259" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1010" name="TreeElementUtilityTests" fullname="Mapbox.Editor.TreeElementUtilityTests" classname="Mapbox.Editor.TreeElementUtilityTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.007465" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1014" name="FindCommonAncestorsWithinListWorks" fullname="Mapbox.Editor.TreeElementUtilityTests.FindCommonAncestorsWithinListWorks" methodname="FindCommonAncestorsWithinListWorks" classname="Mapbox.Editor.TreeElementUtilityTests" runstate="Runnable" seed="1894790512" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.003026" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="TestListToTreeThrowsExceptionIfRootIsInvalidDepth" fullname="Mapbox.Editor.TreeElementUtilityTests.TestListToTreeThrowsExceptionIfRootIsInvalidDepth" methodname="TestListToTreeThrowsExceptionIfRootIsInvalidDepth" classname="Mapbox.Editor.TreeElementUtilityTests" runstate="Runnable" seed="1099585499" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.000409" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="TestListToTreeWorks" fullname="Mapbox.Editor.TreeElementUtilityTests.TestListToTreeWorks" methodname="TestListToTreeWorks" classname="Mapbox.Editor.TreeElementUtilityTests" runstate="Runnable" seed="1737307944" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.000406" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="TestTreeToListWorks" fullname="Mapbox.Editor.TreeElementUtilityTests.TestTreeToListWorks" methodname="TestTreeToListWorks" classname="Mapbox.Editor.TreeElementUtilityTests" runstate="Runnable" seed="1613628102" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.000786" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1015" name="TreeModelTests" fullname="Mapbox.Editor.TreeModelTests" classname="Mapbox.Editor.TreeModelTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.007076" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1016" name="TestTreeModelCanAddElements" fullname="Mapbox.Editor.TreeModelTests.TestTreeModelCanAddElements" methodname="TestTreeModelCanAddElements" classname="Mapbox.Editor.TreeModelTests" runstate="Runnable" seed="249102997" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.002104" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="TestTreeModelCanRemoveElements" fullname="Mapbox.Editor.TreeModelTests.TestTreeModelCanRemoveElements" methodname="TestTreeModelCanRemoveElements" classname="Mapbox.Editor.TreeModelTests" runstate="Runnable" seed="1652059598" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.001030" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+        <test-suite type="TestSuite" id="1150" name="MapboxSdkCs" fullname="Mapbox.MapboxSdkCs" runstate="Runnable" testcasecount="91" result="Failed" site="Child" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:11:13Z" duration="52.863939" total="91" passed="74" failed="16" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1151" name="UnitTest" fullname="Mapbox.MapboxSdkCs.UnitTest" runstate="Runnable" testcasecount="91" result="Failed" site="Child" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:11:13Z" duration="52.857655" total="91" passed="74" failed="16" inconclusive="0" skipped="1" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1022" name="AngleSmoothingTest" fullname="Mapbox.MapboxSdkCs.UnitTest.AngleSmoothingTest" classname="Mapbox.MapboxSdkCs.UnitTest.AngleSmoothingTest" runstate="Runnable" testcasecount="4" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.038055" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1024" name="Average" fullname="Mapbox.MapboxSdkCs.UnitTest.AngleSmoothingTest.Average" methodname="Average" classname="Mapbox.MapboxSdkCs.UnitTest.AngleSmoothingTest" runstate="Runnable" seed="1867807366" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.006201" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+5.000 => 5.000
+5.000 => 5.000
+-5.000 => -5.000
+355.000 => 355.000
+140.000 => 140.000
+140.000 => 140.000
+]]></output>
+              </test-case>
+              <test-case id="1025" name="LowPass" fullname="Mapbox.MapboxSdkCs.UnitTest.AngleSmoothingTest.LowPass" methodname="LowPass" classname="Mapbox.MapboxSdkCs.UnitTest.AngleSmoothingTest" runstate="Runnable" seed="1069622879" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.017695" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+45.000 => 45.000
+90.000 => 90.000
+135.000 => 135.000
+180.000 => 180.000
+225.000 => -135.000
+-135.000 => -135.000
+225.000 => 225.000
+You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+45.000 => 45.000
+90.000 => 67.500
+135.000 => 102.764
+180.000 => 146.451
+225.000 => -166.253
+-166.250 => -166.250
+193.750 => 193.750
+You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+355.000 => -5.000
+355.000 => -5.000
+5.000 => 5.000
+5.000 => 5.000
+5.000 => 5.000
+5.000 => 5.000
+5.000 => 5.000
+You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+355.000 => -5.000
+355.000 => -5.000
+10.000 => 2.500
+10.000 => 6.266
+10.000 => 8.139
+8.140 => 8.140
+8.140 => 8.140
+355.000 => -5.000
+10.000 => 2.500
+10.000 => 6.266
+10.000 => 8.139
+320.000 => -15.978
+-15.980 => -15.980
+344.020 => 344.020
+]]></output>
+              </test-case>
+              <test-case id="1023" name="NoOp" fullname="Mapbox.MapboxSdkCs.UnitTest.AngleSmoothingTest.NoOp" methodname="NoOp" classname="Mapbox.MapboxSdkCs.UnitTest.AngleSmoothingTest" runstate="Runnable" seed="1012077673" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.000846" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+]]></output>
+              </test-case>
+              <test-case id="1026" name="Weighted" fullname="Mapbox.MapboxSdkCs.UnitTest.AngleSmoothingTest.Weighted" methodname="Weighted" classname="Mapbox.MapboxSdkCs.UnitTest.AngleSmoothingTest" runstate="Runnable" seed="1757878969" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.010460" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+45.000 => 45.000
+90.000 => 59.639
+135.000 => 84.190
+180.000 => 118.624
+225.000 => 165.742
+165.740 => 165.740
+165.740 => 165.740
+You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+350.000 => -10.000
+355.000 => -8.334
+5.000 => -3.896
+10.000 => 0.747
+10.000 => 3.851
+3.850 => 3.850
+3.850 => 3.850
+You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+20.000 => 20.000
+15.000 => 18.334
+350.000 => 8.971
+345.000 => 0.882
+330.000 => -9.567
+-9.570 => -9.570
+350.430 => 350.430
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1027" name="BboxToVector2dBoundsConverterTest" fullname="Mapbox.MapboxSdkCs.UnitTest.BboxToVector2dBoundsConverterTest" classname="Mapbox.MapboxSdkCs.UnitTest.BboxToVector2dBoundsConverterTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.010581" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1028" name="Deserialize" fullname="Mapbox.MapboxSdkCs.UnitTest.BboxToVector2dBoundsConverterTest.Deserialize" methodname="Deserialize" classname="Mapbox.MapboxSdkCs.UnitTest.BboxToVector2dBoundsConverterTest" runstate="Runnable" seed="746257914" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.001208" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="Serialize" fullname="Mapbox.MapboxSdkCs.UnitTest.BboxToVector2dBoundsConverterTest.Serialize" methodname="Serialize" classname="Mapbox.MapboxSdkCs.UnitTest.BboxToVector2dBoundsConverterTest" runstate="Runnable" seed="1856977541" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.005429" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1030" name="BearingFilterTest" fullname="Mapbox.MapboxSdkCs.UnitTest.BearingFilterTest" classname="Mapbox.MapboxSdkCs.UnitTest.BearingFilterTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.005638" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1031" name="InvalidValues" fullname="Mapbox.MapboxSdkCs.UnitTest.BearingFilterTest.InvalidValues" methodname="InvalidValues" classname="Mapbox.MapboxSdkCs.UnitTest.BearingFilterTest" runstate="Runnable" seed="1370127603" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.001774" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1032" name="ToStringTest" fullname="Mapbox.MapboxSdkCs.UnitTest.BearingFilterTest.ToStringTest" methodname="ToStringTest" classname="Mapbox.MapboxSdkCs.UnitTest.BearingFilterTest" runstate="Runnable" seed="1283915008" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.000296" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1033" name="CanonicalTileIdTest" fullname="Mapbox.MapboxSdkCs.UnitTest.CanonicalTileIdTest" classname="Mapbox.MapboxSdkCs.UnitTest.CanonicalTileIdTest" runstate="Runnable" testcasecount="1" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.008384" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1034" name="ToVector2d" fullname="Mapbox.MapboxSdkCs.UnitTest.CanonicalTileIdTest.ToVector2d" methodname="ToVector2d" classname="Mapbox.MapboxSdkCs.UnitTest.CanonicalTileIdTest" runstate="Runnable" seed="965437300" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:20Z" duration="0.005981" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1035" name="CompressionTest" fullname="Mapbox.MapboxSdkCs.UnitTest.CompressionTest" classname="Mapbox.MapboxSdkCs.UnitTest.CompressionTest" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:21Z" duration="0.251949" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1038" name="Corrupt" fullname="Mapbox.MapboxSdkCs.UnitTest.CompressionTest.Corrupt" methodname="Corrupt" classname="Mapbox.MapboxSdkCs.UnitTest.CompressionTest" runstate="Runnable" seed="597104129" result="Passed" start-time="2025-11-21 19:10:20Z" end-time="2025-11-21 19:10:21Z" duration="0.125392" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1039" name="Decompress" fullname="Mapbox.MapboxSdkCs.UnitTest.CompressionTest.Decompress" methodname="Decompress" classname="Mapbox.MapboxSdkCs.UnitTest.CompressionTest" runstate="Runnable" seed="1989469087" result="Failed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.122797" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: less than 55240
+  But was:  55240
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.CompressionTest+<Decompress>d__6.MoveNext () [0x000ad] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_Compression.cs:145
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[EditMode tests in Editor
+]]></output>
+              </test-case>
+              <test-case id="1036" name="Empty" fullname="Mapbox.MapboxSdkCs.UnitTest.CompressionTest.Empty" methodname="Empty" classname="Mapbox.MapboxSdkCs.UnitTest.CompressionTest" runstate="Runnable" seed="1448946181" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.000365" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1037" name="NotCompressed" fullname="Mapbox.MapboxSdkCs.UnitTest.CompressionTest.NotCompressed" methodname="NotCompressed" classname="Mapbox.MapboxSdkCs.UnitTest.CompressionTest" runstate="Runnable" seed="1698819736" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.000190" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1040" name="DirectionResourceTest" fullname="Mapbox.MapboxSdkCs.UnitTest.DirectionResourceTest" classname="Mapbox.MapboxSdkCs.UnitTest.DirectionResourceTest" runstate="Runnable" testcasecount="4" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.007090" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1044" name="GetUrl" fullname="Mapbox.MapboxSdkCs.UnitTest.DirectionResourceTest.GetUrl" methodname="GetUrl" classname="Mapbox.MapboxSdkCs.UnitTest.DirectionResourceTest" runstate="Runnable" seed="2099892229" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.003478" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1041" name="SetInvalidBearings" fullname="Mapbox.MapboxSdkCs.UnitTest.DirectionResourceTest.SetInvalidBearings" methodname="SetInvalidBearings" classname="Mapbox.MapboxSdkCs.UnitTest.DirectionResourceTest" runstate="Runnable" seed="1896191096" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.000281" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="SetInvalidRadiuses_Mismatched" fullname="Mapbox.MapboxSdkCs.UnitTest.DirectionResourceTest.SetInvalidRadiuses_Mismatched" methodname="SetInvalidRadiuses_Mismatched" classname="Mapbox.MapboxSdkCs.UnitTest.DirectionResourceTest" runstate="Runnable" seed="1556506529" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.000181" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1043" name="SetInvalidRadiuses_TooSmall" fullname="Mapbox.MapboxSdkCs.UnitTest.DirectionResourceTest.SetInvalidRadiuses_TooSmall" methodname="SetInvalidRadiuses_TooSmall" classname="Mapbox.MapboxSdkCs.UnitTest.DirectionResourceTest" runstate="Runnable" seed="1499317990" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.000185" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1045" name="DirectionsTest" fullname="Mapbox.MapboxSdkCs.UnitTest.DirectionsTest" classname="Mapbox.MapboxSdkCs.UnitTest.DirectionsTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.013024" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1046" name="SerializesAndDeserializesBasic" fullname="Mapbox.MapboxSdkCs.UnitTest.DirectionsTest.SerializesAndDeserializesBasic" methodname="SerializesAndDeserializesBasic" classname="Mapbox.MapboxSdkCs.UnitTest.DirectionsTest" runstate="Runnable" seed="1829171391" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.007418" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1047" name="SerializesAndDeserializesWithSteps" fullname="Mapbox.MapboxSdkCs.UnitTest.DirectionsTest.SerializesAndDeserializesWithSteps" methodname="SerializesAndDeserializesWithSteps" classname="Mapbox.MapboxSdkCs.UnitTest.DirectionsTest" runstate="Runnable" seed="1984276737" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.002722" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1048" name="FileSourceTest" fullname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest" classname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:22Z" duration="1.184830" total="6" passed="4" failed="1" inconclusive="0" skipped="1" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1050" name="MultipleRequests" fullname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest.MultipleRequests" methodname="MultipleRequests" classname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest" runstate="Runnable" seed="1574794026" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.322934" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1049" name="Request" fullname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest.Request" methodname="Request" classname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest" runstate="Runnable" seed="425710199" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.080586" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1051" name="RequestCancel" fullname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest.RequestCancel" methodname="RequestCancel" classname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest" runstate="Ignored" seed="1836386051" result="Skipped" label="Ignored" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.000423" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="_SKIPREASON" value="test ignored: Request.Cancel() does not work on some devices" />
+                </properties>
+                <reason>
+                  <message><![CDATA[test ignored: Request.Cancel() does not work on some devices]]></message>
+                </reason>
+              </test-case>
+              <test-case id="1052" name="RequestDnsError" fullname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest.RequestDnsError" methodname="RequestDnsError" classname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest" runstate="Runnable" seed="295837749" result="Passed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:21Z" duration="0.020553" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1053" name="RequestForbidden" fullname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest.RequestForbidden" methodname="RequestForbidden" classname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest" runstate="Runnable" seed="99733973" result="Failed" start-time="2025-11-21 19:10:21Z" end-time="2025-11-21 19:10:22Z" duration="0.752018" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[Unhandled log message: '[Exception] AssertionException:   Expected: 403
+  But was:  404
+'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                  <stack-trace><![CDATA[NUnit.Framework.Assert.That[TActual] (TActual actual, NUnit.Framework.Constraints.IResolveConstraint expression, System.String message, System.Object[] args) (at <f577cd9686154d6ab10efd7e65e64366>:0)
+NUnit.Framework.Assert.AreEqual (System.Object expected, System.Object actual) (at <f577cd9686154d6ab10efd7e65e64366>:0)
+Mapbox.MapboxSdkCs.UnitTest.FileSourceTest+<>c.<RequestForbidden>b__8_0 (Mapbox.Platform.Response res) (at Assets/Mapbox/Core/mapbox-sdk-cs/Tests/UnitTests/Editor/MapboxUnitTests_FileSource.cs:215)
+Mapbox.Platform.FileSource+<>c__DisplayClass9_0.<proxyResponse>b__0 (Mapbox.Platform.Response response) (at Assets/Mapbox/Core/mapbox-sdk-cs/Platform/FileSource.cs:140)
+Mapbox.Unity.Utilities.HTTPRequest+<DoRequest>d__12.MoveNext () (at Assets/Mapbox/Unity/Utilities/HTTPRequest.cs:96)
+Mapbox.Unity.Utilities.Runnable+Routine.MoveNext () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:130)
+Mapbox.Unity.Utilities.Runnable.UpdateRoutines () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:168)
+Mapbox.Unity.Utilities.Runnable.UpdateRunnable () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:90)
+UnityEditor.EditorApplication.Internal_CallUpdateFunctions () (at <9d58b7ff89f8466b9ad84b9b8bc91942>:0)
+
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[AssertionException:   Expected: 403
+  But was:  404
+
+NUnit.Framework.Assert.That[TActual] (TActual actual, NUnit.Framework.Constraints.IResolveConstraint expression, System.String message, System.Object[] args) (at <f577cd9686154d6ab10efd7e65e64366>:0)
+NUnit.Framework.Assert.AreEqual (System.Object expected, System.Object actual) (at <f577cd9686154d6ab10efd7e65e64366>:0)
+Mapbox.MapboxSdkCs.UnitTest.FileSourceTest+<>c.<RequestForbidden>b__8_0 (Mapbox.Platform.Response res) (at Assets/Mapbox/Core/mapbox-sdk-cs/Tests/UnitTests/Editor/MapboxUnitTests_FileSource.cs:215)
+Mapbox.Platform.FileSource+<>c__DisplayClass9_0.<proxyResponse>b__0 (Mapbox.Platform.Response response) (at Assets/Mapbox/Core/mapbox-sdk-cs/Platform/FileSource.cs:140)
+Mapbox.Unity.Utilities.HTTPRequest+<DoRequest>d__12.MoveNext () (at Assets/Mapbox/Unity/Utilities/HTTPRequest.cs:96)
+Mapbox.Unity.Utilities.Runnable+Routine.MoveNext () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:130)
+Mapbox.Unity.Utilities.Runnable.UpdateRoutines () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:168)
+Mapbox.Unity.Utilities.Runnable.UpdateRunnable () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:90)
+UnityEditor.EditorApplication.Internal_CallUpdateFunctions () (at <9d58b7ff89f8466b9ad84b9b8bc91942>:0)
+
+]]></output>
+              </test-case>
+              <test-case id="1054" name="WaitWithNoRequests" fullname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest.WaitWithNoRequests" methodname="WaitWithNoRequests" classname="Mapbox.MapboxSdkCs.UnitTest.FileSourceTest" runstate="Runnable" seed="735901635" result="Passed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.004035" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1055" name="ForwardGeocodeResourceTest" fullname="Mapbox.MapboxSdkCs.UnitTest.ForwardGeocodeResourceTest" classname="Mapbox.MapboxSdkCs.UnitTest.ForwardGeocodeResourceTest" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.003944" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1058" name="GetUrl" fullname="Mapbox.MapboxSdkCs.UnitTest.ForwardGeocodeResourceTest.GetUrl" methodname="GetUrl" classname="Mapbox.MapboxSdkCs.UnitTest.ForwardGeocodeResourceTest" runstate="Runnable" seed="639965528" result="Failed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.000357" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected string length 136 but was 140. Strings differ at index 61.
+  Expected: "...g/v5/mapbox.places/Minneapolis++MN.json?autocomplete=false..."
+  But was:  "...g/v5/mapbox.places/Minneapolis%2C%20MN.json?autocomplete=f..."
+  --------------------------------------------^
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.ForwardGeocodeResourceTest.GetUrl () [0x0007e] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_ForwardGeocodeResource.cs:88
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1057" name="SetInvalidCountries" fullname="Mapbox.MapboxSdkCs.UnitTest.ForwardGeocodeResourceTest.SetInvalidCountries" methodname="SetInvalidCountries" classname="Mapbox.MapboxSdkCs.UnitTest.ForwardGeocodeResourceTest" runstate="Runnable" seed="368573904" result="Passed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.000608" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="SetInvalidTypes" fullname="Mapbox.MapboxSdkCs.UnitTest.ForwardGeocodeResourceTest.SetInvalidTypes" methodname="SetInvalidTypes" classname="Mapbox.MapboxSdkCs.UnitTest.ForwardGeocodeResourceTest" runstate="Runnable" seed="583440234" result="Passed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.000255" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1059" name="GeocoderTest" fullname="Mapbox.MapboxSdkCs.UnitTest.GeocoderTest" classname="Mapbox.MapboxSdkCs.UnitTest.GeocoderTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.012779" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1061" name="SerializesAndDeserializesForward" fullname="Mapbox.MapboxSdkCs.UnitTest.GeocoderTest.SerializesAndDeserializesForward" methodname="SerializesAndDeserializesForward" classname="Mapbox.MapboxSdkCs.UnitTest.GeocoderTest" runstate="Runnable" seed="356827375" result="Passed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.008156" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1060" name="SerializesAndDeserializesReverse" fullname="Mapbox.MapboxSdkCs.UnitTest.GeocoderTest.SerializesAndDeserializesReverse" methodname="SerializesAndDeserializesReverse" classname="Mapbox.MapboxSdkCs.UnitTest.GeocoderTest" runstate="Runnable" seed="320263163" result="Passed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.002074" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1073" name="LonLatToVector2dConverterTest" fullname="Mapbox.MapboxSdkCs.UnitTest.LonLatToVector2dConverterTest" classname="Mapbox.MapboxSdkCs.UnitTest.LonLatToVector2dConverterTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.003313" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1074" name="Deserialize" fullname="Mapbox.MapboxSdkCs.UnitTest.LonLatToVector2dConverterTest.Deserialize" methodname="Deserialize" classname="Mapbox.MapboxSdkCs.UnitTest.LonLatToVector2dConverterTest" runstate="Runnable" seed="932678220" result="Passed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.000278" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1075" name="Serialize" fullname="Mapbox.MapboxSdkCs.UnitTest.LonLatToVector2dConverterTest.Serialize" methodname="Serialize" classname="Mapbox.MapboxSdkCs.UnitTest.LonLatToVector2dConverterTest" runstate="Runnable" seed="142054589" result="Passed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.000149" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1083" name="MapMatcherTest" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:25Z" duration="3.357298" total="15" passed="4" failed="11" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1096" name="AllParameters" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.AllParameters" methodname="AllParameters" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="1774050620" result="Failed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.102720" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Matching code != 'Ok'
+  Expected string length 2 but was 9. Strings differ at index 0.
+  Expected: "Ok"
+  But was:  "NoSegment"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.commonBasicResponseAsserts (Mapbox.MapMatching.MapMatchingResponse matchingResponse) [0x00025] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:679
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<AllParameters>d__17.MoveNext () [0x00169] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:587
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1088" name="AlternativesWithSteps" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.AlternativesWithSteps" methodname="AlternativesWithSteps" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="1727695766" result="Failed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.102860" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Wrong number of intersections
+  Expected: 3
+  But was:  2
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<AlternativesWithSteps>d__9.MoveNext () [0x00242] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:280
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1092" name="Annotation" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.Annotation" methodname="Annotation" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="901466321" result="Failed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.115162" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Annotation has wrong distnce
+  Expected: greater than or equal to 42.0d
+  But was:  33.799999999999997d
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<Annotation>d__13.MoveNext () [0x001a9] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:427
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1084" name="AsSimpleAsPossible" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.AsSimpleAsPossible" methodname="AsSimpleAsPossible" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="398568390" result="Failed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.103071" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Wrong WeightName
+  Expected string length 11 but was 4. Strings differ at index 0.
+  Expected: "routability"
+  But was:  "auto"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<AsSimpleAsPossible>d__4.MoveNext () [0x00284] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:80
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1097" name="CoordinatesNull" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.CoordinatesNull" methodname="CoordinatesNull" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="1989528963" result="Passed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:22Z" duration="0.006608" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1098" name="InvalidCoordinate" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.InvalidCoordinate" methodname="InvalidCoordinate" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="1733753998" result="Failed" start-time="2025-11-21 19:10:22Z" end-time="2025-11-21 19:10:23Z" duration="0.197725" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Matching message not as expected
+  Expected string length 42 but was 35. Strings differ at index 0.
+  Expected: "Coordinate is invalid: 32.71204,-117.17283"
+  But was:  "Latitude must be between -90 and 90"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<InvalidCoordinate>d__19.MoveNext () [0x001a0] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:671
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1094" name="LanguageEnglish" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.LanguageEnglish" methodname="LanguageEnglish" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="338749863" result="Failed" start-time="2025-11-21 19:10:23Z" end-time="2025-11-21 19:10:23Z" duration="0.100960" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Step[0]:Instruction not as expected
+  String lengths are both 39. Strings differ at index 0.
+  Expected: "Head northeast on Rechte Wienzeile (B1)"
+  But was:  "Drive northeast on Rechte Wienzeile/B1."
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<LanguageEnglish>d__15.MoveNext () [0x00156] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:505
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1095" name="LanguageGerman" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.LanguageGerman" methodname="LanguageGerman" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="1451104483" result="Failed" start-time="2025-11-21 19:10:23Z" end-time="2025-11-21 19:10:23Z" duration="0.171682" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Step[0]:Instruction not as expected
+  Expected string length 55 but was 50. Strings differ at index 0.
+  Expected: "Fahren Sie Richtung Nordosten auf Rechte Wienzeile (B1)"
+  But was:  "Auf Rechte Wienzeile/B1 Richtung Nordosten fahren."
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<LanguageGerman>d__16.MoveNext () [0x00162] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:541
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1086" name="NoSegment" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.NoSegment" methodname="NoSegment" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="642806127" result="Failed" start-time="2025-11-21 19:10:23Z" end-time="2025-11-21 19:10:23Z" duration="0.102686" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Matchings are NULL
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<NoSegment>d__7.MoveNext () [0x00186] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:199
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1090" name="OverviewFull" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.OverviewFull" methodname="OverviewFull" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="763787998" result="Passed" start-time="2025-11-21 19:10:23Z" end-time="2025-11-21 19:10:23Z" duration="0.180889" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1089" name="OverviewSimplified" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.OverviewSimplified" methodname="OverviewSimplified" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="575801450" result="Failed" start-time="2025-11-21 19:10:23Z" end-time="2025-11-21 19:10:23Z" duration="0.113601" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Wrong number of vertices in match geometry
+  Expected: greater than or equal to 14
+  But was:  10
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<OverviewSimplified>d__10.MoveNext () [0x001b7] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:317
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1085" name="Profiles" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.Profiles" methodname="Profiles" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="968366619" result="Passed" start-time="2025-11-21 19:10:23Z" end-time="2025-11-21 19:10:25Z" duration="1.657973" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1087" name="Radiuses" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.Radiuses" methodname="Radiuses" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="443171574" result="Failed" start-time="2025-11-21 19:10:25Z" end-time="2025-11-21 19:10:25Z" duration="0.101777" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Matching code != 'Ok'
+  Expected string length 2 but was 7. Strings differ at index 0.
+  Expected: "Ok"
+  But was:  "NoMatch"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.commonBasicResponseAsserts (Mapbox.MapMatching.MapMatchingResponse matchingResponse) [0x00025] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:679
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<Radiuses>d__8.MoveNext () [0x000fc] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:231
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1093" name="Tidy" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.Tidy" methodname="Tidy" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="1563053841" result="Failed" start-time="2025-11-21 19:10:25Z" end-time="2025-11-21 19:10:25Z" duration="0.100795" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Tracepoints is NULL
+  Expected: null
+  But was:  <Mapbox.MapMatching.Tracepoint>
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<Tidy>d__14.MoveNext () [0x001f6] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:468
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1091" name="Timestamps" fullname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.Timestamps" methodname="Timestamps" classname="Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest" runstate="Runnable" seed="192083305" result="Passed" start-time="2025-11-21 19:10:25Z" end-time="2025-11-21 19:10:25Z" duration="0.192874" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1076" name="MapTest" fullname="Mapbox.MapboxSdkCs.UnitTest.MapTest" classname="Mapbox.MapboxSdkCs.UnitTest.MapTest" runstate="Runnable" testcasecount="6" result="Passed" start-time="2025-11-21 19:10:25Z" end-time="2025-11-21 19:10:29Z" duration="3.530101" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1079" name="ChangeTilesetId" fullname="Mapbox.MapboxSdkCs.UnitTest.MapTest.ChangeTilesetId" methodname="ChangeTilesetId" classname="Mapbox.MapboxSdkCs.UnitTest.MapTest" runstate="Runnable" seed="662016814" result="Passed" start-time="2025-11-21 19:10:25Z" end-time="2025-11-21 19:10:26Z" duration="1.137615" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1078" name="RasterHelsinki" fullname="Mapbox.MapboxSdkCs.UnitTest.MapTest.RasterHelsinki" methodname="RasterHelsinki" classname="Mapbox.MapboxSdkCs.UnitTest.MapTest" runstate="Runnable" seed="1858254352" result="Passed" start-time="2025-11-21 19:10:26Z" end-time="2025-11-21 19:10:28Z" duration="1.153692" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1080" name="SetVector2dBoundsZoom" fullname="Mapbox.MapboxSdkCs.UnitTest.MapTest.SetVector2dBoundsZoom" methodname="SetVector2dBoundsZoom" classname="Mapbox.MapboxSdkCs.UnitTest.MapTest" runstate="Runnable" seed="547850309" result="Passed" start-time="2025-11-21 19:10:28Z" end-time="2025-11-21 19:10:28Z" duration="0.000945" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="TileMax" fullname="Mapbox.MapboxSdkCs.UnitTest.MapTest.TileMax" methodname="TileMax" classname="Mapbox.MapboxSdkCs.UnitTest.MapTest" runstate="Runnable" seed="984463581" result="Passed" start-time="2025-11-21 19:10:28Z" end-time="2025-11-21 19:10:28Z" duration="0.008744" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1077" name="World" fullname="Mapbox.MapboxSdkCs.UnitTest.MapTest.World" methodname="World" classname="Mapbox.MapboxSdkCs.UnitTest.MapTest" runstate="Runnable" seed="1340586563" result="Passed" start-time="2025-11-21 19:10:28Z" end-time="2025-11-21 19:10:29Z" duration="1.225115" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="Zoom" fullname="Mapbox.MapboxSdkCs.UnitTest.MapTest.Zoom" methodname="Zoom" classname="Mapbox.MapboxSdkCs.UnitTest.MapTest" runstate="Runnable" seed="1474356018" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.000461" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1099" name="PolylineToVector2dListConverterTest" fullname="Mapbox.MapboxSdkCs.UnitTest.PolylineToVector2dListConverterTest" classname="Mapbox.MapboxSdkCs.UnitTest.PolylineToVector2dListConverterTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.004543" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1100" name="Deserialize" fullname="Mapbox.MapboxSdkCs.UnitTest.PolylineToVector2dListConverterTest.Deserialize" methodname="Deserialize" classname="Mapbox.MapboxSdkCs.UnitTest.PolylineToVector2dListConverterTest" runstate="Runnable" seed="1367310948" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.001332" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="Serialize" fullname="Mapbox.MapboxSdkCs.UnitTest.PolylineToVector2dListConverterTest.Serialize" methodname="Serialize" classname="Mapbox.MapboxSdkCs.UnitTest.PolylineToVector2dListConverterTest" runstate="Runnable" seed="1240901464" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.000135" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1102" name="PolylineUtilsTest" fullname="Mapbox.MapboxSdkCs.UnitTest.PolylineUtilsTest" classname="Mapbox.MapboxSdkCs.UnitTest.PolylineUtilsTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.003350" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1103" name="TestDecode" fullname="Mapbox.MapboxSdkCs.UnitTest.PolylineUtilsTest.TestDecode" methodname="TestDecode" classname="Mapbox.MapboxSdkCs.UnitTest.PolylineUtilsTest" runstate="Runnable" seed="434561380" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.000333" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1104" name="TestEncode" fullname="Mapbox.MapboxSdkCs.UnitTest.PolylineUtilsTest.TestEncode" methodname="TestEncode" classname="Mapbox.MapboxSdkCs.UnitTest.PolylineUtilsTest" runstate="Runnable" seed="732981624" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.000283" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1105" name="ReverseGeocodeResourceTest" fullname="Mapbox.MapboxSdkCs.UnitTest.ReverseGeocodeResourceTest" classname="Mapbox.MapboxSdkCs.UnitTest.ReverseGeocodeResourceTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.004260" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1107" name="GetUrl" fullname="Mapbox.MapboxSdkCs.UnitTest.ReverseGeocodeResourceTest.GetUrl" methodname="GetUrl" classname="Mapbox.MapboxSdkCs.UnitTest.ReverseGeocodeResourceTest" runstate="Runnable" seed="1589215793" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.001620" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1106" name="SetInvalidTypes" fullname="Mapbox.MapboxSdkCs.UnitTest.ReverseGeocodeResourceTest.SetInvalidTypes" methodname="SetInvalidTypes" classname="Mapbox.MapboxSdkCs.UnitTest.ReverseGeocodeResourceTest" runstate="Runnable" seed="704395874" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.000318" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1108" name="SQLiteCacheTest" fullname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest" classname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest" runstate="Runnable" testcasecount="7" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:11:02Z" duration="32.930883" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1109" name="InsertSameTileNoOverwrite" fullname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest.InsertSameTileNoOverwrite" methodname="InsertSameTileNoOverwrite" classname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest" runstate="Runnable" seed="427084198" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:29Z" duration="0.479345" asserts="0">
+                <properties>
+                  <property name="Order" value="1" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[SQLiteCacheTest.InsertSameTileNoOverwrite] 1000 items, overall time: 0.046s avg: 0.000s min: 0.000s max: 0.019s stdDev: 0.001s
+]]></output>
+              </test-case>
+              <test-case id="1110" name="InsertSameTileForceOverwrite" fullname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest.InsertSameTileForceOverwrite" methodname="InsertSameTileForceOverwrite" classname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest" runstate="Runnable" seed="2001635981" result="Passed" start-time="2025-11-21 19:10:29Z" end-time="2025-11-21 19:10:30Z" duration="1.090455" asserts="0">
+                <properties>
+                  <property name="Order" value="2" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[SQLiteCacheTest.InsertSameTileForceOverwrite] 1000 items, overall time: 0.209s avg: 0.000s min: 0.000s max: 0.016s stdDev: 0.001s
+]]></output>
+              </test-case>
+              <test-case id="1111" name="ConcurrentTilesetInsert" fullname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest.ConcurrentTilesetInsert" methodname="ConcurrentTilesetInsert" classname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest" runstate="Runnable" seed="1326168142" result="Passed" start-time="2025-11-21 19:10:30Z" end-time="2025-11-21 19:10:36Z" duration="5.677068" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="Order" value="3" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[about to insert 960 tiles for each tileset
+coroutine [concurrent1] started
+coroutine [concurrent2] started
+coroutine [concurrent3] started
+coroutine [concurrent4] started
+coroutine [concurrent2] finished
+[concurrent2] 960 items, overall time: 0.746s avg: 0.001s min: 0.000s max: 0.004s stdDev: 0.001s
+coroutine [concurrent1] finished
+[concurrent1] 960 items, overall time: 0.864s avg: 0.001s min: 0.000s max: 0.007s stdDev: 0.001s
+coroutine [concurrent3] finished
+[concurrent3] 960 items, overall time: 0.940s avg: 0.001s min: 0.000s max: 0.009s stdDev: 0.002s
+coroutine [concurrent4] finished
+[concurrent4] 960 items, overall time: 1.117s avg: 0.001s min: 0.000s max: 0.015s stdDev: 0.003s
+]]></output>
+              </test-case>
+              <test-case id="1112" name="VerifyTilesFromConcurrentInsert" fullname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest.VerifyTilesFromConcurrentInsert" methodname="VerifyTilesFromConcurrentInsert" classname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest" runstate="Runnable" seed="1988916386" result="Passed" start-time="2025-11-21 19:10:36Z" end-time="2025-11-21 19:10:41Z" duration="4.595091" asserts="0">
+                <properties>
+                  <property name="Order" value="4" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[verifying concurrently inserted tiles ...
+all tiles in cache!
+]]></output>
+              </test-case>
+              <test-case id="1113" name="Prune" fullname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest.Prune" methodname="Prune" classname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest" runstate="Runnable" seed="412884273" result="Passed" start-time="2025-11-21 19:10:41Z" end-time="2025-11-21 19:10:56Z" duration="15.704866" asserts="0">
+                <properties>
+                  <property name="Order" value="5" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[about to insert 6021 tiles
+[SQLiteCacheTest.Prune] 6021 items, overall time: 8.438s avg: 0.001s min: 0.000s max: 0.030s stdDev: 0.005s
+]]></output>
+              </test-case>
+              <test-case id="1114" name="Clear" fullname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest.Clear" methodname="Clear" classname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest" runstate="Runnable" seed="60405668" result="Passed" start-time="2025-11-21 19:10:56Z" end-time="2025-11-21 19:11:02Z" duration="5.348122" asserts="0">
+                <properties>
+                  <property name="Order" value="6" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[deleting C:\Users\Gaurav Nagar\AppData\LocalLow\DefaultCompany\BTPFinal\cache\UNITTEST.db
+]]></output>
+              </test-case>
+              <test-case id="1115" name="ReInit" fullname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest.ReInit" methodname="ReInit" classname="Mapbox.MapboxSdkCs.UnitTest.SQLiteCacheTest" runstate="Runnable" seed="447949178" result="Passed" start-time="2025-11-21 19:11:02Z" end-time="2025-11-21 19:11:02Z" duration="0.007045" asserts="0">
+                <properties>
+                  <property name="Order" value="7" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1119" name="TileCoverTest" fullname="Mapbox.MapboxSdkCs.UnitTest.TileCoverTest" classname="Mapbox.MapboxSdkCs.UnitTest.TileCoverTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:11:02Z" end-time="2025-11-21 19:11:02Z" duration="0.045591" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1121" name="Helsinki" fullname="Mapbox.MapboxSdkCs.UnitTest.TileCoverTest.Helsinki" methodname="Helsinki" classname="Mapbox.MapboxSdkCs.UnitTest.TileCoverTest" runstate="Runnable" seed="510627684" result="Passed" start-time="2025-11-21 19:11:02Z" end-time="2025-11-21 19:11:02Z" duration="0.000999" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1120" name="World" fullname="Mapbox.MapboxSdkCs.UnitTest.TileCoverTest.World" methodname="World" classname="Mapbox.MapboxSdkCs.UnitTest.TileCoverTest" runstate="Runnable" seed="1159894953" result="Passed" start-time="2025-11-21 19:11:02Z" end-time="2025-11-21 19:11:02Z" duration="0.011539" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1122" name="TileJSONTest" fullname="Mapbox.MapboxSdkCs.UnitTest.TileJSONTest" classname="Mapbox.MapboxSdkCs.UnitTest.TileJSONTest" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2025-11-21 19:11:02Z" end-time="2025-11-21 19:11:03Z" duration="1.044809" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1124" name="ConcatenatedVectorTilesets" fullname="Mapbox.MapboxSdkCs.UnitTest.TileJSONTest.ConcatenatedVectorTilesets" methodname="ConcatenatedVectorTilesets" classname="Mapbox.MapboxSdkCs.UnitTest.TileJSONTest" runstate="Runnable" seed="683759748" result="Passed" start-time="2025-11-21 19:11:02Z" end-time="2025-11-21 19:11:02Z" duration="0.617802" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1126" name="MapboxEmerald" fullname="Mapbox.MapboxSdkCs.UnitTest.TileJSONTest.MapboxEmerald" methodname="MapboxEmerald" classname="Mapbox.MapboxSdkCs.UnitTest.TileJSONTest" runstate="Runnable" seed="1130746692" result="Failed" label="Error" start-time="2025-11-21 19:11:02Z" end-time="2025-11-21 19:11:03Z" duration="0.081783" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[System.ArgumentException : The actual value must be a string or a non-null IEnumerable or DirectoryInfo
+Parameter name: actual]]></message>
+                  <stack-trace><![CDATA[  at NUnit.Framework.Constraints.EmptyConstraint.ApplyTo (System.Object actual) [0x00018] in <f577cd9686154d6ab10efd7e65e64366>:0 
+  at NUnit.Framework.Constraints.NotConstraint.ApplyTo (System.Object actual) [0x00006] in <f577cd9686154d6ab10efd7e65e64366>:0 
+  at NUnit.Framework.Assert.That[TActual] (TActual actual, NUnit.Framework.Constraints.IResolveConstraint expression, System.String message, System.Object[] args) [0x0000b] in <f577cd9686154d6ab10efd7e65e64366>:0 
+  at NUnit.Framework.Assert.IsNotEmpty (System.String aString, System.String message, System.Object[] args) [0x0000b] in <f577cd9686154d6ab10efd7e65e64366>:0 
+  at Mapbox.MapboxSdkCs.UnitTest.TileJSONTest.testsCommonToVectorAndRasterTilesets (Mapbox.Platform.TilesetTileJSON.TileJSONResponse response, System.String id, System.Int32 minZoom, System.Int32 maxZoom, System.Double boundsWest, System.Double boundsSouth, System.Double boundsEast, System.Double boundsNorth) [0x00010] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_TileJSON.cs:166 
+  at Mapbox.MapboxSdkCs.UnitTest.TileJSONTest+<MapboxEmerald>d__3.MoveNext () [0x000be] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_TileJSON.cs:132 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44 ]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1125" name="MapboxSatellite" fullname="Mapbox.MapboxSdkCs.UnitTest.TileJSONTest.MapboxSatellite" methodname="MapboxSatellite" classname="Mapbox.MapboxSdkCs.UnitTest.TileJSONTest" runstate="Runnable" seed="1100763397" result="Passed" start-time="2025-11-21 19:11:03Z" end-time="2025-11-21 19:11:03Z" duration="0.238205" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1123" name="MapboxStreets" fullname="Mapbox.MapboxSdkCs.UnitTest.TileJSONTest.MapboxStreets" methodname="MapboxStreets" classname="Mapbox.MapboxSdkCs.UnitTest.TileJSONTest" runstate="Runnable" seed="73231356" result="Failed" start-time="2025-11-21 19:11:03Z" end-time="2025-11-21 19:11:03Z" duration="0.103620" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Bounds.South does not match
+  Expected: -85.051100000000005d +/- 0.0030000000000000001d
+  But was:  -85.0d
+]]></message>
+                  <stack-trace><![CDATA[at Mapbox.MapboxSdkCs.UnitTest.TileJSONTest.testsCommonToVectorAndRasterTilesets (Mapbox.Platform.TilesetTileJSON.TileJSONResponse response, System.String id, System.Int32 minZoom, System.Int32 maxZoom, System.Double boundsWest, System.Double boundsSouth, System.Double boundsEast, System.Double boundsNorth) [0x0004e] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_TileJSON.cs:169
+at Mapbox.MapboxSdkCs.UnitTest.TileJSONTest+<MapboxStreets>d__0.MoveNext () [0x000be] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_TileJSON.cs:48
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1127" name="TileResourceTest" fullname="Mapbox.MapboxSdkCs.UnitTest.TileResourceTest" classname="Mapbox.MapboxSdkCs.UnitTest.TileResourceTest" runstate="Runnable" testcasecount="3" result="Passed" start-time="2025-11-21 19:11:03Z" end-time="2025-11-21 19:11:03Z" duration="0.004046" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1129" name="GetUrlClassicRaster" fullname="Mapbox.MapboxSdkCs.UnitTest.TileResourceTest.GetUrlClassicRaster" methodname="GetUrlClassicRaster" classname="Mapbox.MapboxSdkCs.UnitTest.TileResourceTest" runstate="Runnable" seed="1660953621" result="Passed" start-time="2025-11-21 19:11:03Z" end-time="2025-11-21 19:11:03Z" duration="0.000770" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1128" name="GetUrlRaster" fullname="Mapbox.MapboxSdkCs.UnitTest.TileResourceTest.GetUrlRaster" methodname="GetUrlRaster" classname="Mapbox.MapboxSdkCs.UnitTest.TileResourceTest" runstate="Runnable" seed="1983093084" result="Passed" start-time="2025-11-21 19:11:03Z" end-time="2025-11-21 19:11:03Z" duration="0.000317" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1130" name="GetUrlVector" fullname="Mapbox.MapboxSdkCs.UnitTest.TileResourceTest.GetUrlVector" methodname="GetUrlVector" classname="Mapbox.MapboxSdkCs.UnitTest.TileResourceTest" runstate="Runnable" seed="630388121" result="Passed" start-time="2025-11-21 19:11:03Z" end-time="2025-11-21 19:11:03Z" duration="0.000277" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1116" name="TileTest" fullname="Mapbox.MapboxSdkCs.UnitTest.TileTest" classname="Mapbox.MapboxSdkCs.UnitTest.TileTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:11:03Z" end-time="2025-11-21 19:11:04Z" duration="0.815112" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1118" name="States" fullname="Mapbox.MapboxSdkCs.UnitTest.TileTest.States" methodname="States" classname="Mapbox.MapboxSdkCs.UnitTest.TileTest" runstate="Runnable" seed="991278475" result="Passed" start-time="2025-11-21 19:11:03Z" end-time="2025-11-21 19:11:04Z" duration="0.704573" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1117" name="TileLoading" fullname="Mapbox.MapboxSdkCs.UnitTest.TileTest.TileLoading" methodname="TileLoading" classname="Mapbox.MapboxSdkCs.UnitTest.TileTest" runstate="Runnable" seed="1707728391" result="Passed" start-time="2025-11-21 19:11:04Z" end-time="2025-11-21 19:11:04Z" duration="0.107844" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1131" name="TokenTest" fullname="Mapbox.MapboxSdkCs.UnitTest.TokenTest" classname="Mapbox.MapboxSdkCs.UnitTest.TokenTest" runstate="Runnable" testcasecount="3" result="Passed" start-time="2025-11-21 19:11:04Z" end-time="2025-11-21 19:11:05Z" duration="1.478449" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1132" name="RetrieveConfigToken" fullname="Mapbox.MapboxSdkCs.UnitTest.TokenTest.RetrieveConfigToken" methodname="RetrieveConfigToken" classname="Mapbox.MapboxSdkCs.UnitTest.TokenTest" runstate="Runnable" seed="1346156747" result="Passed" start-time="2025-11-21 19:11:04Z" end-time="2025-11-21 19:11:04Z" duration="0.536487" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="TokenInvalid" fullname="Mapbox.MapboxSdkCs.UnitTest.TokenTest.TokenInvalid" methodname="TokenInvalid" classname="Mapbox.MapboxSdkCs.UnitTest.TokenTest" runstate="Runnable" seed="997551740" result="Passed" start-time="2025-11-21 19:11:04Z" end-time="2025-11-21 19:11:05Z" duration="0.473865" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1133" name="TokenMalformed" fullname="Mapbox.MapboxSdkCs.UnitTest.TokenTest.TokenMalformed" methodname="TokenMalformed" classname="Mapbox.MapboxSdkCs.UnitTest.TokenTest" runstate="Runnable" seed="1557630712" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.465164" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1065" name="Vector2dBoundsTest" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest" runstate="Runnable" testcasecount="7" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.006408" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1070" name="CardinalLimits" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest.CardinalLimits" methodname="CardinalLimits" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest" runstate="Runnable" seed="1975234018" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.000630" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="Center" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest.Center" methodname="Center" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest" runstate="Runnable" seed="451160500" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.001031" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1067" name="Extend" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest.Extend" methodname="Extend" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest" runstate="Runnable" seed="1190962556" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.000323" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1068" name="Hull" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest.Hull" methodname="Hull" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest" runstate="Runnable" seed="346701226" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.000260" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1071" name="IsEmpty" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest.IsEmpty" methodname="IsEmpty" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest" runstate="Runnable" seed="254603565" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.000207" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1066" name="SmallBounds" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest.SmallBounds" methodname="SmallBounds" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest" runstate="Runnable" seed="1988901945" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.000160" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1069" name="World" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest.World" methodname="World" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dBoundsTest" runstate="Runnable" seed="1818037980" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.000175" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1062" name="Vector2dTest" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dTest" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.003108" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1064" name="DC" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dTest.DC" methodname="DC" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dTest" runstate="Runnable" seed="1939545619" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.000221" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1063" name="NullIsland" fullname="Mapbox.MapboxSdkCs.UnitTest.Vector2dTest.NullIsland" methodname="NullIsland" classname="Mapbox.MapboxSdkCs.UnitTest.Vector2dTest" runstate="Runnable" seed="472292670" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:05Z" duration="0.000145" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1135" name="VectorTileTest" fullname="Mapbox.MapboxSdkCs.UnitTest.VectorTileTest" classname="Mapbox.MapboxSdkCs.UnitTest.VectorTileTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:13Z" duration="8.083437" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1136" name="ParseSuccess" fullname="Mapbox.MapboxSdkCs.UnitTest.VectorTileTest.ParseSuccess" methodname="ParseSuccess" classname="Mapbox.MapboxSdkCs.UnitTest.VectorTileTest" runstate="Runnable" seed="1188404194" result="Passed" start-time="2025-11-21 19:11:05Z" end-time="2025-11-21 19:11:12Z" duration="6.940914" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="SeveralTiles" fullname="Mapbox.MapboxSdkCs.UnitTest.VectorTileTest.SeveralTiles" methodname="SeveralTiles" classname="Mapbox.MapboxSdkCs.UnitTest.VectorTileTest" runstate="Runnable" seed="1560941500" result="Passed" start-time="2025-11-21 19:11:12Z" end-time="2025-11-21 19:11:13Z" duration="1.139583" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+        <test-suite type="TestSuite" id="1148" name="ProbeExtractorCs" fullname="Mapbox.ProbeExtractorCs" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2025-11-21 19:11:13Z" end-time="2025-11-21 19:11:13Z" duration="0.006746" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1149" name="UnitTest" fullname="Mapbox.ProbeExtractorCs.UnitTest" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2025-11-21 19:11:13Z" end-time="2025-11-21 19:11:13Z" duration="0.004606" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1018" name="ProbeExtractorCsTest" fullname="Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest" classname="Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2025-11-21 19:11:13Z" end-time="2025-11-21 19:11:13Z" duration="0.002675" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1019" name="FixturesLoaded" fullname="Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.FixturesLoaded" methodname="FixturesLoaded" classname="Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest" runstate="Runnable" seed="1439925949" result="Failed" label="Error" start-time="2025-11-21 19:11:13Z" end-time="2025-11-21 19:11:13Z" duration="0.000202" asserts="0">
+                <properties>
+                  <property name="Order" value="1" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[SetUp : System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[--SetUp
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.loadTraceFixture (System.String fixtureName) [0x0000c] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:117 
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.SetUp () [0x00000] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1021" name="ExtractFootTrace" fullname="Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.ExtractFootTrace" methodname="ExtractFootTrace" classname="Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest" runstate="Runnable" seed="520461224" result="Failed" label="Error" start-time="2025-11-21 19:11:13Z" end-time="2025-11-21 19:11:13Z" duration="0.000176" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[SetUp : System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[--SetUp
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.loadTraceFixture (System.String fixtureName) [0x0000c] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:117 
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.SetUp () [0x00000] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1020" name="ExtractProbes" fullname="Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.ExtractProbes" methodname="ExtractProbes" classname="Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest" runstate="Runnable" seed="1479750053" result="Failed" label="Error" start-time="2025-11-21 19:11:13Z" end-time="2025-11-21 19:11:13Z" duration="0.000117" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[SetUp : System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[--SetUp
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.loadTraceFixture (System.String fixtureName) [0x0000c] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:117 
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.SetUp () [0x00000] in C:\Users\Gaurav Nagar\BTPFinal\Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0 ]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+        <test-suite type="TestSuite" id="1145" name="Unity" fullname="Mapbox.Unity" runstate="Runnable" testcasecount="1" result="Passed" start-time="2025-11-21 19:11:13Z" end-time="2025-11-21 19:11:13Z" duration="0.008428" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1146" name="UnitTest" fullname="Mapbox.Unity.UnitTest" runstate="Runnable" testcasecount="1" result="Passed" start-time="2025-11-21 19:11:13Z" end-time="2025-11-21 19:11:13Z" duration="0.006497" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1008" name="CircularBufferTest" fullname="Mapbox.Unity.UnitTest.CircularBufferTest" classname="Mapbox.Unity.UnitTest.CircularBufferTest" runstate="Runnable" testcasecount="1" result="Passed" start-time="2025-11-21 19:11:13Z" end-time="2025-11-21 19:11:13Z" duration="0.004778" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1009" name="SettingAndGettingValues" fullname="Mapbox.Unity.UnitTest.CircularBufferTest.SettingAndGettingValues" methodname="SettingAndGettingValues" classname="Mapbox.Unity.UnitTest.CircularBufferTest" runstate="Runnable" seed="1388842686" result="Passed" start-time="2025-11-21 19:11:13Z" end-time="2025-11-21 19:11:13Z" duration="0.002699" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Gaurav Nagar/AppData/LocalLow/DefaultCompany/BTPFinal\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

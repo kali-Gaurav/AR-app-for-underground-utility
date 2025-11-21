@@ -1,0 +1,340 @@
+Test_AbsoluteOrientation_HandlesCollinearPoints (0.014s)
+---
+SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.
+---
+--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+
+  Test_AbsoluteOrientation_ScaleRotationTranslation (0.002s)
+---
+SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.
+---
+--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+
+  Test_BimInteraction_FullWorkflow (0.015s)
+---
+SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.
+---
+--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+  Test_CoordinateConverter_UTMtoWGS84 (0.002s)
+---
+SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.
+---
+--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+
+  Test_GeospatialTestManager_FullWorkflow (0.013s)
+---
+SetUp : System.ArgumentException : Object of type 'MockARAnchorManager' cannot be converted to type 'UnityEngine.XR.ARFoundation.ARAnchorManager'.
+---
+--SetUp
+  at System.RuntimeType.CheckValue (System.Object value, System.Reflection.Binder binder, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00071] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.RuntimeFieldInfo.SetValue (System.Object obj, System.Object val, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Globalization.CultureInfo culture) [0x0007d] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at System.Reflection.FieldInfo.SetValue (System.Object obj, System.Object value) [0x00009] in <d6e80b37d98246a5859a00c653f9fdf3>:0 
+  at GeospatialAdvancedTest.Setup () [0x00193] in Assets\Editor\GeospatialAdvancedTest.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+
+  DistanceInMiles (0.000s)
+---
+SetUp : System.NullReferenceException : Object reference not set to an instance of an object
+---
+--SetUp
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.loadFixtures () [0x0000a] in Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:102 
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.SetUp () [0x00000] in Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:41 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+
+  DistanceInNauticalMiles (0.000s)
+---
+SetUp : System.NullReferenceException : Object reference not set to an instance of an object
+---
+--SetUp
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.loadFixtures () [0x0000a] in Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:102 
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.SetUp () [0x00000] in Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:41 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+  FixturesLoaded (0.001s)
+---
+SetUp : System.NullReferenceException : Object reference not set to an instance of an object
+---
+--SetUp
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.loadFixtures () [0x0000a] in Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:102 
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.SetUp () [0x00000] in Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:41 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+  FromTile (0.000s)
+---
+SetUp : System.NullReferenceException : Object reference not set to an instance of an object
+---
+--SetUp
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.loadFixtures () [0x0000a] in Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:102 
+  at Mapbox.CheapRulerCs.UnitTest.CheapRulerCsTest.SetUp () [0x00000] in Assets\Mapbox\Core\cheap-ruler-cs\Tests\Editor\MapboxUnitTests_CheapRulerCs.cs:41 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+  Decompress (0.112s)
+---
+  Expected: less than 55240
+  But was:  55240
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.CompressionTest+<Decompress>d__6.MoveNext () [0x000ad] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_Compression.cs:145
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+---
+EditMode tests in Editor
+
+RequestCancel (0.000s)
+---
+test ignored: Request.Cancel() does not work on some devices
+
+RequestForbidden (1.490s)
+---
+Unhandled log message: '[Exception] AssertionException:   Expected: 403
+  But was:  404
+'. Use UnityEngine.TestTools.LogAssert.Expect
+---
+NUnit.Framework.Assert.That[TActual] (TActual actual, NUnit.Framework.Constraints.IResolveConstraint expression, System.String message, System.Object[] args) (at <f577cd9686154d6ab10efd7e65e64366>:0)
+NUnit.Framework.Assert.AreEqual (System.Object expected, System.Object actual) (at <f577cd9686154d6ab10efd7e65e64366>:0)
+Mapbox.MapboxSdkCs.UnitTest.FileSourceTest+<>c.<RequestForbidden>b__8_0 (Mapbox.Platform.Response res) (at Assets/Mapbox/Core/mapbox-sdk-cs/Tests/UnitTests/Editor/MapboxUnitTests_FileSource.cs:215)
+Mapbox.Platform.FileSource+<>c__DisplayClass9_0.<proxyResponse>b__0 (Mapbox.Platform.Response response) (at Assets/Mapbox/Core/mapbox-sdk-cs/Platform/FileSource.cs:140)
+Mapbox.Unity.Utilities.HTTPRequest+<DoRequest>d__12.MoveNext () (at Assets/Mapbox/Unity/Utilities/HTTPRequest.cs:96)
+Mapbox.Unity.Utilities.Runnable+Routine.MoveNext () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:130)
+Mapbox.Unity.Utilities.Runnable.UpdateRoutines () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:168)
+Mapbox.Unity.Utilities.Runnable.UpdateRunnable () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:90)
+UnityEditor.EditorApplication.Internal_CallUpdateFunctions () (at <9d58b7ff89f8466b9ad84b9b8bc91942>:0)
+
+
+---
+AssertionException:   Expected: 403
+  But was:  404
+
+NUnit.Framework.Assert.That[TActual] (TActual actual, NUnit.Framework.Constraints.IResolveConstraint expression, System.String message, System.Object[] args) (at <f577cd9686154d6ab10efd7e65e64366>:0)
+NUnit.Framework.Assert.AreEqual (System.Object expected, System.Object actual) (at <f577cd9686154d6ab10efd7e65e64366>:0)
+Mapbox.MapboxSdkCs.UnitTest.FileSourceTest+<>c.<RequestForbidden>b__8_0 (Mapbox.Platform.Response res) (at Assets/Mapbox/Core/mapbox-sdk-cs/Tests/UnitTests/Editor/MapboxUnitTests_FileSource.cs:215)
+Mapbox.Platform.FileSource+<>c__DisplayClass9_0.<proxyResponse>b__0 (Mapbox.Platform.Response response) (at Assets/Mapbox/Core/mapbox-sdk-cs/Platform/FileSource.cs:140)
+Mapbox.Unity.Utilities.HTTPRequest+<DoRequest>d__12.MoveNext () (at Assets/Mapbox/Unity/Utilities/HTTPRequest.cs:96)
+Mapbox.Unity.Utilities.Runnable+Routine.MoveNext () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:130)
+Mapbox.Unity.Utilities.Runnable.UpdateRoutines () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:168)
+Mapbox.Unity.Utilities.Runnable.UpdateRunnable () (at Assets/Mapbox/Unity/Utilities/Runnable.cs:90)
+UnityEditor.EditorApplication.Internal_CallUpdateFunctions () (at <9d58b7ff89f8466b9ad84b9b8bc91942>:0)
+
+GetUrl (0.012s)
+---
+  Expected string length 136 but was 140. Strings differ at index 61.
+  Expected: "...g/v5/mapbox.places/Minneapolis++MN.json?autocomplete=false..."
+  But was:  "...g/v5/mapbox.places/Minneapolis%2C%20MN.json?autocomplete=f..."
+  --------------------------------------------^
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.ForwardGeocodeResourceTest.GetUrl () [0x0007e] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_ForwardGeocodeResource.cs:88
+
+AllParameters (1.083s)
+---
+  Matching code != 'Ok'
+  Expected string length 2 but was 9. Strings differ at index 0.
+  Expected: "Ok"
+  But was:  "NoSegment"
+  -----------^
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.commonBasicResponseAsserts (Mapbox.MapMatching.MapMatchingResponse matchingResponse) [0x00025] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:679
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<AllParameters>d__17.MoveNext () [0x00169] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:587
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+AlternativesWithSteps (0.308s)
+---
+  Wrong number of intersections
+  Expected: 3
+  But was:  2
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<AlternativesWithSteps>d__9.MoveNext () [0x00242] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:280
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+Annotation (0.381s)
+---
+  Annotation has wrong distnce
+  Expected: greater than or equal to 42.0d
+  But was:  33.799999999999997d
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<Annotation>d__13.MoveNext () [0x001a9] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:427
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+AsSimpleAsPossible (0.262s)
+---
+  Wrong WeightName
+  Expected string length 11 but was 4. Strings differ at index 0.
+  Expected: "routability"
+  But was:  "auto"
+  -----------^
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<AsSimpleAsPossible>d__4.MoveNext () [0x00284] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:80
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+InvalidCoordinate (0.167s)
+---
+  Matching message not as expected
+  Expected string length 42 but was 35. Strings differ at index 0.
+  Expected: "Coordinate is invalid: 32.71204,-117.17283"
+  But was:  "Latitude must be between -90 and 90"
+  -----------^
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<InvalidCoordinate>d__19.MoveNext () [0x001a0] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:671
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+LanguageEnglish (0.199s)
+---
+  Step[0]:Instruction not as expected
+  String lengths are both 39. Strings differ at index 0.
+  Expected: "Head northeast on Rechte Wienzeile (B1)"
+  But was:  "Drive northeast on Rechte Wienzeile/B1."
+  -----------^
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<LanguageEnglish>d__15.MoveNext () [0x00156] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:505
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+LanguageGerman (0.203s)
+---
+  Step[0]:Instruction not as expected
+  Expected string length 55 but was 50. Strings differ at index 0.
+  Expected: "Fahren Sie Richtung Nordosten auf Rechte Wienzeile (B1)"
+  But was:  "Auf Rechte Wienzeile/B1 Richtung Nordosten fahren."
+  -----------^
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<LanguageGerman>d__16.MoveNext () [0x00162] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:541
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+NoSegment (0.171s)
+---
+  Matchings are NULL
+  Expected: not null
+  But was:  null
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<NoSegment>d__7.MoveNext () [0x00186] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:199
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+OverviewSimplified (0.199s)
+---
+  Wrong number of vertices in match geometry
+  Expected: greater than or equal to 14
+  But was:  10
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<OverviewSimplified>d__10.MoveNext () [0x001b7] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:317
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+Radiuses (0.172s)
+---
+  Matching code != 'Ok'
+  Expected string length 2 but was 7. Strings differ at index 0.
+  Expected: "Ok"
+  But was:  "NoMatch"
+  -----------^
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest.commonBasicResponseAsserts (Mapbox.MapMatching.MapMatchingResponse matchingResponse) [0x00025] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:679
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<Radiuses>d__8.MoveNext () [0x000fc] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:231
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+Tidy (0.193s)
+---
+  Tracepoints is NULL
+  Expected: null
+  But was:  <Mapbox.MapMatching.Tracepoint>
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.MapMatcherTest+<Tidy>d__14.MoveNext () [0x001f6] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_MapMatcher.cs:468
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+
+MapboxEmerald (0.502s)
+---
+System.ArgumentException : The actual value must be a string or a non-null IEnumerable or DirectoryInfo
+Parameter name: actual
+---
+  at NUnit.Framework.Constraints.EmptyConstraint.ApplyTo (System.Object actual) [0x00018] in <f577cd9686154d6ab10efd7e65e64366>:0 
+  at NUnit.Framework.Constraints.NotConstraint.ApplyTo (System.Object actual) [0x00006] in <f577cd9686154d6ab10efd7e65e64366>:0 
+  at NUnit.Framework.Assert.That[TActual] (TActual actual, NUnit.Framework.Constraints.IResolveConstraint expression, System.String message, System.Object[] args) [0x0000b] in <f577cd9686154d6ab10efd7e65e64366>:0 
+  at NUnit.Framework.Assert.IsNotEmpty (System.String aString, System.String message, System.Object[] args) [0x0000b] in <f577cd9686154d6ab10efd7e65e64366>:0 
+  at Mapbox.MapboxSdkCs.UnitTest.TileJSONTest.testsCommonToVectorAndRasterTilesets (Mapbox.Platform.TilesetTileJSON.TileJSONResponse response, System.String id, System.Int32 minZoom, System.Int32 maxZoom, System.Double boundsWest, System.Double boundsSouth, System.Double boundsEast, System.Double boundsNorth) [0x00010] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_TileJSON.cs:166 
+  at Mapbox.MapboxSdkCs.UnitTest.TileJSONTest+<MapboxEmerald>d__3.MoveNext () [0x000be] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_TileJSON.cs:132 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44 
+
+  MapboxStreets (0.581s)
+---
+  Bounds.South does not match
+  Expected: -85.051100000000005d +/- 0.0030000000000000001d
+  But was:  -85.0d
+
+---
+at Mapbox.MapboxSdkCs.UnitTest.TileJSONTest.testsCommonToVectorAndRasterTilesets (Mapbox.Platform.TilesetTileJSON.TileJSONResponse response, System.String id, System.Int32 minZoom, System.Int32 maxZoom, System.Double boundsWest, System.Double boundsSouth, System.Double boundsEast, System.Double boundsNorth) [0x0004e] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_TileJSON.cs:169
+at Mapbox.MapboxSdkCs.UnitTest.TileJSONTest+<MapboxStreets>d__0.MoveNext () [0x000be] in Assets\Mapbox\Core\mapbox-sdk-cs\Tests\UnitTests\Editor\MapboxUnitTests_TileJSON.cs:48
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in Library\PackageCache\com.unity.test-framework@7056e7f856e9\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+
+ExtractFootTrace (0.000s)
+---
+SetUp : System.NullReferenceException : Object reference not set to an instance of an object
+---
+--SetUp
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.loadTraceFixture (System.String fixtureName) [0x0000c] in Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:117 
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.SetUp () [0x00000] in Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+  ExtractProbes (0.000s)
+---
+SetUp : System.NullReferenceException : Object reference not set to an instance of an object
+---
+--SetUp
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.loadTraceFixture (System.String fixtureName) [0x0000c] in Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:117 
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.SetUp () [0x00000] in Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0
+
+  FixturesLoaded (0.001s)
+---
+SetUp : System.NullReferenceException : Object reference not set to an instance of an object
+---
+--SetUp
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.loadTraceFixture (System.String fixtureName) [0x0000c] in Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:117 
+  at Mapbox.ProbeExtractorCs.UnitTest.ProbeExtractorCsTest.SetUp () [0x00000] in Assets\Mapbox\Core\probe-extractor-cs\Tests\Editor\MapboxUnitTests_ProbeExtractorCs.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <d6e80b37d98246a5859a00c653f9fdf3>:0

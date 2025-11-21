@@ -80,8 +80,10 @@ namespace GeospatialTesting
     public class AlignController : MonoBehaviour
     {
         [Header("AR Components")]
-        [Tooltip("The AR Anchor Manager from your scene.")]
-        public ARAnchorManager anchorManager;
+        [Tooltip("A GameObject that has a component implementing IAnchorManager, such as ARAnchorManagerWrapper.")]
+        public GameObject anchorManagerProvider;
+        private IAnchorManager _anchorManager;
+
         [Tooltip("The main 3D model to be aligned.")]
         public Transform modelToAlign;
         [Tooltip("Reference to the DroneController for enabling/disabling movement.")]
@@ -130,6 +132,18 @@ namespace GeospatialTesting
         private Vector3 _originalModelPosition;
         private Quaternion _originalModelRotation;
         private float _lastCorrectionTime;
+
+        private void Awake()
+        {
+            if (anchorManagerProvider != null)
+            {
+                _anchorManager = anchorManagerProvider.GetComponent<IAnchorManager>();
+            }
+            if (_anchorManager == null)
+            {
+                Debug.LogError("AlignController: Anchor Manager Provider does not have a component implementing IAnchorManager!");
+            }
+        }
 
         private void Start()
         {
@@ -197,7 +211,7 @@ namespace GeospatialTesting
 
             UpdateStatus("Ready to start alignment. Ensure high-accuracy GPS is active.");
 
-            if (anchorManager == null) Debug.LogWarning("[AlignController] anchorManager is not assigned.");
+            if (_anchorManager == null) Debug.LogWarning("[AlignController] anchorManager is not assigned.");
             if (modelToAlign == null) Debug.LogWarning("[AlignController] modelToAlign is not assigned.");
             if (droneController == null) Debug.LogWarning("[AlignController] droneController is not assigned.");
             if (liveDataStreamer == null) Debug.LogWarning("[AlignController] liveDataStreamer is not assigned.");
@@ -302,7 +316,7 @@ namespace GeospatialTesting
         private void PlaceGeospatialAnchor(double lat, double lon, double alt, Quaternion rot)
         {
             // The Geospatial API uses WGS84 altitude. Ensure your survey point altitude matches.
-            ARGeospatialAnchor geospatialAnchor = anchorManager.AddAnchor(lat, lon, alt, rot);
+            ARGeospatialAnchor geospatialAnchor = _anchorManager.AddAnchor(lat, lon, alt, rot);
 
             if (geospatialAnchor != null)
             {
@@ -435,7 +449,7 @@ namespace GeospatialTesting
             var liveWorldPoints = new List<Vector3>();
             foreach (var point in liveRealWorldPoints)
             {
-                var anchor = anchorManager.AddAnchor(point.GetLatitude(), point.GetLongitude(), point.GetAltitude(), Quaternion.identity);
+                var anchor = _anchorManager.AddAnchor(point.GetLatitude(), point.GetLongitude(), point.GetAltitude(), Quaternion.identity);
                 liveWorldPoints.Add(anchor.transform.position);
                 Destroy(anchor.gameObject); 
             }

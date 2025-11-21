@@ -19,7 +19,7 @@ public class MockARGeospatialAnchor : MonoBehaviour
     public double Altitude { get; set; }
 }
 
-public class MockARAnchorManager : MonoBehaviour
+public class MockARAnchorManager : MonoBehaviour, IAnchorManager
 {
     public List<ARGeospatialAnchor> anchors = new List<ARGeospatialAnchor>();
 
@@ -44,6 +44,7 @@ public class GeospatialAdvancedTest
     private GeospatialUIManager uiManager;
     private LiveDataStreamer liveDataStreamer;
     private DroneController droneController;
+    private MockARAnchorManager mockAnchorManager;
     private GameObject modelToAlign;
     private TextMeshProUGUI statusText, guideText, coordinateText;
     private List<GameObject> _testGameObjects = new List<GameObject>();
@@ -63,7 +64,6 @@ public class GeospatialAdvancedTest
                 var uiManagerGo = new GameObject("UIManager");
                 _testGameObjects.Add(uiManagerGo);
                 uiManager = uiManagerGo.AddComponent<GeospatialUIManager>();
-                // Instance is set in Awake, no need to assign manually
     
                 var liveDataStreamerGo = new GameObject("LiveDataStreamer");
                 _testGameObjects.Add(liveDataStreamerGo);
@@ -72,7 +72,11 @@ public class GeospatialAdvancedTest
                 var droneControllerGo = new GameObject("DroneController");
                 _testGameObjects.Add(droneControllerGo);
                 droneController = droneControllerGo.AddComponent<DroneController>();
-    
+
+                var anchorManagerGo = new GameObject("AnchorManager");
+                _testGameObjects.Add(anchorManagerGo);
+                mockAnchorManager = anchorManagerGo.AddComponent<MockARAnchorManager>();
+
                 modelToAlign = new GameObject("ModelToAlign");
                 _testGameObjects.Add(modelToAlign);
     
@@ -92,6 +96,8 @@ public class GeospatialAdvancedTest
                 uiManager.GetType().GetField("statusText", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(uiManager, statusText);
                 
                 // --- AlignController Setup ---
+                alignController.anchorManagerProvider = anchorManagerGo;
+                alignController.SendMessage("Awake"); // Manually call Awake to initialize the _anchorManager field
                 alignController.modelToAlign = modelToAlign.transform;
                 alignController.droneController = droneController;
                 alignController.liveDataStreamer = liveDataStreamer;
@@ -276,6 +282,40 @@ public class GeospatialAdvancedTest
         // Assert with a tolerance
         Assert.AreEqual(40.7143, lat, 0.001);
         Assert.AreEqual(-74.0060, lon, 0.001);
+    }
+
+    [UnityTest]
+    public IEnumerator Test_AlignController_FullProcessWithLiveCorrection()
+    {
+        // --- 1. Configure Survey Points ---
+        alignController.modelSurveyPoints = new List<Transform>
+        {
+            new GameObject("ModelP1") { transform = { parent = modelToAlign.transform } }.transform,
+            new GameObject("ModelP2") { transform = { parent = modelToAlign.transform } }.transform,
+            new GameObject("ModelP3") { transform = { parent = modelToAlign.transform } }.transform
+        };
+        alignController.modelSurveyPoints[0].localPosition = new Vector3(0, 0, 1);
+        alignController.modelSurveyPoints[1].localPosition = new Vector3(1, 0, 0);
+        alignController.modelSurveyPoints[2].localPosition = new Vector3(-1, 0, 0);
+
+        alignController.realWorldSurveyPoints = new List<SurveyPoint>
+        {
+            new SurveyPoint { name = "RealP1", latitude = 40.7128, longitude = -74.0060, altitude = 10 },
+            new SurveyPoint { name = "RealP2", latitude = 40.7138, longitude = -74.0050, altitude = 10 },
+            new SurveyPoint { name = "RealP3", latitude = 40.7118, longitude = -74.0070, altitude = 10 }
+        };
+
+        // --- 2. Simulate Button Press and Initial Alignment ---
+        alignController.alignButton.onClick.Invoke();
+        yield return null; // Let the alignment happen
+        
+        Assert.AreEqual(3, mockAnchorManager.anchors.Count);
+        StringAssert.Contains("Model alignment complete", statusText.text);
+
+        // --- 3. Verify Transformation ---
+        Assert.AreNotEqual(Vector3.zero, modelToAlign.transform.position);
+        Assert.AreNotEqual(Quaternion.identity, modelToAlign.transform.rotation);
+        Assert.AreNotEqual(1.0f, modelToAlign.transform.localScale.x);
     }
 
     [UnityTest]
