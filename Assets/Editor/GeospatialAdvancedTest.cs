@@ -20,7 +20,6 @@ public class MockARAnchorManager : MonoBehaviour, IAnchorManager
     public ARGeospatialAnchor AddAnchor(double latitude, double longitude, double altitude, Quaternion rotation)
     {
         var go = new GameObject($"MockAnchor_{latitude}_{longitude}");
-        // Use a simple conversion for test purposes
         go.transform.position = new Vector3((float)longitude, (float)altitude, (float)latitude);
         var anchor = go.AddComponent<ARGeospatialAnchor>();
         anchorGameObjects.Add(go);
@@ -54,7 +53,6 @@ public class GeospatialAdvancedTest
         modelToAlign = new GameObject("ModelToAlign");
         _testGameObjects.Add(modelToAlign);
 
-        // --- UI Mocks ---
         var statusTextGo = new GameObject("StatusText");
         _testGameObjects.Add(statusTextGo);
         statusText = statusTextGo.AddComponent<TextMeshProUGUI>();

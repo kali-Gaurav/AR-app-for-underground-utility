@@ -323,7 +323,7 @@ namespace GeospatialTesting
             }
 
             // Configure align controller
-            alignController.anchorManager = anchorManager;
+            alignController.anchorManagerProvider = anchorManager.gameObject;
             alignController.modelToAlign = modelToAlign;
             alignController.modelSurveyPoints = new System.Collections.Generic.List<Transform>(modelSurveyPoints);
             alignController.alignButton = alignButton;
