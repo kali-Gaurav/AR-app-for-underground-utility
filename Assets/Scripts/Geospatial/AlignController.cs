@@ -247,7 +247,7 @@ namespace GeospatialTesting
 
             Debug.Log("[AlignController] Align button pressed!");
 
-            var testManager = FindObjectOfType<GeospatialTestManager>();
+            var testManager = FindAnyObjectByType<GeospatialTestManager>();
             if (testManager != null)
             {
                 testManager.DisableAllModels();

@@ -7,6 +7,13 @@ using System.Linq; // Added for Dictionary operations
 
 namespace GeospatialTesting
 {
+    [System.Serializable]
+    public struct ModelConfiguration
+    {
+        public string modelName;
+        public GameObject modelPrefab;
+    }
+
     public class GeospatialTestManager : MonoBehaviour
     {
         [Header("AR Components")]
@@ -16,14 +23,13 @@ namespace GeospatialTesting
         public ARSession arSession;
 
         [Header("Model Management")]
-        public GameObject modelRootPrefab; // Main building model
-        public GameObject floorUtilitiesPrefab; // Floor and wall utilities for testing
+        public List<ModelConfiguration> availableModels;
         // Changed from _currentModel to store multiple placed models
         private Dictionary<string, GameObject> _placedModels = new Dictionary<string, GameObject>();
-        private string _selectedModelName = "Model Root (Main Building)"; // Currently selected model name
+        private string _selectedModelName; // Currently selected model name
         private string _activeModelKey; // Key of the currently active/manipulated model
 
-        private Dictionary<int, string> _testingModelRegistry = new Dictionary<int, string>();
+
 
 
         [Header("Scaling (Testing Mode Only)")]
@@ -56,8 +62,7 @@ namespace GeospatialTesting
         {
             if (arRaycastManager == null) Debug.LogWarning("[GeospatialTestManager] arRaycastManager is not assigned.");
             if (arPlaneManager == null) Debug.LogWarning("[GeospatialTestManager] arPlaneManager is not assigned.");
-            if (modelRootPrefab == null) Debug.LogWarning("[GeospatialTestManager] modelRootPrefab is not assigned.");
-            if (floorUtilitiesPrefab == null) Debug.LogWarning("[GeospatialTestManager] floorUtilitiesPrefab is not assigned.");
+            if (availableModels == null || availableModels.Count == 0) Debug.LogError("[GeospatialTestManager] No models configured in availableModels list!");
 
             if (alignButton == null) Debug.LogWarning("[GeospatialTestManager] alignButton is not assigned.");
             if (joystickControls == null) Debug.LogWarning("[GeospatialTestManager] joystickControls is not assigned.");
@@ -79,11 +84,8 @@ namespace GeospatialTesting
             }
 
             // --- Setup Testing Mode UI ---
-            _testingModelRegistry[0] = "Model Root (Main Building)";
-            _testingModelRegistry[1] = "Floor Utilities (Walls & Floor)";
-
             modelSelectionDropdown.ClearOptions();
-            modelSelectionDropdown.AddOptions(new List<string> { "Model Root (Main Building)", "Floor Utilities (Walls & Floor)" });
+            modelSelectionDropdown.AddOptions(availableModels.Select(m => m.modelName).ToList());
 
             modelSelectionDropdown.onValueChanged.AddListener(OnModelSelectionChanged);
             scaleSlider.onValueChanged.AddListener(OnScaleSliderChanged);
@@ -125,12 +127,12 @@ namespace GeospatialTesting
 
         private void OnModelSelectionChanged(int selectionIndex)
         {
-            if (!_testingModelRegistry.ContainsKey(selectionIndex)) return;
+            if (selectionIndex < 0 || selectionIndex >= availableModels.Count) return;
 
-            string newlySelectedModelName = _testingModelRegistry[selectionIndex];
+            string newlySelectedModelName = availableModels[selectionIndex].modelName;
 
             // If there was a previously active model, deactivate it
-            if (!string.IsNullOrEmpty(_activeModelKey) && _placedModels.ContainsKey(_activeModelKey))
+            if (!string.IsNullOrEmpty(_activeModelKey) && _placedModels.ContainsKey(_activeModelKey) && _placedModels[_activeModelKey] != null)
             {
                 _placedModels[_activeModelKey].SetActive(false);
             }
@@ -234,14 +236,16 @@ namespace GeospatialTesting
 
         private GameObject GetPrefabForSelectedModel(string modelKey)
         {
-            if (modelKey == "Model Root (Main Building)")
+            if (string.IsNullOrEmpty(modelKey)) return null;
+            
+            foreach (var modelConfig in availableModels)
             {
-                return modelRootPrefab;
+                if (modelConfig.modelName == modelKey)
+                {
+                    return modelConfig.modelPrefab;
+                }
             }
-            else if (modelKey == "Floor Utilities (Walls & Floor)")
-            {
-                return floorUtilitiesPrefab;
-            }
+            Debug.LogWarning($"[GeospatialTestManager] No prefab found for model name: {modelKey}");
             return null;
         }
 
