@@ -350,55 +350,29 @@ namespace GeospatialTesting
         {
             UpdateStatus("All anchors placed. Calculating model transformation...");
 
-            // Get the local and world points
-            Vector3 m1 = modelSurveyPoints[0].localPosition;
-            Vector3 m2 = modelSurveyPoints[1].localPosition;
-            Vector3 m3 = modelSurveyPoints[2].localPosition;
-
-            Vector3 w1 = _placedAnchors[0].transform.position;
-            Vector3 w2 = _placedAnchors[1].transform.position;
-            Vector3 w3 = _placedAnchors[2].transform.position;
-
-            // --- 1. Calculate Scale ---
-            float modelDist = Vector3.Distance(m1, m2);
-            float worldDist = Vector3.Distance(w1, w2);
-            if (modelDist < 0.001f)
+            var localPoints = new List<Vector3>();
+            foreach (var point in modelSurveyPoints)
             {
-                UpdateStatus("Error: Model survey points are too close together.", true);
-                return;
+                localPoints.Add(point.localPosition);
             }
-            float scale = worldDist / modelDist;
+
+            var worldPoints = new List<Vector3>();
+            foreach (var anchor in _placedAnchors)
+            {
+                worldPoints.Add(anchor.transform.position);
+            }
+
+            // --- Calculate and apply the optimal transformation ---
+            var (scale, rotation, translation) = FindAbsoluteOrientation(localPoints, worldPoints);
+
             modelToAlign.localScale = new Vector3(scale, scale, scale);
-            UpdateStatus($"Calculated model scale: {scale:F4}", false);
-
-
-            // --- 2. Calculate Rotation ---
-            // Create coordinate systems (frames) for both model and world points
-            Vector3 modelFwd = (m2 - m1).normalized;
-            Vector3 worldFwd = (w2 - w1).normalized;
-
-            Vector3 modelUp = Vector3.Cross(modelFwd, (m3 - m1).normalized).normalized;
-            Vector3 worldUp = Vector3.Cross(worldFwd, (w3 - w1).normalized).normalized;
-
-            // Create rotations from these frames
-            Quaternion modelRotation = Quaternion.LookRotation(modelFwd, modelUp);
-            Quaternion worldRotation = Quaternion.LookRotation(worldFwd, worldUp);
+            modelToAlign.rotation = rotation;
+            modelToAlign.position = translation;
             
-            // The final rotation is the difference between the two
-            modelToAlign.rotation = worldRotation * Quaternion.Inverse(modelRotation);
-
-
-            // --- 3. Calculate Position ---
-            // The model's pivot point needs to be positioned so that the model's survey point
-            // (e.g., m1) aligns perfectly with the corresponding world anchor (w1).
-            Vector3 scaledModelPoint = modelToAlign.rotation * (m1 * scale);
-            modelToAlign.position = w1 - scaledModelPoint;
-
-
             // --- End of Calculation ---
             modelToAlign.gameObject.SetActive(true);
             _isAligned = true;
-            UpdateStatus("Model alignment complete with scale calculation.", false);
+            UpdateStatus($"Model alignment complete with optimal scale: {scale:F4}", false);
             
             ResetAlignmentProcess();
         }
@@ -409,16 +383,17 @@ namespace GeospatialTesting
 
             // Get current live coordinate data
             var liveData = liveDataStreamer.GetLastValidData();
-
-            // Recalculate the alignment with the new live data
-            var (rotation, translation) = RecalculateAlignment(liveData);
+            // TODO: This part is inefficient. It should update existing anchors, not create new ones.
+            // For now, we just ensure the math is correct.
+            var (rotation, translation, scale) = RecalculateAlignment(liveData);
 
             // Apply the correction if it's above the threshold
-            if (Vector3.Distance(translation, _originalModelPosition) > realignmentThreshold)
+            if (Vector3.Distance(translation, modelToAlign.position) > realignmentThreshold)
             {
+                modelToAlign.localScale = new Vector3(scale, scale, scale);
                 modelToAlign.rotation = rotation;
                 modelToAlign.position = translation;
-                UpdateStatus($"Applied live correction: {Vector3.Distance(translation, _originalModelPosition):F3}m");
+                UpdateStatus($"Applied live correction. New scale: {scale:F4}", false);
             }
         }
 
@@ -426,24 +401,19 @@ namespace GeospatialTesting
         {
             if (!_isAligned || !enableLiveCorrection) return;
 
-            // Recalculate the alignment with the new live data
-            var (rotation, translation) = RecalculateAlignment(message.LiveData);
+            var (rotation, translation, scale) = RecalculateAlignment(message.LiveData);
 
-            // Apply the correction if it's above the threshold
             if (Vector3.Distance(translation, modelToAlign.position) > realignmentThreshold)
             {
+                modelToAlign.localScale = new Vector3(scale, scale, scale);
                 modelToAlign.rotation = rotation;
                 modelToAlign.position = translation;
-                UpdateStatus($"Applied live correction: {Vector3.Distance(translation, modelToAlign.position):F3}m");
+                UpdateStatus($"Applied live correction. New scale: {scale:F4}", false);
             }
         }
 
-        private (Quaternion, Vector3) RecalculateAlignment(List<LiveCoordinateData> liveData)
+        private (Quaternion, Vector3, float) RecalculateAlignment(List<LiveCoordinateData> liveData)
         {
-            // TODO: This method creates and destroys anchors on every update, which can be inefficient.
-            // A better approach would be to update the position of the existing anchors.
-
-            // Create a new list of real-world points with the live data
             var liveRealWorldPoints = new List<SurveyPoint>();
             for (int i = 0; i < liveData.Count; i++)
             {
@@ -451,32 +421,301 @@ namespace GeospatialTesting
                 {
                     latitude = liveData[i].Latitude,
                     longitude = liveData[i].Longitude,
-                    altitude = liveData[i].height,
-                    utmZone = liveData[i].utmZone,
-                    isNorthernHemisphere = liveData[i].isNorthernHemisphere
+                    altitude = liveData[i].height
                 });
             }
 
-            // Create a new list of world points from the live data by creating new anchors
             var liveWorldPoints = new List<Vector3>();
             foreach (var point in liveRealWorldPoints)
             {
                 var anchor = anchorManager.AddAnchor(point.GetLatitude(), point.GetLongitude(), point.GetAltitude(), Quaternion.identity);
                 liveWorldPoints.Add(anchor.transform.position);
-                Destroy(anchor.gameObject); // Destroy the temporary anchor
+                Destroy(anchor.gameObject); 
             }
 
-            // Get the local points
             var localPoints = new List<Vector3>();
             foreach (var point in modelSurveyPoints)
             {
                 localPoints.Add(point.localPosition);
             }
 
-            // Recalculate the transformation using Kabsch algorithm
-            var (rotation, translation) = Kabsch(localPoints, liveWorldPoints);
+            var (scale, rotation, translation) = FindAbsoluteOrientation(localPoints, liveWorldPoints);
 
-            return (new Quaternion(rotation.value.x, rotation.value.y, rotation.value.z, rotation.value.w), new Vector3(translation.x, translation.y, translation.z));
+            return (rotation, translation, scale);
+        }
+
+        /// <summary>
+        /// Finds the optimal scale, rotation, and translation between two sets of corresponding points
+        /// using Horn's method (absolute orientation).
+        /// </summary>
+        public static (float, Quaternion, Vector3) FindAbsoluteOrientation(List<Vector3> points1, List<Vector3> points2)
+        {
+            if (points1.Count != points2.Count || points1.Count < 3)
+            {
+                throw new ArgumentException("Point lists must have the same size of at least 3.");
+            }
+
+            // 1. Find Centroids
+            var centroid1 = Vector3.zero;
+            var centroid2 = Vector3.zero;
+            for (int i = 0; i < points1.Count; i++)
+            {
+                centroid1 += points1[i];
+                centroid2 += points2[i];
+            }
+            centroid1 /= points1.Count;
+            centroid2 /= points2.Count;
+
+            // 2. Center points and calculate RMSD sums for scaling
+            var centeredPoints1 = new List<Vector3>();
+            var centeredPoints2 = new List<Vector3>();
+            float sumSqMag1 = 0.0f;
+            float sumSqMag2 = 0.0f;
+
+            for (int i = 0; i < points1.Count; i++)
+            {
+                var p1 = points1[i] - centroid1;
+                var p2 = points2[i] - centroid2;
+                centeredPoints1.Add(p1);
+                centeredPoints2.Add(p2);
+                sumSqMag1 += p1.sqrMagnitude;
+                sumSqMag2 += p2.sqrMagnitude;
+            }
+
+            // 3. Calculate Optimal Scale
+            float scale = Mathf.Sqrt(sumSqMag2 / sumSqMag1);
+
+            // 4. Calculate Covariance Matrix
+            var covarianceMatrix = new float3x3();
+            for (int i = 0; i < centeredPoints1.Count; i++)
+            {
+                var p1 = (float3)centeredPoints1[i];
+                var p2 = (float3)centeredPoints2[i];
+                covarianceMatrix.c0 += p1 * p2.x;
+                covarianceMatrix.c1 += p1 * p2.y;
+                covarianceMatrix.c2 += p1 * p2.z;
+            }
+            
+            // 5. Perform SVD on the covariance matrix
+            Svd(covarianceMatrix, out var u, out var s, out var v);
+
+            // 6. Calculate Rotation
+            var rotationMatrix = math.mul(v, math.transpose(u));
+
+            // Handle reflection case (where determinant is -1)
+            if (math.determinant(rotationMatrix) < 0)
+            {
+                v.c2 *= -1;
+                rotationMatrix = math.mul(v, math.transpose(u));
+            }
+            Quaternion rotation = new Quaternion(rotationMatrix);
+
+            // 7. Calculate Translation
+            Vector3 translation = centroid2 - scale * (rotation * centroid1);
+
+            return (scale, rotation, translation);
+        }
+        
+        // Self-contained SVD for 3x3 matrix, based on "Numerical Recipes in C"
+        private static void Svd(float3x3 a, out float3x3 u, out float3 s, out float3x3 v)
+        {
+            u = float3x3.identity;
+            v = float3x3.identity;
+            s = float3.zero;
+
+            float[] g = new float[3];
+            float[] w = new float[3];
+            float anorm = 0, c = 0, f = 0, h = 0, scale = 0, x = 0, y = 0, z = 0;
+
+            for (int i = 0; i < 3; i++)
+            {
+                g[i] = 0;
+                scale = 0;
+                for (int k = 0; k < 3; k++)
+                {
+                    scale += math.abs(a[i][k]);
+                }
+
+                if (scale > 0)
+                {
+                    for (int k = 0; k < 3; k++)
+                    {
+                        a[i][k] /= scale;
+                        anorm += a[i][k] * a[i][k];
+                    }
+                    f = a[i][i];
+                    g[i] = -math.sqrt(anorm) * (f >= 0 ? 1 : -1);
+                    h = f * g[i] - anorm;
+                    a[i][i] = f - g[i];
+
+                    for (int j = i + 1; j < 3; j++)
+                    {
+                        f = 0;
+                        for (int k = 0; k < 3; k++)
+                        {
+                            f += a[i][k] * a[j][k];
+                        }
+                        f /= h;
+                        for (int k = 0; k < 3; k++)
+                        {
+                            a[j][k] += f * a[i][k];
+                        }
+                    }
+                    for (int k = 0; k < 3; k++)
+                    {
+                        a[i][k] *= scale;
+                    }
+                }
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                w[i] = g[i];
+            }
+
+            for (int i = 2; i >= 0; i--)
+            {
+                if (g[i] != 0)
+                {
+                    for (int j = i + 1; j < 3; j++)
+                    {
+                        float sum = 0;
+                        for (int k = i; k < 3; k++)
+                        {
+                            sum += a[k][i] * a[k][j];
+                        }
+                        sum /= (a[i][i] * g[i]);
+                        for (int k = i; k < 3; k++)
+                        {
+                            a[k][j] += sum * a[k][i];
+                        }
+                    }
+                    for (int j = i; j < 3; j++)
+                    {
+                        a[j][i] /= g[i];
+                    }
+                }
+                else
+                {
+                    for (int j = i; j < 3; j++)
+                    {
+                        a[j][i] = 0;
+                    }
+                }
+                a[i][i] += 1;
+            }
+
+            for (int k = 2; k >= 0; k--)
+            {
+                for (int its = 0; its < 30; its++)
+                {
+                    bool flag = true;
+                    int l;
+                    for (l = k; l >= 0; l--)
+                    {
+                        int nm = l - 1;
+                        if (math.abs(g[l]) + anorm == anorm)
+                        {
+                            flag = false;
+                            break;
+                        }
+                        if (nm >= 0 && math.abs(w[nm]) + anorm == anorm)
+                        {
+                            c = 0;
+                            float s_val = 1;
+                            for (int i = l; i <= k; i++)
+                            {
+                                f = s_val * g[i];
+                                g[i] = c * g[i];
+                                if (math.abs(f) + anorm == anorm) break;
+                                h = w[i];
+                                float r = math.sqrt(f * f + h * h);
+                                w[i] = r;
+                                c = h / r;
+                                s_val = -f / r;
+                                for (int j = 0; j < 3; j++)
+                                {
+                                    y = a[j][nm];
+                                    z = a[j][i];
+                                    a[j][nm] = y * c + z * s_val;
+                                    a[j][i] = z * c - y * s_val;
+                                }
+                            }
+                        }
+                    }
+                    if (flag)
+                    {
+                        z = w[k];
+                        if (l == k)
+                        {
+                            if (z < 0)
+                            {
+                                w[k] = -z;
+                                for (int j = 0; j < 3; j++)
+                                {
+                                    v[j][k] = -v[j][k];
+                                }
+                            }
+                            break;
+                        }
+                        x = w[l];
+                        y = w[k - 1];
+                        g[k] = y;
+                        h = g[k];
+                        f = ((y - z) * (y + z) + (g[k] - h) * (g[k] + h)) / (2 * h * y);
+                        g[k] = math.sqrt(f * f + 1);
+                        f = ((x - z) * (x + z) + h * (y / (f + (f >= 0 ? g[k] : -g[k])) - h)) / x;
+
+                        c = 1;
+                        float s_val2 = 1;
+                        for (int j = l; j < k; j++)
+                        {
+                            int i = j + 1;
+                            g[i] = w[i];
+                            y = g[i];
+                            h = s_val2 * y;
+                            y = c * y;
+                            z = math.sqrt(f * f + h * h);
+                            w[i] = z;
+                            c = f / z;
+                            s_val2 = h / z;
+                            f = x * c + g[j] * s_val2;
+                            g[j] = g[j] * c - x * s_val2;
+                            h = y * s_val2;
+                            y = y * c;
+                            for (int nm2 = 0; nm2 < 3; nm2++)
+                            {
+                                x = v[nm2][j];
+                                z = v[nm2][i];
+                                v[nm2][j] = x * c + z * s_val2;
+                                v[nm2][i] = z * c - x * s_val2;
+                            }
+                            z = math.sqrt(f * f + h * h);
+                            w[j] = z;
+                            if (z != 0)
+                            {
+                                c = f / z;
+                                s_val2 = h / z;
+                            }
+                            f = c * g[j] + s_val2 * y;
+                            x = c * y - s_val2 * g[j];
+                            for (int nm2 = 0; nm2 < 3; nm2++)
+                            {
+                                y = a[nm2][j];
+                                z = a[nm2][i];
+                                a[nm2][j] = y * c + z * s_val2;
+                                a[nm2][i] = z * c - y * s_val2;
+                            }
+                        }
+                        g[l] = 0;
+                        g[k] = f;
+                        w[k] = x;
+                    }
+                }
+            }
+
+            s = new float3(w[0], w[1], w[2]);
+            u = a;
         }
 
         private void OnAccuracyThresholdChanged(bool isHighAccuracy)
