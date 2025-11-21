@@ -103,28 +103,39 @@ namespace GeospatialTesting
             // Skip header line (index 0)
             for (int i = 1; i < lines.Length; i++)
             {
-                string[] values = lines[i].Split(',');
-                if (values.Length < 12) continue; // Skip malformed lines
-
-                BimData data = new BimData
+                try
                 {
-                    ComponentName = values[0].Trim(),
-                    Category = values[1].Trim(),
-                    Type = values[2].Trim(),
-                    Level = values[3].Trim(),
-                    Family = values[4].Trim(),
-                    Width = values[5].Trim(),
-                    Depth = values[6].Trim(),
-                    OrderedDate = values[7].Trim(),
-                    DeliveryDate = values[8].Trim(),
-                    ContractorName = values[9].Trim(),
-                    ContractorEmail = values[10].Trim(),
-                    ContractorPhone = values[11].Trim()
-                };
+                    string[] values = lines[i].Split(',');
+                    if (values.Length < 12)
+                    {
+                        Debug.LogWarning($"BimDataManager: Skipping malformed CSV line {i + 1}. Expected 12 values, found {values.Length}.");
+                        continue; 
+                    }
 
-                if (!_bimDataDictionary.ContainsKey(data.ComponentName))
+                    BimData data = new BimData
+                    {
+                        ComponentName = values[0].Trim(),
+                        Category = values[1].Trim(),
+                        Type = values[2].Trim(),
+                        Level = values[3].Trim(),
+                        Family = values[4].Trim(),
+                        Width = values[5].Trim(),
+                        Depth = values[6].Trim(),
+                        OrderedDate = values[7].Trim(),
+                        DeliveryDate = values[8].Trim(),
+                        ContractorName = values[9].Trim(),
+                        ContractorEmail = values[10].Trim(),
+                        ContractorPhone = values[11].Trim()
+                    };
+
+                    if (!string.IsNullOrEmpty(data.ComponentName) && !_bimDataDictionary.ContainsKey(data.ComponentName))
+                    {
+                        _bimDataDictionary.Add(data.ComponentName, data);
+                    }
+                }
+                catch (System.Exception ex)
                 {
-                    _bimDataDictionary.Add(data.ComponentName, data);
+                    Debug.LogError($"BimDataManager: Failed to parse line {i + 1} of CSV. Error: {ex.Message}");
                 }
             }
         }
