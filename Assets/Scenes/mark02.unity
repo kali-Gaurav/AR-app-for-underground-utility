@@ -230,14 +230,19 @@ MonoBehaviour:
   arPlaneManager: {fileID: 714436188}
   arCamera: {fileID: 2078268852}
   arSession: {fileID: 409619325}
-  modelRootPrefab: {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
-  floorUtilitiesPrefab: {fileID: 258231661469240349, guid: 60f1915f9f0951f4f9d47e3312882c5d, type: 3}
+  availableModels:
+  - modelName: Modelroot
+    modelPrefab: {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+  - modelName: ' floor prefabs'
+    modelPrefab: {fileID: 258231661469240349, guid: 60f1915f9f0951f4f9d47e3312882c5d, type: 3}
+  - modelName: wall prefabs
+    modelPrefab: {fileID: 258231661469240349, guid: c70796fabe74c594cab38b3a8f64bf93, type: 3}
   initialScale: 0.1
   minScale: 0.05
   maxScale: 2
   alignButton: {fileID: 1142448049}
-  backButton: {fileID: 0}
-  resetButton: {fileID: 0}
+  backButton: {fileID: 711612295}
+  resetButton: {fileID: 283192685}
   joystickControls: {fileID: 864996949}
   infoText: {fileID: 231692092}
   modelSelectionDropdown: {fileID: 1366262317}
@@ -258,6 +263,8 @@ MonoBehaviour:
   statusText: {fileID: 2017510938}
   objectInfoText: {fileID: 231692092}
   modelDropdown: {fileID: 1366262317}
+  modelRoot: {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+  floorUtilities: {fileID: 258231661469240349, guid: 60f1915f9f0951f4f9d47e3312882c5d, type: 3}
   statusMessageDuration: 5
 --- !u!114 &27381030
 MonoBehaviour:
@@ -1522,7 +1529,7 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_PlanePrefab: {fileID: 7082167466195651450, guid: d0edb972abfe5fb49a053e6be0ab09fd, type: 3}
+  m_PlanePrefab: {fileID: 0}
   m_DetectionMode: 3
 --- !u!114 &714436189
 MonoBehaviour:
@@ -1611,8 +1618,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   placeablePrefabs:
-  - {fileID: 258231661469240349, guid: 60f1915f9f0951f4f9d47e3312882c5d, type: 3}
   - {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+  - {fileID: 258231661469240349, guid: 60f1915f9f0951f4f9d47e3312882c5d, type: 3}
+  - {fileID: 258231661469240349, guid: c70796fabe74c594cab38b3a8f64bf93, type: 3}
   placeablePrefab: {fileID: 0}
   maxPrefabSpawnCount: 5
   placeAction: {fileID: 0}
@@ -2401,10 +2409,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 1086451341}
   m_HandleRect: {fileID: 972643056}
   m_Direction: 2
-  m_MinValue: 0.005
+  m_MinValue: 0.001
   m_MaxValue: 10
   m_WholeNumbers: 0
-  m_Value: 0.05
+  m_Value: 0.68
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -2417,7 +2425,7 @@ RectTransform:
   m_GameObject: {fileID: 1051390479}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.74, y: 0.85, z: 1}
+  m_LocalScale: {x: 1.002536, y: 1.0899808, z: 0.7244805}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 815387035}
@@ -2993,36 +3001,45 @@ MonoBehaviour:
     - m_Text: ModelRoot
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    - m_Text: SampleModel
-      m_Image: {fileID: 0}
-      m_Color: {r: 0.8627452, g: 0.07843138, b: 0.2352941, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 714436194}
         m_TargetAssemblyTypeName: ARPlacementManager, Assembly-CSharp
         m_MethodName: SetPrefabType
-        m_Mode: 2
+        m_Mode: 3
         m_Arguments:
-          m_ObjectArgument: {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 1
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 1
-      - m_Target: {fileID: 714436194}
-        m_TargetAssemblyTypeName: ARPlacementManager, Assembly-CSharp
-        m_MethodName: SetPrefabType
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 258231661469240349, guid: 60f1915f9f0951f4f9d47e3312882c5d, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 1
+        m_CallState: 2
+      - m_Target: {fileID: 714436194}
+        m_TargetAssemblyTypeName: ARPlacementManager, Assembly-CSharp
+        m_MethodName: SetPrefabType
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 714436194}
+        m_TargetAssemblyTypeName: ARPlacementManager, Assembly-CSharp
+        m_MethodName: SetPrefabType
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &1366262318
 MonoBehaviour:
@@ -3757,6 +3774,64 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1757472779}
   m_CullTransparentMesh: 1
+--- !u!1 &1790336530
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1790336533}
+  - component: {fileID: 1790336532}
+  - component: {fileID: 1790336531}
+  m_Layer: 0
+  m_Name: Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1790336531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790336530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cf45380deca40646abbf929d122b41f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arCamera: {fileID: 2078268852}
+--- !u!114 &1790336532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790336530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 056b372eae2c5a648ae9decc2fbb3737, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &1790336533
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790336530}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 508.4651, y: 282.16235, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1841767430
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4431,3 +4506,4 @@ SceneRoots:
   - {fileID: 854905694}
   - {fileID: 612057250}
   - {fileID: 27381025}
+  - {fileID: 1790336533}

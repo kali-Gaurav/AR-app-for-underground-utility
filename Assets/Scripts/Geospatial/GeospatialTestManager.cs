@@ -34,13 +34,13 @@ namespace GeospatialTesting
 
         [Header("Scaling (Testing Mode Only)")]
         [SerializeField]
-        private float initialScale = 0.005f;
+        private float initialScale = 0.5f;
         [SerializeField]
-        private float minScale = 0.005f;
+        private float minScale = 0.1f;
         [SerializeField]
-        private float maxScale = 20.0f;
+        private float maxScale = 3.0f;
         // _currentScale now refers to the scale of the currently selected model
-        private float _currentScale = 0.01f;
+        private float _currentScale = 0.5f;
 
         [Header("UI Elements")]
         public Button alignButton;
@@ -63,6 +63,8 @@ namespace GeospatialTesting
             if (arRaycastManager == null) Debug.LogWarning("[GeospatialTestManager] arRaycastManager is not assigned.");
             if (arPlaneManager == null) Debug.LogWarning("[GeospatialTestManager] arPlaneManager is not assigned.");
             if (availableModels == null || availableModels.Count == 0) Debug.LogError("[GeospatialTestManager] No models configured in availableModels list!");
+            if (arCamera == null) arCamera = Camera.main;
+
 
             if (alignButton == null) Debug.LogWarning("[GeospatialTestManager] alignButton is not assigned.");
             if (joystickControls == null) Debug.LogWarning("[GeospatialTestManager] joystickControls is not assigned.");
@@ -88,6 +90,10 @@ namespace GeospatialTesting
             modelSelectionDropdown.AddOptions(availableModels.Select(m => m.modelName).ToList());
 
             modelSelectionDropdown.onValueChanged.AddListener(OnModelSelectionChanged);
+            
+            // Configure scale slider
+            scaleSlider.minValue = minScale;
+            scaleSlider.maxValue = maxScale;
             scaleSlider.onValueChanged.AddListener(OnScaleSliderChanged);
 
             MessageBus.Subscribe<GameStateChanged>(OnGameStateChanged);
@@ -103,25 +109,28 @@ namespace GeospatialTesting
 
         void Update()
         {
-            if (_currentState == GameState.Testing)
+            if (UnityEngine.InputSystem.Touchscreen.current == null || !UnityEngine.InputSystem.Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
             {
-                // Only try to auto-place if the currently active model hasn't been placed yet
-                if (!_activeModelPlaced)
-                {
-                    TryAutoPlaceModel();
-                }
-                else if (UnityEngine.InputSystem.Touchscreen.current != null && UnityEngine.InputSystem.Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
-                {
-                    PlaceModelOnSurface(UnityEngine.InputSystem.Touchscreen.current.primaryTouch.position.ReadValue());
-                }
+                return; // No tap, do nothing.
+            }
+            
+            // A tap occurred, check if it was on an existing model object first.
+            Ray ray = arCamera.ScreenPointToRay(UnityEngine.InputSystem.Touchscreen.current.primaryTouch.position.ReadValue());
+            if (Physics.Raycast(ray, out _, 100.0f, LayerMask.GetMask("Model")))
+            {
+                // The tap hit an existing model part. The ObjectInteractionManager will handle it.
+                // We do nothing here to prevent re-placing the model.
+                return;
+            }
+
+            // If the tap was not on a model, proceed with placement logic.
+            if (_currentState == GameState.Testing && _activeModelPlaced)
+            {
+                PlaceModelOnSurface(UnityEngine.InputSystem.Touchscreen.current.primaryTouch.position.ReadValue());
             }
             else if (_currentState == GameState.Alignment)
             {
-                // Allow placement and scaling in Alignment mode
-                if (UnityEngine.InputSystem.Touchscreen.current != null && UnityEngine.InputSystem.Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
-                {
-                    PlaceModelOnSurface(UnityEngine.InputSystem.Touchscreen.current.primaryTouch.position.ReadValue());
-                }
+                PlaceModelOnSurface(UnityEngine.InputSystem.Touchscreen.current.primaryTouch.position.ReadValue());
             }
         }
 
@@ -155,6 +164,7 @@ namespace GeospatialTesting
                 _activeModelPlaced = false;
                 // _currentScale will be initialScale when GetSavedScale is called if not found
                 _currentScale = GetSavedScale();
+                 TryAutoPlaceModel(); // Attempt to place the new model immediately
             }
 
             // Update the slider to reflect the saved scale for this model
@@ -261,10 +271,25 @@ namespace GeospatialTesting
             {
                 modelInstance = Instantiate(prefabToUse, position, rotation);
                 _placedModels.Add(_activeModelKey, modelInstance);
+                // Set layer for the new instance and all its children
+                SetLayerRecursively(modelInstance, LayerMask.NameToLayer("Model"));
             }
 
             modelInstance.transform.localScale = Vector3.one * _currentScale;
             modelInstance.SetActive(true);
+        }
+
+        private void SetLayerRecursively(GameObject obj, int newLayer)
+        {
+            if (obj == null) return;
+            
+            obj.layer = newLayer;
+
+            foreach (Transform child in obj.transform)
+            {
+                if (child == null) continue;
+                SetLayerRecursively(child.gameObject, newLayer);
+            }
         }
 
         private void OnDestroy()
