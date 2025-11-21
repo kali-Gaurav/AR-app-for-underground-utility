@@ -109,29 +109,25 @@ namespace GeospatialTesting
 
         void Update()
         {
+            // Only process input if a tap occurred this frame.
             if (UnityEngine.InputSystem.Touchscreen.current == null || !UnityEngine.InputSystem.Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
             {
-                return; // No tap, do nothing.
+                return;
             }
             
-            // A tap occurred, check if it was on an existing model object first.
-            Ray ray = arCamera.ScreenPointToRay(UnityEngine.InputSystem.Touchscreen.current.primaryTouch.position.ReadValue());
+            Vector2 touchPosition = UnityEngine.InputSystem.Touchscreen.current.primaryTouch.position.ReadValue();
+
+            // First, check if the tap hit an existing model. If so, let the ObjectInteractionManager handle it.
+            Ray ray = arCamera.ScreenPointToRay(touchPosition);
             if (Physics.Raycast(ray, out _, 100.0f, LayerMask.GetMask("Model")))
             {
-                // The tap hit an existing model part. The ObjectInteractionManager will handle it.
-                // We do nothing here to prevent re-placing the model.
+                // The tap hit a model part. We do nothing here to prevent re-placement.
                 return;
             }
 
-            // If the tap was not on a model, proceed with placement logic.
-            if (_currentState == GameState.Testing && _activeModelPlaced)
-            {
-                PlaceModelOnSurface(UnityEngine.InputSystem.Touchscreen.current.primaryTouch.position.ReadValue());
-            }
-            else if (_currentState == GameState.Alignment)
-            {
-                PlaceModelOnSurface(UnityEngine.InputSystem.Touchscreen.current.primaryTouch.position.ReadValue());
-            }
+            // If the tap was not on a model, it's a placement/re-placement request.
+            // This works for both initial placement and moving an already placed model.
+            PlaceModelOnSurface(touchPosition);
         }
 
         private void OnModelSelectionChanged(int selectionIndex)
@@ -149,7 +145,7 @@ namespace GeospatialTesting
             _selectedModelName = newlySelectedModelName;
             _activeModelKey = newlySelectedModelName; // Set the newly selected model as active
 
-            // Now, either activate an existing instance or create a new one
+            // Now, either activate an existing instance or prepare for a new placement
             if (_placedModels.ContainsKey(_activeModelKey))
             {
                 _currentScale = GetSavedScale(); // Load scale for the existing model
@@ -160,11 +156,9 @@ namespace GeospatialTesting
             }
             else
             {
-                // New model, mark as not yet placed in the scene
+                // New model, mark as not yet placed. It will be placed on the next valid tap.
                 _activeModelPlaced = false;
-                // _currentScale will be initialScale when GetSavedScale is called if not found
                 _currentScale = GetSavedScale();
-                 TryAutoPlaceModel(); // Attempt to place the new model immediately
             }
 
             // Update the slider to reflect the saved scale for this model
@@ -172,7 +166,7 @@ namespace GeospatialTesting
             UpdateScaleValueText(_currentScale);
 
             Debug.Log($"GeospatialTestManager: Selected model: {newlySelectedModelName}");
-            infoText.text = $"TESTING MODE: Selected '{newlySelectedModelName}'. Look for a surface to place it.";
+            infoText.text = $"TESTING MODE: Selected '{newlySelectedModelName}'. Tap on a surface to place it.";
         }
 
         private void OnScaleSliderChanged(float newScale)
@@ -208,33 +202,16 @@ namespace GeospatialTesting
         }
 
 
-        private void TryAutoPlaceModel()
-        {
-            // Only auto-place the active model if it hasn't been placed yet
-            if (arRaycastManager == null || arPlaneManager == null || _placedModels.ContainsKey(_activeModelKey)) return;
-
-            GameObject prefabToUse = GetPrefabForSelectedModel();
-            if (prefabToUse == null) return;
-
-            Vector2 screenCenter = new Vector2(Screen.width / 2f, Screen.height / 2f);
-
-            if (arRaycastManager.Raycast(screenCenter, _hits, UnityEngine.XR.ARSubsystems.TrackableType.PlaneWithinPolygon))
-            {
-                var hitPose = _hits[0].pose;
-                PlaceModelAt(hitPose.position, hitPose.rotation, prefabToUse);
-                infoText.text = $"TESTING MODE: '{_activeModelKey}' automatically placed. Tap to move.";
-                _activeModelPlaced = true;
-            }
-        }
-
         private void PlaceModelOnSurface(Vector2 touchPosition)
         {
             GameObject prefabToUse = GetPrefabForSelectedModel();
+            if (prefabToUse == null) return;
+
             if (arRaycastManager.Raycast(touchPosition, _hits, UnityEngine.XR.ARSubsystems.TrackableType.PlaneWithinPolygon))
             {
                 var hitPose = _hits[0].pose;
                 PlaceModelAt(hitPose.position, hitPose.rotation, prefabToUse);
-                infoText.text = $"TESTING MODE: '{_activeModelKey}' placed. Tap to move.";
+                infoText.text = $"TESTING MODE: '{_activeModelKey}' placed. Tap plane to move.";
                 _activeModelPlaced = true;
             }
         }
@@ -271,8 +248,6 @@ namespace GeospatialTesting
             {
                 modelInstance = Instantiate(prefabToUse, position, rotation);
                 _placedModels.Add(_activeModelKey, modelInstance);
-                // Set layer for the new instance and all its children
-                SetLayerRecursively(modelInstance, LayerMask.NameToLayer("Model"));
             }
 
             modelInstance.transform.localScale = Vector3.one * _currentScale;
