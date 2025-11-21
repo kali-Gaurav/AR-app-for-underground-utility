@@ -84,6 +84,9 @@ namespace GeospatialTesting
         public GameObject anchorManagerProvider;
         private IAnchorManager _anchorManager;
 
+        [Tooltip("Direct reference to ARAnchorManager for assignment.")]
+        public ARAnchorManager anchorManager;
+
         [Tooltip("The main 3D model to be aligned.")]
         public Transform modelToAlign;
         [Tooltip("Reference to the DroneController for enabling/disabling movement.")]
@@ -139,9 +142,13 @@ namespace GeospatialTesting
             {
                 _anchorManager = anchorManagerProvider.GetComponent<IAnchorManager>();
             }
+            else if (anchorManager != null)
+            {
+                _anchorManager = anchorManager;
+            }
             if (_anchorManager == null)
             {
-                Debug.LogError("AlignController: Anchor Manager Provider does not have a component implementing IAnchorManager!");
+                Debug.LogError("AlignController: No anchor manager assigned! Assign either anchorManagerProvider or anchorManager.");
             }
         }
 
