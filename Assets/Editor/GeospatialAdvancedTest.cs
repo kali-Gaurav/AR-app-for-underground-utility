@@ -95,8 +95,6 @@ public class GeospatialAdvancedTest
         coordinateText = coordinateTextGo.AddComponent<TextMeshProUGUI>();
 
         uiManager.GetType().GetField("statusText", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(uiManager, statusText);
-        uiManager.GetType().GetField("guideText", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(uiManager, guideText);
-        uiManager.GetType().GetField("coordinateText", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(uiManager, coordinateText);
 
         // --- AlignController Setup ---
         // Use reflection to set the private field since MockARAnchorManager is not a subclass of ARAnchorManager
