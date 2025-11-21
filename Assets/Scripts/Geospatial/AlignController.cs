@@ -31,6 +31,7 @@ namespace GeospatialTesting
         [Header("Scene Objects")]
         public Transform modelToAlign;
         public DroneController droneController;
+        public LiveDataStreamer liveDataStreamer;
 
         [Header("Survey Point Configuration")]
         public List<Transform> modelSurveyPoints;
@@ -48,7 +49,6 @@ namespace GeospatialTesting
         
         private readonly List<ARGeospatialAnchor> _placedAnchors = new List<ARGeospatialAnchor>();
         private bool _isAligning = false;
-        private bool _isAligned = false;
 
         private void Awake()
         {
@@ -163,11 +163,6 @@ namespace GeospatialTesting
 
             modelToAlign.localScale = new Vector3(scale, scale, scale);
             modelToAlign.rotation = rotation;
-            modelToAlign.position = translation;
-            
-            modelToAlign.gameObject.SetActive(true);
-            _isAligned = true;
-            UpdateStatus($"Model alignment complete with optimal scale: {scale:F4}", false);
             
             ResetAlignmentProcess();
         }
@@ -179,7 +174,6 @@ namespace GeospatialTesting
 
         public void ResetAlignment()
         {
-            _isAligned = false;
             _isAligning = false;
             foreach (var anchor in _placedAnchors)
             {
