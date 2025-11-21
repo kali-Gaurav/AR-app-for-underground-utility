@@ -118,9 +118,11 @@ namespace GeospatialTesting
         [Tooltip("Enable live correction of alignment based on streaming data.")]
         public bool enableLiveCorrection = true;
         [Tooltip("Threshold for triggering realignment (meters).")]
-        public float realignmentThreshold = 0.1f;
+        public float realignmentThreshold = 0.5f;
         [Tooltip("Update interval for live corrections (seconds).")]
-        public float correctionUpdateInterval = 1.0f;
+        public float correctionUpdateInterval = 2.0f;
+        [Tooltip("Smoothing factor for live corrections (0-1, higher = smoother).")]
+        public float correctionSmoothing = 0.1f;
 
         private readonly List<ARGeospatialAnchor> _placedAnchors = new List<ARGeospatialAnchor>();
         private bool _isAligning = false;
@@ -405,10 +407,15 @@ namespace GeospatialTesting
 
             if (Vector3.Distance(translation, modelToAlign.position) > realignmentThreshold)
             {
-                modelToAlign.localScale = new Vector3(scale, scale, scale);
-                modelToAlign.rotation = rotation;
-                modelToAlign.position = translation;
-                UpdateStatus($"Applied live correction. New scale: {scale:F4}", false);
+                // Smooth the correction to avoid jumping
+                Vector3 smoothedPosition = Vector3.Lerp(modelToAlign.position, translation, correctionSmoothing);
+                Quaternion smoothedRotation = Quaternion.Slerp(modelToAlign.rotation, rotation, correctionSmoothing);
+                Vector3 smoothedScale = Vector3.Lerp(modelToAlign.localScale, new Vector3(scale, scale, scale), correctionSmoothing);
+
+                modelToAlign.localScale = smoothedScale;
+                modelToAlign.rotation = smoothedRotation;
+                modelToAlign.position = smoothedPosition;
+                UpdateStatus($"Applied smoothed live correction. New scale: {scale:F4}", false);
             }
         }
 
@@ -508,7 +515,8 @@ namespace GeospatialTesting
                 v.c2 *= -1;
                 rotationMatrix = math.mul(v, math.transpose(u));
             }
-            Quaternion rotation = new Quaternion(rotationMatrix);
+            var mathQuaternion = math.quaternion(rotationMatrix);
+            Quaternion rotation = new Quaternion(mathQuaternion.value.x, mathQuaternion.value.y, mathQuaternion.value.z, mathQuaternion.value.w);
 
             // 7. Calculate Translation
             Vector3 translation = centroid2 - scale * (rotation * centroid1);

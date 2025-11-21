@@ -55,8 +55,6 @@ namespace GeospatialTesting
 
         private GameState _currentState;
         private List<ARRaycastHit> _hits = new List<ARRaycastHit>();
-        // _isModelPlaced now refers to whether the _activeModelKey model has been placed
-        private bool _activeModelPlaced = false;
 
         void Start()
         {
@@ -151,13 +149,10 @@ namespace GeospatialTesting
                 _currentScale = GetSavedScale(); // Load scale for the existing model
                 _placedModels[_activeModelKey].transform.localScale = Vector3.one * _currentScale;
                 _placedModels[_activeModelKey].SetActive(true);
-                // Mark as placed if we're switching to an already placed model
-                _activeModelPlaced = true;
             }
             else
             {
-                // New model, mark as not yet placed. It will be placed on the next valid tap.
-                _activeModelPlaced = false;
+                // New model, prepare for a new placement. It will be placed on the next valid tap.
                 _currentScale = GetSavedScale();
             }
 
@@ -212,7 +207,6 @@ namespace GeospatialTesting
                 var hitPose = _hits[0].pose;
                 PlaceModelAt(hitPose.position, hitPose.rotation, prefabToUse);
                 infoText.text = $"TESTING MODE: '{_activeModelKey}' placed. Tap plane to move.";
-                _activeModelPlaced = true;
             }
         }
 
@@ -386,13 +380,11 @@ namespace GeospatialTesting
                 _currentScale = GetSavedScale();
                 _placedModels[_activeModelKey].transform.localScale = Vector3.one * _currentScale;
                 _placedModels[_activeModelKey].SetActive(true);
-                _activeModelPlaced = true; // Mark as placed
             }
             else
             {
-                // If not placed, ensure scale is loaded and mark as not yet placed
+                // If not placed, ensure scale is loaded
                 _currentScale = GetSavedScale(); // This will load initialScale if not saved
-                _activeModelPlaced = false; // Mark as not yet placed
             }
 
             // Update UI elements based on the newly selected model's scale
