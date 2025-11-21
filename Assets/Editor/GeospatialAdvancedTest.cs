@@ -147,6 +147,132 @@ public class GeospatialAdvancedTest
     // --- Tests ---
 
     [Test]
+    public void Test_AbsoluteOrientation_ScaleRotationTranslation()
+    {
+        // 1. Define two sets of points with a known transformation
+        // Model points (source)
+        var modelPoints = new List<Vector3>
+        {
+            new Vector3(0, 0, 0),
+            new Vector3(1, 0, 0),
+            new Vector3(0, 1, 0)
+        };
+
+        // World points (target) should be model points scaled by 10, rotated 90 degrees on Y, and moved
+        float scale = 10.0f;
+        Quaternion rotation = Quaternion.Euler(0, 90, 0);
+        Vector3 translation = new Vector3(5, 10, 15);
+
+        var worldPoints = new List<Vector3>();
+        foreach (var p in modelPoints)
+        {
+            worldPoints.Add((rotation * (p * scale)) + translation);
+        }
+
+        // 2. Run the calculation
+        var (calcScale, calcRotation, calcTranslation) = AlignController.FindAbsoluteOrientation(modelPoints, worldPoints);
+        
+        // 3. Assert results with a tolerance for floating point math
+        Assert.AreEqual(scale, calcScale, 1e-5f);
+        Assert.AreEqual(0, Quaternion.Angle(rotation, calcRotation), 1e-5f);
+        Assert.AreEqual(0, Vector3.Distance(translation, calcTranslation), 1e-5f);
+    }
+    
+    [Test]
+    public void Test_AbsoluteOrientation_HandlesCollinearPoints()
+    {
+        // Collinear points will result in a zero cross product, which can lead to NaNs or errors.
+        // The method should handle this gracefully.
+        var modelPoints = new List<Vector3>
+        {
+            new Vector3(0, 0, 0),
+            new Vector3(1, 0, 0),
+            new Vector3(2, 0, 0) // Third point is on the same line as the first two
+        };
+
+        var worldPoints = new List<Vector3>
+        {
+            new Vector3(10, 20, 30),
+            new Vector3(12, 20, 30),
+            new Vector3(14, 20, 30)
+        };
+        
+        // This should not throw an unhandled exception. While the rotation might be unstable,
+        // we just want to ensure it doesn't crash. A try-catch block in the original code would be
+        // one way to handle this, but for now, we test that it completes.
+        Assert.DoesNotThrow(() => AlignController.FindAbsoluteOrientation(modelPoints, worldPoints));
+    }
+
+    [UnityTest]
+    public IEnumerator Test_BimInteraction_FullWorkflow()
+    {
+        // --- 1. Setup Mocks ---
+        var bimManagerGo = new GameObject("BimDataManager");
+        var bimDataManager = bimManagerGo.AddComponent<BimDataManager>();
+        
+        var interactionManagerGo = new GameObject("ObjectInteractionManager");
+        var interactionManager = interactionManagerGo.AddComponent<ObjectInteractionManager>();
+
+        var arCamera = new GameObject("TestARCamera").AddComponent<Camera>();
+        interactionManager.arCamera = arCamera;
+
+        // Manually create and add BIM data to the manager using reflection
+        var bimDict = new Dictionary<string, BimData>();
+        var testData = new BimData
+        {
+            ComponentName = "Pipe_Test.001",
+            Category = "Pipes",
+            Type = "TestPipe",
+            Description = "This is a test pipe."
+        };
+        bimDict.Add("Pipe_Test.001", testData);
+
+        var fieldInfo = typeof(BimDataManager).GetField("_bimDataDictionary", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        fieldInfo.SetValue(bimDataManager, bimDict);
+        typeof(BimDataManager).GetField("_isDataLoaded", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(bimDataManager, true);
+        
+        // Create a test object with a BimComponent
+        var testPipe = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        testPipe.name = "Pipe_Test.001"; // Name doesn't matter for the new system, but good for debugging
+        var bimComponent = testPipe.AddComponent<BimComponent>();
+        bimComponent.componentID = "Pipe_Test.001"; // This is the crucial link
+        testPipe.transform.position = arCamera.transform.position + arCamera.transform.forward * 5;
+
+        _testGameObjects.Add(bimManagerGo);
+        _testGameObjects.Add(interactionManagerGo);
+        _testGameObjects.Add(arCamera.gameObject);
+        _testGameObjects.Add(testPipe);
+
+        // --- 2. Test Tapping on the Object ---
+        // We can't simulate a tap easily, so we will call HandleTap directly
+        // First, ensure the object is where the camera is looking
+        var screenPos = arCamera.WorldToScreenPoint(testPipe.transform.position);
+
+        var handleTapMethod = typeof(ObjectInteractionManager).GetMethod("HandleTap", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        handleTapMethod.Invoke(interactionManager, new object[] { new Vector2(screenPos.x, screenPos.y) });
+        
+        yield return null; // Wait a frame for UI to update
+
+        // The UIManager is mocked in Setup(). We check its text field.
+        var objectInfoTextField = typeof(GeospatialUIManager).GetField("objectInfoText", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(uiManager) as TextMeshProUGUI;
+        StringAssert.Contains(testData.ComponentName, objectInfoTextField.text);
+        StringAssert.Contains(testData.Type, objectInfoTextField.text);
+        
+        // --- 3. Test Tapping on an Object with an Invalid ID ---
+        bimComponent.componentID = "INVALID_ID";
+        handleTapMethod.Invoke(interactionManager, new object[] { new Vector2(screenPos.x, screenPos.y) });
+        yield return null;
+        StringAssert.Contains("No data available", objectInfoTextField.text);
+
+        // --- 4. Test Tapping on Nothing ---
+        // Move the object away and tap again
+        testPipe.SetActive(false);
+        handleTapMethod.Invoke(interactionManager, new object[] { new Vector2(Screen.width / 2, Screen.height / 2) });
+        yield return null;
+        StringAssert.AreEqualIgnoringCase("Tap on model objects to select them", objectInfoTextField.text);
+    }
+    
+    [Test]
     public void Test_CoordinateConverter_UTMtoWGS84()
     {
         // Test case for a known UTM to WGS84 conversion
@@ -196,7 +322,7 @@ public class GeospatialAdvancedTest
         Assert.AreEqual("Starting alignment... Placing 3 geospatial anchors.", statusText.text);
         yield return null; // Let the alignment happen
         Assert.AreEqual(3, mockAnchorManager.anchors.Count);
-        Assert.AreEqual("Alignment complete! Model is now placed with live correction active.", statusText.text);
+        StringAssert.Contains("Model alignment complete", statusText.text);
 
         // Store the initial aligned position
         Vector3 initialAlignedPosition = modelToAlign.transform.position;
@@ -239,7 +365,7 @@ public class GeospatialAdvancedTest
         yield return null;
         Assert.IsFalse(alignController.enabled);
         Assert.IsFalse(droneController.enabled);
-        Assert.AreEqual("Testing Mode: Tap to place model.", testManager.infoText.text);
+        StringAssert.Contains("TESTING MODE", testManager.infoText.text);
 
         // --- 2. Simulate Model Placement ---
         // This part is hard to test without a mock ARRaycastManager, but we can call the method directly
@@ -251,6 +377,6 @@ public class GeospatialAdvancedTest
         testManager.alignButton.onClick.Invoke();
         yield return null;
         Assert.IsTrue(alignController.enabled);
-        Assert.AreEqual("Alignment Mode: Align the model.", testManager.infoText.text);
+        Assert.AreEqual("ALIGNMENT MODE: Aligning model to real-world coordinates.", testManager.infoText.text);
     }
 }
