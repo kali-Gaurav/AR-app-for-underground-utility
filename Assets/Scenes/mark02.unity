@@ -236,6 +236,8 @@ MonoBehaviour:
   minScale: 0.05
   maxScale: 2
   alignButton: {fileID: 1142448049}
+  backButton: {fileID: 0}
+  resetButton: {fileID: 0}
   joystickControls: {fileID: 864996949}
   infoText: {fileID: 231692092}
   modelSelectionDropdown: {fileID: 1366262317}
@@ -1520,8 +1522,8 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_PlanePrefab: {fileID: 0}
-  m_DetectionMode: -1
+  m_PlanePrefab: {fileID: 7082167466195651450, guid: d0edb972abfe5fb49a053e6be0ab09fd, type: 3}
+  m_DetectionMode: 3
 --- !u!114 &714436189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1550,8 +1552,8 @@ MonoBehaviour:
   m_Camera: {fileID: 2078268852}
   m_OriginBaseGameObject: {fileID: 714436185}
   m_CameraFloorOffsetObject: {fileID: 1712328562}
-  m_RequestedTrackingOriginMode: 2
-  m_CameraYOffset: 0
+  m_RequestedTrackingOriginMode: 1
+  m_CameraYOffset: 1.17
 --- !u!114 &714436191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1616,8 +1618,8 @@ MonoBehaviour:
   placeAction: {fileID: 0}
   nextModelAction: {fileID: 0}
   previousModelAction: {fileID: 0}
-  leftJoystick: {fileID: 0}
-  rightJoystick: {fileID: 0}
+  leftJoystick: {fileID: 1685536558}
+  rightJoystick: {fileID: 957567808}
 --- !u!114 &714436195
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2399,25 +2401,13 @@ MonoBehaviour:
   m_FillRect: {fileID: 1086451341}
   m_HandleRect: {fileID: 972643056}
   m_Direction: 2
-  m_MinValue: 0.05
-  m_MaxValue: 2
+  m_MinValue: 0.005
+  m_MaxValue: 10
   m_WholeNumbers: 0
   m_Value: 0.05
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!224 &1051390481
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2433,6 +2423,7 @@ RectTransform:
   - {fileID: 815387035}
   - {fileID: 1565819567}
   - {fileID: 1599149171}
+  - {fileID: 1935649576}
   m_Father: {fileID: 864996953}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
@@ -2637,7 +2628,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 2.0543327, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2936,17 +2927,16 @@ RectTransform:
   m_GameObject: {fileID: 1366262315}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.3974, y: 1.5755, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1140715593}
   - {fileID: 1639135042}
-  - {fileID: 1935649576}
   m_Father: {fileID: 864996953}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 85, y: -51}
+  m_AnchoredPosition: {x: 116.5, y: -47.4}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1366262317
@@ -3932,17 +3922,17 @@ RectTransform:
   m_GameObject: {fileID: 1935649575}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.3513514, y: 1.1764704, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 139676263}
   - {fileID: 364841037}
-  m_Father: {fileID: 1366262316}
+  m_Father: {fileID: 1051390481}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: 0, y: 150}
+  m_AnchoredPosition: {x: -720.1555, y: -127.05882}
+  m_SizeDelta: {x: 140, y: 150}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1935649577
 MonoBehaviour:

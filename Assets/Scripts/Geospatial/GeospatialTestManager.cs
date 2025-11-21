@@ -426,6 +426,17 @@ namespace GeospatialTesting
             return _currentScale;
         }
 
+        public void DisableAllModels()
+        {
+            foreach (var modelEntry in _placedModels)
+            {
+                if (modelEntry.Value != null)
+                {
+                    modelEntry.Value.SetActive(false);
+                }
+            }
+        }
+
         void OnAlignButtonPressed()
         {
             // Save current alignment before switching to Alignment mode

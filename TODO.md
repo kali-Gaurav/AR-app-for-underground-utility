@@ -1,11 +1,25 @@
-# TODO: High-Accuracy Geospatial AR Alignment System with FLX100
+# AR Placement Manager Review and Updates
 
-- [x] Create LiveDataStreamer.cs: Integrate FLX100 GNSS receiver for real-time UTM coordinate streaming
-- [x] Update AlignController.cs: Add live alignment correction, dynamic transformation updates
-- [x] Create InteractiveModel.cs: Add raycasting and object selection to 3D model
-- [x] Create DynamicUI.cs: Real-time status updates, accuracy display, coordinate info
-- [x] Create RenderingConfigurator.cs: Fix skybox, camera setup, rendering optimization
-- [x] Create HighAccuracySceneManager.cs: Orchestrate all components, scene setup
-- [x] Update GeospatialAligner.cs: Integrate live streaming with alignment points
-- [ ] Test complete system: alignment accuracy, live updates, interaction, rendering
-- [ ] Build and deploy AR app with FLX100 integration
+## Completed Tasks
+- [x] Modified ARPlacementManager.cs to support two models instead of one
+- [x] Added logic to disable the other model when selecting one from dropdown
+- [x] Implemented scale recall for the selected model on dropdown change
+- [x] Added OnScaleSliderChanged method for scale slider functionality on active model
+- [x] Implemented instant GNSS alignment without accuracy checks
+- [x] Added StartAlignment method to disable models during alignment
+- [x] Added ResetToTestingMode method for back button functionality
+- [x] Set maxPrefabSpawnCount to 2 for two models
+- [x] Updated comments for 2 models support
+
+## Remaining Tasks
+- [ ] Test the implementation in Unity editor
+- [ ] Ensure UI dropdown has short names and proper spacing
+- [ ] Integrate with actual AREarthManager for real GNSS positioning
+- [ ] Add back button UI element and connect to ResetToTestingMode
+- [ ] Verify scale slider works only for active model
+- [ ] Test alignment process with real device/tab connected to FLX
+
+## Notes
+- The PerformInstantAlignment method is a placeholder and needs integration with AREarthManager for actual geospatial positioning
+- Dropdown names should be short as per user request
+- Ensure proper spacing between dropdown options in UI

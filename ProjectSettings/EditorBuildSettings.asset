@@ -17,9 +17,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/untiltiled.unity
     guid: 2da25141c1c8687478e84da94c57f904
-  - enabled: 1
+  - enabled: 0
     path: Assets/newbuildsaved.unity
     guid: 780cce0a8ab74664a9fc7bd032d4d89c
+  - enabled: 1
+    path: Assets/Scenes/mark02.unity
+    guid: ea9ae196e97c5ba418a3530af4ca99f5
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 11a049a492d943443a3c7d5bf497c436, type: 2}
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: b719745353e0f9d4a9dad11d13d82f8d, type: 2}

@@ -26,6 +26,13 @@ namespace GeospatialTesting
         [Tooltip("Dropdown for selecting models in testing mode.")]
         [SerializeField] private TMP_Dropdown modelDropdown;
 
+        [Header("Model GameObjects")]
+        [Tooltip("The root GameObject of the main building model.")]
+        [SerializeField] private GameObject modelRoot;
+
+        [Tooltip("The root GameObject of the floor utilities model.")]
+        [SerializeField] private GameObject floorUtilities;
+
         [Header("Timing Settings")]
         [Tooltip("How long to show temporary status messages (seconds).")]
         [SerializeField] private float statusMessageDuration = 3f;
@@ -56,6 +63,7 @@ namespace GeospatialTesting
             // Initialize with default status
             UpdateStatus("Ready to place model. Point camera at a flat surface.");
             InitializeModelDropdown();
+            OnModelSelectionChanged(modelDropdown.value);
         }
 
         // Note: Panel methods removed since all UI is directly in Canvas
@@ -197,6 +205,17 @@ namespace GeospatialTesting
         {
             string selectedModel = modelDropdown.options[index].text;
             UpdateStatus($"Selected model: {selectedModel}");
+
+            if (selectedModel == "Model Root (Main Building)")
+            {
+                if (modelRoot != null) modelRoot.SetActive(true);
+                if (floorUtilities != null) floorUtilities.SetActive(false);
+            }
+            else if (selectedModel == "Floor Utilities (Walls & Floor)")
+            {
+                if (modelRoot != null) modelRoot.SetActive(false);
+                if (floorUtilities != null) floorUtilities.SetActive(true);
+            }
 
             // Notify other components about model selection
             MessageBus.Publish(new ModelSelectedEvent(selectedModel));

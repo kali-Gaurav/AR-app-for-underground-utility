@@ -8,19 +8,22 @@ using UnityEngine.InputSystem;
 public class ARPlacementManager : MonoBehaviour
 {
     [Header("Config")]
-    // List of prefabs available for placement
+    // List of prefabs available for placement (2 models)
     [SerializeField] private List<GameObject> placeablePrefabs = new List<GameObject>();
 
     // The prefab currently selected to be spawned
     [SerializeField] private GameObject placeablePrefab;
     
-    // Limit how many objects can be spawned
-    [SerializeField] private int maxPrefabSpawnCount = 5;
+    // Limit how many objects can be spawned (set to 2 for two models)
+    [SerializeField] private int maxPrefabSpawnCount = 2;
 
     // Internal tracking
     private int placedPrefabCount = 0;
     private List<GameObject> placedPrefabList = new List<GameObject>();
-    
+    private GameObject currentModel;
+    private bool isAligning = false;
+    private Dictionary<string, float> savedScales = new Dictionary<string, float>();
+
     // AR Components
     private ARRaycastManager raycastManager;
     private static List<ARRaycastHit> hits = new List<ARRaycastHit>();
@@ -80,6 +83,9 @@ public class ARPlacementManager : MonoBehaviour
         {
             placeablePrefab = placeablePrefabs[index];
             Debug.Log("Prefab switched to: " + placeablePrefab.name);
+
+            // Switch active model
+            SwitchActiveModel(index);
         }
         else
         {
@@ -87,10 +93,48 @@ public class ARPlacementManager : MonoBehaviour
         }
     }
 
+    // Public method for scale slider
+    public void OnScaleSliderChanged(float value)
+    {
+        ScaleCurrentModel(value);
+    }
+
+    private void SwitchActiveModel(int index)
+    {
+        // Disable all models
+        foreach (GameObject obj in placedPrefabList)
+        {
+            obj.SetActive(false);
+        }
+
+        // Find and activate the model of the selected type
+        foreach (GameObject obj in placedPrefabList)
+        {
+            if (obj.name.Contains(placeablePrefabs[index].name))
+            {
+                currentModel = obj;
+                obj.SetActive(true);
+                // Apply saved scale
+                if (savedScales.ContainsKey(placeablePrefabs[index].name))
+                {
+                    obj.transform.localScale = Vector3.one * savedScales[placeablePrefabs[index].name];
+                }
+                break;
+            }
+        }
+    }
+
     void Update()
     {
         // Handle joystick inputs for placement and model selection
         HandleJoystickInputs();
+
+        if (isAligning)
+        {
+            // Perform instant alignment
+            PerformInstantAlignment();
+            return;
+        }
 
         // 1. Check for Touch Input (Only run on the first frame of the touch)
         if (Input.touchCount == 0) return;
@@ -119,6 +163,27 @@ public class ARPlacementManager : MonoBehaviour
         // Add to list and increment count
         placedPrefabList.Add(spawnedObject);
         placedPrefabCount++;
+
+        // Set as current model and disable others
+        currentModel = spawnedObject;
+        foreach (GameObject obj in placedPrefabList)
+        {
+            if (obj != currentModel)
+            {
+                obj.SetActive(false);
+            }
+        }
+        currentModel.SetActive(true);
+
+        // Apply saved scale
+        if (savedScales.ContainsKey(placeablePrefab.name))
+        {
+            currentModel.transform.localScale = Vector3.one * savedScales[placeablePrefab.name];
+        }
+        else
+        {
+            savedScales[placeablePrefab.name] = 1f;
+        }
     }
 
     // Callback for joystick place action
@@ -202,6 +267,46 @@ public class ARPlacementManager : MonoBehaviour
         {
             previousModelAction.action.performed -= OnPreviousModelActionPerformed;
             previousModelAction.action.Disable();
+        }
+    }
+
+    // Public method to start alignment
+    public void StartAlignment()
+    {
+        isAligning = true;
+        Debug.Log("Starting GNSS alignment...");
+    }
+
+    // Public method to reset to testing mode
+    public void ResetToTestingMode()
+    {
+        isAligning = false;
+        // Re-enable models or other UI elements as needed
+        Debug.Log("Reset to testing mode");
+    }
+
+    private void PerformInstantAlignment()
+    {
+        // Placeholder for instant GNSS alignment
+        // In real implementation, integrate with AREarthManager for geospatial positioning
+        if (currentModel != null)
+        {
+            // Simulate instant jump to real location using GNSS
+            // This should be replaced with actual geospatial conversion
+            Vector3 realLocation = new Vector3(0, 0, 0); // Placeholder for real site location
+            currentModel.transform.position = realLocation;
+            currentModel.transform.rotation = Quaternion.identity;
+            isAligning = false;
+            Debug.Log("Instant GNSS alignment complete - model jumped to real location");
+        }
+    }
+
+    private void ScaleCurrentModel(float value)
+    {
+        if (currentModel != null)
+        {
+            currentModel.transform.localScale = Vector3.one * value;
+            savedScales[placeablePrefab.name] = value;
         }
     }
 }

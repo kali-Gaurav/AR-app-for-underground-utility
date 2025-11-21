@@ -247,6 +247,12 @@ namespace GeospatialTesting
 
             Debug.Log("[AlignController] Align button pressed!");
 
+            var testManager = FindObjectOfType<GeospatialTestManager>();
+            if (testManager != null)
+            {
+                testManager.DisableAllModels();
+            }
+
             _isAligning = true;
             if (goBackButton != null)
             {
