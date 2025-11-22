@@ -85,7 +85,7 @@ namespace GeospatialTesting
 
             // --- Setup Testing Mode UI ---
             modelSelectionDropdown.ClearOptions();
-            modelSelectionDropdown.AddOptions(availableModels.Select(m => m.modelName).ToList());
+            modelSelectionDropdown.AddOptions(availableModels.Where(m => m.modelName.ToLower() != "wall").Select(m => m.modelName).ToList());
 
             modelSelectionDropdown.onValueChanged.AddListener(OnModelSelectionChanged);
             

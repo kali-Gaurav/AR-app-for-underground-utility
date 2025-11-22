@@ -366,6 +366,8 @@ MonoBehaviour:
   maxHeight: 10
   movementSensitivity: 1
   rotationSensitivity: 1
+  modelRoot: {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+  floorPrefab: {fileID: 258231661469240349, guid: 60f1915f9f0951f4f9d47e3312882c5d, type: 3}
 --- !u!114 &27381033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -551,7 +553,7 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_AnchorPrefab: {fileID: 189413763999085297, guid: 752c11afccb0ca644a21028eab63ab03, type: 3}
+  m_AnchorPrefab: {fileID: 0}
 --- !u!114 &27381042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1026,7 +1028,7 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_AnchorPrefab: {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+  m_AnchorPrefab: {fileID: 0}
 --- !u!114 &403191383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1493,8 +1495,8 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_PlanePrefab: {fileID: 7082167466195651450, guid: d0edb972abfe5fb49a053e6be0ab09fd, type: 3}
-  m_DetectionMode: 1
+  m_PlanePrefab: {fileID: 0}
+  m_DetectionMode: 0
 --- !u!114 &714436189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1540,7 +1542,7 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_AnchorPrefab: {fileID: 189413763999085297, guid: 752c11afccb0ca644a21028eab63ab03, type: 3}
+  m_AnchorPrefab: {fileID: 0}
 --- !u!114 &714436192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1613,6 +1615,8 @@ MonoBehaviour:
   maxHeight: 10
   movementSensitivity: 1
   rotationSensitivity: 1
+  modelRoot: {fileID: 0}
+  floorPrefab: {fileID: 0}
 --- !u!114 &714436196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3777,8 +3781,26 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    - target: {fileID: 8348399160185055165, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+      propertyPath: modelRoot
+      value: 
+      objectReference: {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+    - target: {fileID: 8348399160185055165, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+      propertyPath: floorPrefab
+      value: 
+      objectReference: {fileID: 258231661469240349, guid: 60f1915f9f0951f4f9d47e3312882c5d, type: 3}
+    - target: {fileID: 8348399160185055165, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+      propertyPath: leftJoystick
+      value: 
+      objectReference: {fileID: 1685536558}
+    - target: {fileID: 8348399160185055165, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+      propertyPath: rightJoystick
+      value: 
+      objectReference: {fileID: 957567808}
+    m_RemovedComponents:
+    - {fileID: 8348399160185055165, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 7406266586167427532, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}

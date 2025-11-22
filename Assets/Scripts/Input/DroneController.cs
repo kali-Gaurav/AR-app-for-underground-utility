@@ -1,5 +1,7 @@
 using UnityEngine;
 
+
+
 public class DroneController : MonoBehaviour
 {
     [Header("Joystick References")]
@@ -25,6 +27,10 @@ public class DroneController : MonoBehaviour
     [Range(0.1f, 10f)]
     public float rotationSensitivity = 1f;
 
+    [Header("Model References")]
+    public GameObject modelRoot;
+    public GameObject floorPrefab;
+
     private Vector3 currentVelocity = Vector3.zero;
 
     private Vector3 targetPosition;
@@ -32,8 +38,16 @@ public class DroneController : MonoBehaviour
 
     void Start()
     {
-        targetPosition = transform.position;
-        targetRotation = transform.rotation;
+        if (modelRoot != null && floorPrefab != null)
+        {
+            targetPosition = modelRoot.transform.position;
+            targetRotation = modelRoot.transform.rotation;
+        }
+        else
+        {
+            targetPosition = transform.position;
+            targetRotation = transform.rotation;
+        }
     }
 
     void Update()
@@ -45,33 +59,61 @@ public class DroneController : MonoBehaviour
 
     private void HandleInput()
     {
+        if (modelRoot == null || floorPrefab == null)
+            return;
+
         // Calculate desired movement directions scaled by sensitivity
-        Vector3 forwardMove = transform.forward * leftJoystick.Vertical * movementSensitivity;
-        Vector3 strafeMove = transform.right * rightJoystick.Horizontal * movementSensitivity;
+        // Right joystick controls horizontal (left-right) and vertical (up-down) movement
+        Vector3 horizontalMove = modelRoot.transform.right * rightJoystick.Horizontal * movementSensitivity;
         Vector3 verticalMove = Vector3.up * rightJoystick.Vertical * movementSensitivity;
 
-        // Combine movement
-        Vector3 combinedMove = (forwardMove * moveSpeed) + (strafeMove * moveSpeed) + (verticalMove * verticalSpeed);
+        Vector3 combinedMove = (horizontalMove * moveSpeed) + (verticalMove * verticalSpeed);
 
-        // Update target position with clamped vertical limits
+        // Update target positions for both models
         Vector3 newPosition = targetPosition + combinedMove * Time.deltaTime;
         newPosition.y = Mathf.Clamp(newPosition.y, minHeight, maxHeight);
+
         targetPosition = newPosition;
 
-        // Calculate target rotation (yaw) from left joystick horizontal input, scaled by sensitivity
-        float turn = leftJoystick.Horizontal * turnSpeed * rotationSensitivity * Time.deltaTime;
-        targetRotation = Quaternion.Euler(0f, targetRotation.eulerAngles.y + turn, 0f);
+        // Calculate target rotation (yaw and pitch) from left joystick input, scaled by sensitivity
+        float yaw = leftJoystick.Horizontal * turnSpeed * rotationSensitivity * Time.deltaTime;
+        float pitch = -leftJoystick.Vertical * turnSpeed * rotationSensitivity * Time.deltaTime; // invert pitch for intuitive control
+
+        Quaternion yawRotation = Quaternion.Euler(0f, yaw, 0f);
+        Quaternion pitchRotation = Quaternion.Euler(pitch, 0f, 0f);
+
+        // Compose combined rotation (yaw then pitch)
+        Quaternion combinedRotation = yawRotation * pitchRotation;
+
+        targetRotation = combinedRotation * targetRotation;
     }
 
     private void SmoothMove()
     {
-        // Smoothly move towards target position
-        transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref currentVelocity, moveSmoothTime);
+        // Smoothly move both models towards target position
+        if (modelRoot != null)
+            modelRoot.transform.position = Vector3.SmoothDamp(modelRoot.transform.position, targetPosition, ref currentVelocity, moveSmoothTime);
+        if (floorPrefab != null)
+            floorPrefab.transform.position = Vector3.SmoothDamp(floorPrefab.transform.position, targetPosition, ref currentVelocity, moveSmoothTime);
     }
 
     private void SmoothRotate()
     {
-        // Smoothly rotate towards target rotation using Slerp
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime / rotationSmoothTime);
+        // Smoothly rotate both models towards target rotation using Slerp
+        if (modelRoot != null)
+            modelRoot.transform.rotation = Quaternion.Slerp(modelRoot.transform.rotation, targetRotation, Time.deltaTime / rotationSmoothTime);
+        if (floorPrefab != null)
+            floorPrefab.transform.rotation = Quaternion.Slerp(floorPrefab.transform.rotation, targetRotation, Time.deltaTime / rotationSmoothTime);
+    }
+
+    public void ScaleModels(float newScale)
+    {
+        if (modelRoot == null || floorPrefab == null)
+            return;
+
+        float clampedScale = Mathf.Clamp(newScale, 0.01f, 2.0f);
+        Vector3 scaleVector = Vector3.one * clampedScale;
+        modelRoot.transform.localScale = scaleVector;
+        floorPrefab.transform.localScale = scaleVector;
     }
 }

@@ -22,46 +22,56 @@ public class TapToPlaceWithPlanes : MonoBehaviour
         DisablePlaneDetection();
     }
 
-    void Update()
-    {
-        if (selectedModelIndex < 0 || selectedModelIndex >= modelPrefabs.Count)
-            return;
-
-        if (Input.touchCount == 0)
-            return;
-
-        Touch touch = Input.GetTouch(0);
-
-        if (touch.phase == TouchPhase.Began)
+        void Update()
         {
-            if (spawnedObject != null)
-            {
-                // Model already placed, ignore subsequent touches
+            if (selectedModelIndex < 0 || selectedModelIndex >= modelPrefabs.Count)
                 return;
-            }
 
-            Transform camTransform = Camera.main.transform;
-            Vector3 placePosition = camTransform.position + camTransform.forward * 1.5f; // somewhat farther
-            Quaternion placeRotation = Quaternion.LookRotation(camTransform.forward, Vector3.up);
+            if (Input.touchCount == 0)
+                return;
 
-            spawnedAnchor = anchorManager.AddAnchor(
-                placePosition.x,
-                placePosition.z,
-                placePosition.y,
-                placeRotation);
+            Touch touch = Input.GetTouch(0);
 
-            if (spawnedAnchor != null)
+            if (touch.phase == TouchPhase.Began)
             {
-                spawnedObject = Instantiate(modelPrefabs[selectedModelIndex], spawnedAnchor.transform);
-                spawnedObject.transform.localPosition = Vector3.zero;
-                spawnedObject.transform.localRotation = Quaternion.identity;
-            }
-            else
-            {
-                Debug.LogWarning("Failed to create anchor.");
+                if (spawnedObject != null)
+                {
+                    // Model already placed, ignore subsequent touches
+                    return;
+                }
+
+                Camera arCamera = Camera.main;
+                Ray ray = arCamera.ScreenPointToRay(touch.position);
+                Plane groundPlane = new Plane(Vector3.up, Vector3.zero); // horizontal plane at y=0
+
+                if (groundPlane.Raycast(ray, out float enter))
+                {
+                    Vector3 hitPoint = ray.GetPoint(enter);
+                    Quaternion placeRotation = Quaternion.LookRotation(arCamera.transform.forward, Vector3.up);
+
+                    spawnedAnchor = anchorManager.AddAnchor(
+                        hitPoint.x,
+                        hitPoint.z,
+                        hitPoint.y,
+                        placeRotation);
+
+                    if (spawnedAnchor != null)
+                    {
+                        spawnedObject = Instantiate(modelPrefabs[selectedModelIndex], spawnedAnchor.transform);
+                        spawnedObject.transform.localPosition = Vector3.zero;
+                        spawnedObject.transform.localRotation = Quaternion.identity;
+                    }
+                    else
+                    {
+                        Debug.LogWarning("Failed to create anchor.");
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning("Raycast to ground plane failed.");
+                }
             }
         }
-    }
 
     // Helper method: get geographic pose from ARTrackable (plane) by its TrackableId
     private Pose? GetGeographicPose(TrackableId trackableId)
