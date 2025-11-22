@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Type="http://schemas.microsoft.com/packaging/2010/07/manifest" Target="/ProjNET4GeoAPI.nuspec" Id="R232b388e7867400c" />
-  <Relationship Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="/package/services/metadata/core-properties/2d54f1cd73974b63b3c3e9f65ee78722.psmdcp" Id="Recfb7ce67a6a48e5" />
-</Relationships>
