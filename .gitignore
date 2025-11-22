@@ -285,6 +285,7 @@ BTPFinal/
 
 # .utmp
 .utmp/
+caches/
 
 # unity_resolve.log
 unity_resolve.log

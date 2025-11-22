@@ -14,7 +14,13 @@ public class TapToPlaceWithPlanes : MonoBehaviour
     private GameObject spawnedObject;
     private ARGeospatialAnchor spawnedAnchor;
     private int selectedModelIndex = -1;
+
     static List<ARRaycastHit> hits = new List<ARRaycastHit>();
+
+    void Start()
+    {
+        DisablePlaneDetection();
+    }
 
     void Update()
     {
@@ -28,69 +34,31 @@ public class TapToPlaceWithPlanes : MonoBehaviour
 
         if (touch.phase == TouchPhase.Began)
         {
-            if (raycastManager.Raycast(
-                touch.position,
-                hits,
-                TrackableType.PlaneWithinPolygon))
+            if (spawnedObject != null)
             {
-                Pose hitPose = hits[0].pose;
-                var trackableId = hits[0].trackableId;
-                var geoPose = GetGeographicPose(trackableId);
+                // Model already placed, ignore subsequent touches
+                return;
+            }
 
-                if (geoPose == null)
-                {
-                    Debug.LogWarning("Failed to get geographic pose for anchor placement.");
-                    return;
-                }
+            Transform camTransform = Camera.main.transform;
+            Vector3 placePosition = camTransform.position + camTransform.forward * 1.5f; // somewhat farther
+            Quaternion placeRotation = Quaternion.LookRotation(camTransform.forward, Vector3.up);
 
-                if (spawnedObject == null)
-                {
-                    // Use AddAnchor with lat, lon, alt, rotation from geographic pose
-                    spawnedAnchor = anchorManager.AddAnchor(
-                        geoPose.Value.position.x,
-                        geoPose.Value.position.z,
-                        geoPose.Value.position.y,
-                        geoPose.Value.rotation);
+            spawnedAnchor = anchorManager.AddAnchor(
+                placePosition.x,
+                placePosition.z,
+                placePosition.y,
+                placeRotation);
 
-                    if (spawnedAnchor != null)
-                    {
-                        spawnedObject = Instantiate(modelPrefabs[selectedModelIndex], spawnedAnchor.transform);
-                        spawnedObject.transform.localPosition = Vector3.zero;
-                        spawnedObject.transform.localRotation = Quaternion.identity;
-                        DisablePlaneDetection();
-                    }
-                    else
-                    {
-                        Debug.LogWarning("Failed to create anchor.");
-                    }
-                }
-                else
-                {
-                    // Remove prior anchor by destroying its GameObject
-                    if (spawnedAnchor != null)
-                    {
-                        Destroy(spawnedAnchor.gameObject);
-                        spawnedAnchor = null;
-                    }
-
-                    // Place new anchor at geographic pose
-                    spawnedAnchor = anchorManager.AddAnchor(
-                        geoPose.Value.position.x,
-                        geoPose.Value.position.z,
-                        geoPose.Value.position.y,
-                        geoPose.Value.rotation);
-
-                    if (spawnedAnchor != null)
-                    {
-                        spawnedObject.transform.SetParent(spawnedAnchor.transform, false);
-                        spawnedObject.transform.localPosition = Vector3.zero;
-                        spawnedObject.transform.localRotation = Quaternion.identity;
-                    }
-                    else
-                    {
-                        Debug.LogWarning("Failed to update anchor.");
-                    }
-                }
+            if (spawnedAnchor != null)
+            {
+                spawnedObject = Instantiate(modelPrefabs[selectedModelIndex], spawnedAnchor.transform);
+                spawnedObject.transform.localPosition = Vector3.zero;
+                spawnedObject.transform.localRotation = Quaternion.identity;
+            }
+            else
+            {
+                Debug.LogWarning("Failed to create anchor.");
             }
         }
     }
@@ -138,7 +106,8 @@ public class TapToPlaceWithPlanes : MonoBehaviour
             spawnedAnchor = null;
         }
 
-        EnablePlaneDetection();
+        // Plane detection should always be disabled as per requirement
+        DisablePlaneDetection();
     }
 
     void DisablePlaneDetection()

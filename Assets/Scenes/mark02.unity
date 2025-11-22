@@ -2290,10 +2290,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 1086451341}
   m_HandleRect: {fileID: 972643056}
   m_Direction: 2
-  m_MinValue: 0.1
-  m_MaxValue: 3
+  m_MinValue: 0.05
+  m_MaxValue: 2
   m_WholeNumbers: 0
-  m_Value: 0.43
+  m_Value: 0.25
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
