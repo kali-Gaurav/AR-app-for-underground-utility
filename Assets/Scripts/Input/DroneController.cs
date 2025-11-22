@@ -7,34 +7,71 @@ public class DroneController : MonoBehaviour
     public Joystick rightJoystick; // Drag your Right Joystick here
 
     [Header("Movement Settings")]
-    public float moveSpeed = 5f;      // Speed for moving forward/back/left/right
-    public float verticalSpeed = 3f;  // Speed for going up/down
-    public float turnSpeed = 100f;    // Speed for rotating
+    public float moveSpeed = 5f;         // Speed for moving forward/back/left/right
+    public float verticalSpeed = 3f;     // Speed for going up/down
+    public float turnSpeed = 100f;       // Speed for rotating
+
+    [Header("Smoothing Settings")]
+    public float moveSmoothTime = 0.1f;  // Smooth time for movement damping
+    public float rotationSmoothTime = 0.1f; // Smooth time for rotation damping
+
+    [Header("Vertical Movement Limits")]
+    public float minHeight = 0f;          // Minimum height limit
+    public float maxHeight = 10f;         // Maximum height limit
+
+    [Header("Sensitivity Settings")]
+    [Range(0.1f, 10f)]
+    public float movementSensitivity = 1f;
+    [Range(0.1f, 10f)]
+    public float rotationSensitivity = 1f;
+
+    private Vector3 currentVelocity = Vector3.zero;
+
+    private Vector3 targetPosition;
+    private Quaternion targetRotation;
+
+    void Start()
+    {
+        targetPosition = transform.position;
+        targetRotation = transform.rotation;
+    }
 
     void Update()
     {
-        HandleMovement();
-        HandleRotation();
+        HandleInput();
+        SmoothMove();
+        SmoothRotate();
     }
 
-    void HandleMovement()
+    private void HandleInput()
     {
-        // LEFT JOYSTICK (Vertical): Controls Forward and Backward movement (Z axis)
-        Vector3 forwardMove = transform.forward * leftJoystick.Vertical;
+        // Calculate desired movement directions scaled by sensitivity
+        Vector3 forwardMove = transform.forward * leftJoystick.Vertical * movementSensitivity;
+        Vector3 strafeMove = transform.right * rightJoystick.Horizontal * movementSensitivity;
+        Vector3 verticalMove = Vector3.up * rightJoystick.Vertical * movementSensitivity;
 
-        // RIGHT JOYSTICK: Controls strafing Left/Right (X axis) and moving Up/Down (Y axis)
-        Vector3 strafeMove = transform.right * rightJoystick.Horizontal;
-        Vector3 verticalMove = Vector3.up * rightJoystick.Vertical;
+        // Combine movement
+        Vector3 combinedMove = (forwardMove * moveSpeed) + (strafeMove * moveSpeed) + (verticalMove * verticalSpeed);
 
-        // Combine and apply movement
-        Vector3 finalMove = (forwardMove * moveSpeed) + (strafeMove * moveSpeed) + (verticalMove * verticalSpeed);
-        transform.Translate(finalMove * Time.deltaTime, Space.World);
+        // Update target position with clamped vertical limits
+        Vector3 newPosition = targetPosition + combinedMove * Time.deltaTime;
+        newPosition.y = Mathf.Clamp(newPosition.y, minHeight, maxHeight);
+        targetPosition = newPosition;
+
+        // Calculate target rotation (yaw) from left joystick horizontal input, scaled by sensitivity
+        float turn = leftJoystick.Horizontal * turnSpeed * rotationSensitivity * Time.deltaTime;
+        targetRotation = Quaternion.Euler(0f, targetRotation.eulerAngles.y + turn, 0f);
     }
 
-    void HandleRotation()
+    private void SmoothMove()
     {
-        // LEFT JOYSTICK (Horizontal): Controls Rotation around the Y axis (Yaw)
-        float turn = leftJoystick.Horizontal * turnSpeed * Time.deltaTime;
-        transform.Rotate(0, turn, 0);
+        // Smoothly move towards target position
+        transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref currentVelocity, moveSmoothTime);
+    }
+
+    private void SmoothRotate()
+    {
+        // Smoothly rotate towards target rotation using Slerp
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime / rotationSmoothTime);
     }
 }

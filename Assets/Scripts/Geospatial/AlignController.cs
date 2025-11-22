@@ -8,16 +8,6 @@ using UnityEngine.UI;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 using Unity.Mathematics;
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Unity.Mathematics;
-using Google.XR.ARCoreExtensions;
-using UnityEngine.XR.ARFoundation;
-using UnityEngine.XR.ARSubsystems;
 
 namespace GeospatialTesting
 {
@@ -111,21 +101,23 @@ public List<Transform> modelSurveyPoints = new List<Transform>();
 
         private void Awake()
         {
-            if (anchorManagerProvider != null)
+            if (anchorManagerProvider == null)
             {
-                _anchorManager = anchorManagerProvider.GetComponent<IAnchorManager>();
+                Debug.LogError("AlignController: anchorManagerProvider GameObject is not assigned in the Inspector!");
+                enabled = false;
+                return;
             }
 
+            _anchorManager = anchorManagerProvider.GetComponent<IAnchorManager>();
+            
             if (_anchorManager == null)
             {
-                Debug.LogError("AlignController: Could not find a component implementing IAnchorManager on the anchorManagerProvider GameObject!");
+                Debug.LogError("AlignController: Could not find a component implementing IAnchorManager on the assigned anchorManagerProvider GameObject!");
                 enabled = false;
                 return;
             }
 
             UpdateStatus("Coordinate system transformation disabled (due to missing ProjNET). Skipping coordinate conversion.");
-
-            // _utmToLatLon = null; // Removed due to missing assembly
         }
 
 private void Start()
