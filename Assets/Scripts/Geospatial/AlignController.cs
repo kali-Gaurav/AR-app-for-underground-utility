@@ -52,7 +52,11 @@ namespace GeospatialTesting
         public DroneController droneController;
         public LiveDataStreamer liveDataStreamer;
 
+        [Header("Survey Point Prefabs")]
+        [Tooltip("Prefab GameObjects representing the model survey points.")]
+        public List<GameObject> modelSurveyPointPrefabs;
 
+        private readonly List<GameObject> _instantiatedSurveyPoints = new List<GameObject>();
 
         [Header("Survey Point Input (UTM)")]
         [Tooltip("The UTM zone of your coordinates (e.g., 10 for California).")]
@@ -85,8 +89,8 @@ namespace GeospatialTesting
         [Tooltip("RMS error threshold (meters) to trigger refinement.")]
         public float refinementErrorThreshold = 0.5f;
 
-        [Header("Survey Point Configuration (Internal)")]
-        public List<Transform> modelSurveyPoints;
+        // We'll fill and use this list for alignment from prefab instances
+public List<Transform> modelSurveyPoints = new List<Transform>();
         [HideInInspector]
         public List<SurveyPoint> realWorldSurveyPoints;
 
@@ -124,14 +128,26 @@ namespace GeospatialTesting
             // _utmToLatLon = null; // Removed due to missing assembly
         }
 
-    private void Start()
+private void Start()
+{
+    // Instantiate survey point prefabs into the scene and collect their Transforms
+    modelSurveyPoints.Clear();
+    foreach (var prefab in modelSurveyPointPrefabs)
     {
-        if (modelSurveyPoints.Count < 3 || utmSurveyPoints.Count < 3)
+        if (prefab != null)
         {
-            UpdateStatus("AlignController: At least 3 model and real-world UTM survey points are required.", true);
-            enabled = false;
-            return;
+            GameObject instance = Instantiate(prefab, Vector3.zero, Quaternion.identity);
+            _instantiatedSurveyPoints.Add(instance);
+            modelSurveyPoints.Add(instance.transform);
         }
+    }
+
+    if (modelSurveyPoints.Count < 3 || utmSurveyPoints.Count < 3)
+    {
+        UpdateStatus("AlignController: At least 3 model and real-world UTM survey points are required.", true);
+        enabled = false;
+        return;
+    }
 
         // Validate survey points distribution and spacing
         if (!ValidateSurveyPointDistribution(modelSurveyPoints))
@@ -417,16 +433,24 @@ namespace GeospatialTesting
             }
         }
 
-        public void ResetAlignment()
-        {
-            _isAligning = false;
-            foreach (var anchor in _placedAnchors)
-            {
-                if (anchor != null) Destroy(anchor.gameObject);
-            }
-            _placedAnchors.Clear();
-            UpdateStatus("Alignment reset.");
-        }
+public void ResetAlignment()
+{
+    _isAligning = false;
+    foreach (var anchor in _placedAnchors)
+    {
+        if (anchor != null) Destroy(anchor.gameObject);
+    }
+    _placedAnchors.Clear();
+
+    // Cleanup instantiated survey points as well
+    foreach (var s in _instantiatedSurveyPoints)
+    {
+        if (s != null) Destroy(s);
+    }
+    _instantiatedSurveyPoints.Clear();
+
+    UpdateStatus("Alignment reset.");
+}
 
         private void OnGoBackButtonPressed() => ResetAlignment();
         private void OnResetButtonPressed() => OnAlignButtonPressed();
