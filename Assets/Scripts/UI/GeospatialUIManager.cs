@@ -1,19 +1,28 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using System.Collections.Generic; // Required for List
+using System; // Required for Serializable
 
 namespace GeospatialTesting
 {
     /// <summary>
+    /// A structure to associate a model's name with its GameObject.
+    /// </summary>
+    [Serializable]
+    public struct ModelEntry
+    {
+        public string modelName;
+        public GameObject modelObject;
+    }
+
+    /// <summary>
     /// Manages UI status messages and object information display.
     /// All UI elements are directly in the main Canvas.
-    /// Enhanced with timed status messages and model selection.
+    /// Enhanced with timed status messages and dynamic model selection.
     /// </summary>
     public class GeospatialUIManager : MonoBehaviour
     {
-        // Note: All UI elements are now directly in the main Canvas, no panels used
-
-
         [Header("Status Display")]
         [Tooltip("Text component to display real-time status and connection info.")]
         [SerializeField] private TextMeshProUGUI statusText;
@@ -27,19 +36,13 @@ namespace GeospatialTesting
         [SerializeField] private TMP_Dropdown modelDropdown;
 
         [Header("Model GameObjects")]
-        [Tooltip("The root GameObject of the main building model.")]
-        [SerializeField] private GameObject modelRoot;
-
-        [Tooltip("The root GameObject of the floor utilities model.")]
-        [SerializeField] private GameObject floorUtilities;
+        [Tooltip("The list of all available models.")]
+        [SerializeField] private List<ModelEntry> availableModels;
 
         [Header("Timing Settings")]
         [Tooltip("How long to show temporary status messages (seconds).")]
         [SerializeField] private float statusMessageDuration = 3f;
 
-        // Note: Guide message duration removed as guide text was removed
-
-        // Singleton pattern to allow easy access from other scripts
         public static GeospatialUIManager Instance { get; private set; }
 
         private string _persistentStatusMessage = "";
@@ -47,7 +50,6 @@ namespace GeospatialTesting
 
         private void Awake()
         {
-            // Singleton setup
             if (Instance != null && Instance != this)
             {
                 Destroy(gameObject);
@@ -60,29 +62,20 @@ namespace GeospatialTesting
 
         void Start()
         {
-            // Initialize with default status
             UpdateStatus("Ready to place model. Point camera at a flat surface.");
             InitializeModelDropdown();
-            OnModelSelectionChanged(modelDropdown.value);
+            // Initially select the first model if the list is not empty
+            if (availableModels != null && availableModels.Count > 0)
+            {
+                OnModelSelectionChanged(modelDropdown.value);
+            }
         }
 
-        // Note: Panel methods removed since all UI is directly in Canvas
-        // All UI elements are always visible, controlled by individual component visibility
-
-        /// <summary>
-        /// Updates the status text with the provided message.
-        /// </summary>
-        /// <param name="message">The message to display.</param>
         public void UpdateStatus(string message)
         {
             UpdateStatus(message, false);
         }
 
-        /// <summary>
-        /// Updates the status text with the provided message, optionally as temporary.
-        /// </summary>
-        /// <param name="message">The message to display.</param>
-        /// <param name="isTemporary">If true, message will auto-clear after duration.</param>
         public void UpdateStatus(string message, bool isTemporary)
         {
             if (statusText != null)
@@ -105,25 +98,11 @@ namespace GeospatialTesting
             }
         }
 
-        // Note: UpdateGuide methods removed as guide text was removed
-
-
-
-        /// <summary>
-        /// Shows a quick status message that auto-clears.
-        /// </summary>
-        /// <param name="message">The temporary message.</param>
         public void ShowQuickStatus(string message)
         {
             UpdateStatus(message, true);
         }
 
-        /// <summary>
-        /// Updates the object info text with selected object information.
-        /// </summary>
-        /// <param name="objectName">The name of the selected object.</param>
-        /// <param name="description">The description of the selected object.</param>
-        /// <param name="distance">The distance to the object (optional).</param>
         public void UpdateObjectInfo(string objectName, string description = "", float distance = 0)
         {
             if (objectInfoText != null)
@@ -142,9 +121,6 @@ namespace GeospatialTesting
             Debug.Log($"[GeospatialUIManager] Object Info: {objectName}");
         }
 
-        /// <summary>
-        /// Clears the object info text.
-        /// </summary>
         public void ClearObjectInfo()
         {
             if (objectInfoText != null)
@@ -153,10 +129,6 @@ namespace GeospatialTesting
             }
         }
 
-        /// <summary>
-        /// Sets the TextMeshProUGUI component for displaying object information.
-        /// </summary>
-        /// <param name="textComponent">The TextMeshProUGUI component to use for object info.</param>
         public void SetObjectInfoTextComponent(TextMeshProUGUI textComponent)
         {
             objectInfoText = textComponent;
@@ -165,8 +137,6 @@ namespace GeospatialTesting
                 Debug.LogWarning("[GeospatialUIManager] ObjectInfoText component was set to null.");
             }
         }
-
-
 
         private IEnumerator ClearStatusAfterDelay()
         {
@@ -178,47 +148,55 @@ namespace GeospatialTesting
             _statusCoroutine = null;
         }
 
-        // Note: ClearGuideAfterDelay removed as guide text was removed
-
         /// <summary>
-        /// Initializes the model dropdown with available models.
+        /// Initializes the model dropdown with available models from the list.
         /// </summary>
         private void InitializeModelDropdown()
         {
             if (modelDropdown == null) return;
 
             modelDropdown.ClearOptions();
-            var options = new System.Collections.Generic.List<string>
+
+            if (availableModels == null || availableModels.Count == 0)
             {
-                "Model Root (Main Building)",
-                "Floor Utilities (Walls & Floor)"
-            };
+                UpdateStatus("No models have been configured in the GeospatialUIManager.", true);
+                return;
+            }
+
+            List<string> options = new List<string>();
+            foreach (var model in availableModels)
+            {
+                options.Add(model.modelName);
+            }
             modelDropdown.AddOptions(options);
 
             modelDropdown.onValueChanged.AddListener(OnModelSelectionChanged);
         }
 
         /// <summary>
-        /// Handles model selection changes from the dropdown.
+        /// Handles model selection changes from the dropdown dynamically.
         /// </summary>
         private void OnModelSelectionChanged(int index)
         {
-            string selectedModel = modelDropdown.options[index].text;
-            UpdateStatus($"Selected model: {selectedModel}");
-
-            if (selectedModel == "Model Root (Main Building)")
+            if (availableModels == null || index < 0 || index >= availableModels.Count)
             {
-                if (modelRoot != null) modelRoot.SetActive(true);
-                if (floorUtilities != null) floorUtilities.SetActive(false);
+                return;
             }
-            else if (selectedModel == "Floor Utilities (Walls & Floor)")
+
+            string selectedModelName = availableModels[index].modelName;
+            UpdateStatus($"Selected model: {selectedModelName}");
+
+            // Activate the selected model and deactivate all others
+            foreach (var modelEntry in availableModels)
             {
-                if (modelRoot != null) modelRoot.SetActive(false);
-                if (floorUtilities != null) floorUtilities.SetActive(true);
+                if (modelEntry.modelObject != null)
+                {
+                    modelEntry.modelObject.SetActive(modelEntry.modelName == selectedModelName);
+                }
             }
 
             // Notify other components about model selection
-            MessageBus.Publish(new ModelSelectedEvent(selectedModel));
+            MessageBus.Publish(new ModelSelectedEvent(selectedModelName));
         }
 
         /// <summary>
@@ -226,11 +204,11 @@ namespace GeospatialTesting
         /// </summary>
         public string GetSelectedModelName()
         {
-            if (modelDropdown != null && modelDropdown.value >= 0)
+            if (modelDropdown != null && modelDropdown.options.Count > modelDropdown.value && modelDropdown.value >= 0)
             {
                 return modelDropdown.options[modelDropdown.value].text;
             }
-            return "Model Root (Main Building)"; // Default
+            return (availableModels != null && availableModels.Count > 0) ? availableModels[0].modelName : "No models available";
         }
 
         /// <summary>
@@ -245,7 +223,6 @@ namespace GeospatialTesting
                 if (modelDropdown.options[i].text == modelName)
                 {
                     modelDropdown.value = i;
-                    OnModelSelectionChanged(i);
                     break;
                 }
             }

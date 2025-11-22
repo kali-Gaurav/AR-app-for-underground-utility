@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem; // Added for new Input System
 
 namespace GeospatialTesting
 {
@@ -24,10 +25,10 @@ namespace GeospatialTesting
                 return;
             }
 
-            // Check for tap
-            if (Input.GetMouseButtonDown(0)) // Using MouseButtonDown for editor testing, works for touch too
+            // Check for tap using the new Input System
+            if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame) // Updated input detection
             {
-                HandleTap(Input.mousePosition);
+                HandleTap(Pointer.current.position.ReadValue()); // Updated position retrieval
             }
         }
 
