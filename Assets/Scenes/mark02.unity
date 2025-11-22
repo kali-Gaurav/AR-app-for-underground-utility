@@ -230,6 +230,8 @@ GameObject:
   - component: {fileID: 27381042}
   - component: {fileID: 27381041}
   - component: {fileID: 27381040}
+  - component: {fileID: 27381044}
+  - component: {fileID: 27381043}
   m_Layer: 0
   m_Name: AlignmentManager
   m_TagString: Untagged
@@ -567,6 +569,39 @@ MonoBehaviour:
   m_CameraFloorOffsetObject: {fileID: 1712328562}
   m_RequestedTrackingOriginMode: 1
   m_CameraYOffset: 1.1176
+--- !u!114 &27381043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27381023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f44dd23ac7cef54fae1ea1c8990fa55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  modelPrefabs:
+  - {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
+  - {fileID: 258231661469240349, guid: 60f1915f9f0951f4f9d47e3312882c5d, type: 3}
+  raycastManager: {fileID: 714436192}
+  planeManager: {fileID: 714436188}
+--- !u!114 &27381044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27381023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa17d122634046b4a8e23048891fafc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <trackablesChanged>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  m_RaycastPrefab: {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0
@@ -991,7 +1026,7 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_AnchorPrefab: {fileID: 0}
+  m_AnchorPrefab: {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
 --- !u!114 &403191383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1419,6 +1454,7 @@ GameObject:
   - component: {fileID: 714436193}
   - component: {fileID: 714436194}
   - component: {fileID: 714436195}
+  - component: {fileID: 714436196}
   m_Layer: 0
   m_Name: XR Origin (Mobile AR)
   m_TagString: Untagged
@@ -1457,8 +1493,8 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_PlanePrefab: {fileID: 0}
-  m_DetectionMode: 3
+  m_PlanePrefab: {fileID: 7082167466195651450, guid: d0edb972abfe5fb49a053e6be0ab09fd, type: 3}
+  m_DetectionMode: 1
 --- !u!114 &714436189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1488,7 +1524,7 @@ MonoBehaviour:
   m_OriginBaseGameObject: {fileID: 714436185}
   m_CameraFloorOffsetObject: {fileID: 1712328562}
   m_RequestedTrackingOriginMode: 1
-  m_CameraYOffset: 1.17
+  m_CameraYOffset: 2
 --- !u!114 &714436191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1548,9 +1584,7 @@ MonoBehaviour:
   placeablePrefabs:
   - {fileID: 3343181352521672630, guid: 2e8eb59dcd8f8cf4aa4c512bbc389fbd, type: 3}
   - {fileID: 258231661469240349, guid: 60f1915f9f0951f4f9d47e3312882c5d, type: 3}
-  - {fileID: 258231661469240349, guid: c70796fabe74c594cab38b3a8f64bf93, type: 3}
   placeablePrefab: {fileID: 0}
-  maxPrefabSpawnCount: 5
   placeAction: {fileID: 0}
   nextModelAction: {fileID: 0}
   previousModelAction: {fileID: 0}
@@ -1579,6 +1613,22 @@ MonoBehaviour:
   maxHeight: 10
   movementSensitivity: 1
   rotationSensitivity: 1
+--- !u!114 &714436196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714436185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ab0e80cee9cc1d44928bfe488dd1e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <trackablesChanged>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  m_PointCloudPrefab: {fileID: 0}
 --- !u!1 &815387034
 GameObject:
   m_ObjectHideFlags: 0
@@ -2405,9 +2455,6 @@ MonoBehaviour:
     - m_Text: floor prefab
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: wall prefab
-      m_Image: {fileID: 0}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -2431,18 +2478,6 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 1
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 714436194}
-        m_TargetAssemblyTypeName: ARPlacementManager, Assembly-CSharp
-        m_MethodName: SetPrefabType
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
