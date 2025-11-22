@@ -320,7 +320,7 @@ namespace GeospatialTesting
             var localPoints = modelSurveyPoints.Select(p => p.localPosition).ToList();
             var worldPoints = _placedAnchors.Select(a => a.transform.position).ToList();
 
-            var (scale, rotation, translation) = FindAbsoluteOrientation(localPoints, worldPoints);
+            FindAbsoluteOrientation(localPoints, worldPoints, out float scale, out Quaternion rotation, out Vector3 translation);
 
             if (scale == 0)
             {
@@ -344,7 +344,7 @@ namespace GeospatialTesting
             // Perform iterative refinement if enabled and error above threshold
             if (enableIterativeRefinement && rmsError > refinementErrorThreshold)
             {
-                (scaleFromVectors, rotation, translation) = IterativeRefinement(localPoints, worldPoints, scaleFromVectors, rotation, translation, refinementIterations);
+                IterativeRefinement(localPoints, worldPoints, scaleFromVectors, rotation, translation, refinementIterations, out scaleFromVectors, out rotation, out translation);
                 modelToAlign.localScale = new Vector3(scaleFromVectors, scaleFromVectors, scaleFromVectors);
                 modelToAlign.rotation = rotation;
                 modelToAlign.position = translation;
