@@ -14,18 +14,14 @@ public class ARPlacementManager : MonoBehaviour
     // The prefab currently selected to be spawned
     [SerializeField] private GameObject placeablePrefab;
     
-    // Limit how many objects can be spawned (set to 2 for two models)
-    [SerializeField] private int maxPrefabSpawnCount = 2;
-
     // Internal tracking
-    private int placedPrefabCount = 0;
-    private List<GameObject> placedPrefabList = new List<GameObject>();
-    private GameObject currentModel;
-    private bool isAligning = false;
+    private GameObject currentPlacedModel;
+    private bool _isModelPlaced = false; // Flag to ensure only one model is placed
     private Dictionary<string, float> savedScales = new Dictionary<string, float>();
 
     // AR Components
     private ARRaycastManager raycastManager;
+    private ARAnchorManager arAnchorManager; // Reference to ARAnchorManager for stable placement
     private static List<ARRaycastHit> hits = new List<ARRaycastHit>();
 
     // Input Actions
@@ -42,6 +38,7 @@ public class ARPlacementManager : MonoBehaviour
     private void Awake()
     {
         raycastManager = GetComponent<ARRaycastManager>();
+        arAnchorManager = GetComponent<ARAnchorManager>(); // Get ARAnchorManager from the same GameObject
 
         // Initialize to the first prefab if available
         if (placeablePrefabs.Count > 0)
@@ -72,69 +69,69 @@ public class ARPlacementManager : MonoBehaviour
     // ------------------------------------------------------------------
     public void SetPrefabType(GameObject prefabType)
     {
-        placeablePrefab = prefabType;
-        Debug.Log("Prefab switched to: " + placeablePrefab.name);
+        // Only allow changing prefab type if no model is placed yet
+        if (!_isModelPlaced)
+        {
+            placeablePrefab = prefabType;
+            Debug.Log("Prefab switched to: " + placeablePrefab.name);
+        }
+        else
+        {
+            Debug.LogWarning("Cannot switch prefab type while a model is already placed.");
+        }
     }
 
     // Overloaded for dropdown selection by index
     public void SetPrefabType(int index)
     {
-        if (index >= 0 && index < placeablePrefabs.Count)
+        if (!_isModelPlaced)
         {
-            placeablePrefab = placeablePrefabs[index];
-            Debug.Log("Prefab switched to: " + placeablePrefab.name);
-
-            // Switch active model
-            SwitchActiveModel(index);
+            if (index >= 0 && index < placeablePrefabs.Count)
+            {
+                placeablePrefab = placeablePrefabs[index];
+                Debug.Log("Prefab switched to: " + placeablePrefab.name);
+            }
+            else
+            {
+                Debug.LogWarning("Invalid prefab index: " + index);
+            }
         }
         else
         {
-            Debug.LogWarning("Invalid prefab index: " + index);
+            Debug.LogWarning("Cannot switch prefab type while a model is already placed.");
         }
     }
 
     // Public method for scale slider
     public void OnScaleSliderChanged(float value)
     {
-        ScaleCurrentModel(value);
+        if (currentPlacedModel != null)
+        {
+            ScaleCurrentModel(value);
+        }
     }
 
-    private void SwitchActiveModel(int index)
+    // Removed SwitchActiveModel as it's not needed for single placement
+    // Private method for scaling the current model
+    private void ScaleCurrentModel(float value)
     {
-        // Disable all models
-        foreach (GameObject obj in placedPrefabList)
+        if (currentPlacedModel != null)
         {
-            obj.SetActive(false);
-        }
-
-        // Find and activate the model of the selected type
-        foreach (GameObject obj in placedPrefabList)
-        {
-            if (obj.name.Contains(placeablePrefabs[index].name))
-            {
-                currentModel = obj;
-                obj.SetActive(true);
-                // Apply saved scale
-                if (savedScales.ContainsKey(placeablePrefabs[index].name))
-                {
-                    obj.transform.localScale = Vector3.one * savedScales[placeablePrefabs[index].name];
-                }
-                break;
-            }
+            currentPlacedModel.transform.localScale = Vector3.one * value;
+            savedScales[placeablePrefab.name] = value;
         }
     }
 
     void Update()
     {
-        // Handle joystick inputs for placement and model selection
-        HandleJoystickInputs();
-
-        if (isAligning)
+        // Handle joystick inputs for model selection before placement
+        if (!_isModelPlaced)
         {
-            // Perform instant alignment
-            PerformInstantAlignment();
-            return;
+            HandleJoystickInputs();
         }
+
+        // Only process placement if no model is currently placed
+        if (_isModelPlaced) return;
 
         // 1. Check for Touch Input (Only run on the first frame of the touch)
         if (Input.touchCount == 0) return;
@@ -146,102 +143,122 @@ public class ARPlacementManager : MonoBehaviour
         if (raycastManager.Raycast(touch.position, hits, TrackableType.PlaneWithinPolygon))
         {
             Pose hitPose = hits[0].pose;
-
-            // 3. Check if we have reached the spawn limit
-            if (placedPrefabCount < maxPrefabSpawnCount)
-            {
-                SpawnPrefab(hitPose);
-            }
+            SpawnPrefab(hitPose);
         }
     }
 
     private void SpawnPrefab(Pose hitPose)
     {
-        // Instantiate the currently selected prefab at the hit position
-        GameObject spawnedObject = Instantiate(placeablePrefab, hitPose.position, hitPose.rotation);
-
-        // Add to list and increment count
-        placedPrefabList.Add(spawnedObject);
-        placedPrefabCount++;
-
-        // Set as current model and disable others
-        currentModel = spawnedObject;
-        foreach (GameObject obj in placedPrefabList)
+        if (_isModelPlaced)
         {
-            if (obj != currentModel)
-            {
-                obj.SetActive(false);
-            }
+            Debug.LogWarning("A model is already placed. Cannot place another one.");
+            return;
         }
-        currentModel.SetActive(true);
 
-        // Apply saved scale
+        // Create an ARAnchor for stable placement
+        ARAnchor anchor = arAnchorManager.AddAnchor(hitPose);
+
+        if (anchor == null)
+        {
+            Debug.LogError("Failed to create ARAnchor. Model might not be stable.");
+            return;
+        }
+
+        // Instantiate the currently selected prefab as a child of the anchor
+        GameObject spawnedObject = Instantiate(placeablePrefab, anchor.transform);
+        spawnedObject.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity); // Reset local position/rotation
+
+        currentPlacedModel = spawnedObject;
+        _isModelPlaced = true; // Mark that a model has been placed
+
+        // Apply saved scale if available
         if (savedScales.ContainsKey(placeablePrefab.name))
         {
-            currentModel.transform.localScale = Vector3.one * savedScales[placeablePrefab.name];
+            currentPlacedModel.transform.localScale = Vector3.one * savedScales[placeablePrefab.name];
         }
         else
         {
-            savedScales[placeablePrefab.name] = 1f;
+            savedScales[placeablePrefab.name] = 1f; // Save default scale
         }
+
+        Debug.Log("Model placed and anchored successfully!");
     }
 
     // Callback for joystick place action
     private void OnPlaceActionPerformed(InputAction.CallbackContext context)
     {
+        if (_isModelPlaced)
+        {
+            Debug.LogWarning("A model is already placed. Cannot place another one via joystick.");
+            return;
+        }
+
         // Perform raycast from center of screen for automatic placement
         Vector2 screenCenter = new Vector2(Screen.width / 2, Screen.height / 2);
 
         if (raycastManager.Raycast(screenCenter, hits, TrackableType.PlaneWithinPolygon))
         {
             Pose hitPose = hits[0].pose;
-
-            // Check if we have reached the spawn limit
-            if (placedPrefabCount < maxPrefabSpawnCount)
-            {
-                SpawnPrefab(hitPose);
-                Debug.Log("Automatic placement triggered via joystick at: " + hitPose.position);
-            }
-            else
-            {
-                Debug.LogWarning("Max prefab spawn count reached.");
-            }
+            SpawnPrefab(hitPose);
+            Debug.Log("Automatic placement triggered via joystick at: " + hitPose.position);
         }
         else
         {
-            Debug.LogWarning("No valid plane detected for automatic placement.");
+            Debug.LogWarning("No valid plane detected for automatic placement via joystick.");
         }
     }
 
     // Callback for next model action
     private void OnNextModelActionPerformed(InputAction.CallbackContext context)
     {
-        int currentIndex = placeablePrefabs.IndexOf(placeablePrefab);
-        int nextIndex = (currentIndex + 1) % placeablePrefabs.Count;
-        SetPrefabType(nextIndex);
+        // Only allow changing prefab type if no model is placed yet
+        if (!_isModelPlaced)
+        {
+            int currentIndex = placeablePrefabs.IndexOf(placeablePrefab);
+            int nextIndex = (currentIndex + 1) % placeablePrefabs.Count;
+            SetPrefabType(nextIndex);
+        }
+        else
+        {
+            Debug.LogWarning("Cannot switch prefab type while a model is already placed.");
+        }
     }
 
     // Callback for previous model action
     private void OnPreviousModelActionPerformed(InputAction.CallbackContext context)
     {
-        int currentIndex = placeablePrefabs.IndexOf(placeablePrefab);
-        int previousIndex = (currentIndex - 1 + placeablePrefabs.Count) % placeablePrefabs.Count;
-        SetPrefabType(previousIndex);
+        // Only allow changing prefab type if no model is placed yet
+        if (!_isModelPlaced)
+        {
+            int currentIndex = placeablePrefabs.IndexOf(placeablePrefab);
+            int previousIndex = (currentIndex - 1 + placeablePrefabs.Count) % placeablePrefabs.Count;
+            SetPrefabType(previousIndex);
+        }
+        else
+        {
+            Debug.LogWarning("Cannot switch prefab type while a model is already placed.");
+        }
     }
 
     // Handle joystick inputs for placement and model selection
     private void HandleJoystickInputs()
     {
         // Next model: Left joystick horizontal positive
-        if (leftJoystick != null && leftJoystick.Horizontal > 0.5f)
-        {
-            OnNextModelActionPerformed(new InputAction.CallbackContext());
-        }
-
         // Previous model: Left joystick horizontal negative
-        if (leftJoystick != null && leftJoystick.Horizontal < -0.5f)
+        // Only allow model switching if no model is placed
+        if (!_isModelPlaced)
         {
-            OnPreviousModelActionPerformed(new InputAction.CallbackContext());
+            if (leftJoystick != null)
+            {
+                if (leftJoystick.Horizontal > 0.5f)
+                {
+                    OnNextModelActionPerformed(new InputAction.CallbackContext());
+                }
+                else if (leftJoystick.Horizontal < -0.5f)
+                {
+                    OnPreviousModelActionPerformed(new InputAction.CallbackContext());
+                }
+            }
         }
 
         // Place: Right joystick vertical positive (up)
@@ -273,40 +290,31 @@ public class ARPlacementManager : MonoBehaviour
     // Public method to start alignment
     public void StartAlignment()
     {
-        isAligning = true;
+        // This functionality seems to be related to GeospatialAligner,
+        // and its integration with ARPlacementManager might need review
+        // if only one placed model is allowed.
         Debug.Log("Starting GNSS alignment...");
     }
 
     // Public method to reset to testing mode
     public void ResetToTestingMode()
     {
-        isAligning = false;
-        // Re-enable models or other UI elements as needed
-        Debug.Log("Reset to testing mode");
-    }
-
-    private void PerformInstantAlignment()
-    {
-        // Placeholder for instant GNSS alignment
-        // In real implementation, integrate with AREarthManager for geospatial positioning
-        if (currentModel != null)
+        // Destroy the currently placed model and its anchor
+        if (currentPlacedModel != null)
         {
-            // Simulate instant jump to real location using GNSS
-            // This should be replaced with actual geospatial conversion
-            Vector3 realLocation = new Vector3(0, 0, 0); // Placeholder for real site location
-            currentModel.transform.position = realLocation;
-            currentModel.transform.rotation = Quaternion.identity;
-            isAligning = false;
-            Debug.Log("Instant GNSS alignment complete - model jumped to real location");
+            ARAnchor anchor = currentPlacedModel.GetComponentInParent<ARAnchor>();
+            Destroy(currentPlacedModel);
+            if (anchor != null)
+            {
+                Destroy(anchor.gameObject); // Destroy the anchor GameObject as well
+            }
+            currentPlacedModel = null;
+            _isModelPlaced = false;
+            Debug.Log("Placed model and anchor destroyed. Ready for new placement.");
         }
-    }
-
-    private void ScaleCurrentModel(float value)
-    {
-        if (currentModel != null)
+        else
         {
-            currentModel.transform.localScale = Vector3.one * value;
-            savedScales[placeablePrefab.name] = value;
+            Debug.Log("No model was placed to reset.");
         }
     }
 }

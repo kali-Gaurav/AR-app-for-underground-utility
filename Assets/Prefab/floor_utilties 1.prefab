@@ -88,6 +88,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: floor_utilties 1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: dc97c98de8533f74c9a7a6fc5a838936, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1129496810705857465, guid: dc97c98de8533f74c9a7a6fc5a838936, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
