@@ -2,16 +2,17 @@ using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 using System.Collections.Generic;
+using Google.XR.ARCoreExtensions;
 
 public class TapToPlaceWithPlanes : MonoBehaviour
 {
     public List<GameObject> modelPrefabs; // List of models to place
     public ARRaycastManager raycastManager;
     public ARPlaneManager planeManager;
-    public ARAnchorManager anchorManager;
+    public GeospatialTesting.IAnchorManager anchorManager; // Use interface for ARAnchorManagerWrapper
 
     private GameObject spawnedObject;
-    private ARAnchor spawnedAnchor;
+    private ARGeospatialAnchor spawnedAnchor;
     private int selectedModelIndex = -1;
     static List<ARRaycastHit> hits = new List<ARRaycastHit>();
 
@@ -33,10 +34,25 @@ public class TapToPlaceWithPlanes : MonoBehaviour
                 TrackableType.PlaneWithinPolygon))
             {
                 Pose hitPose = hits[0].pose;
+                var trackableId = hits[0].trackableId;
+                var geoPose = GetGeographicPose(trackableId);
+
+                if (geoPose == null)
+                {
+                    Debug.LogWarning("Failed to get geographic pose for anchor placement.");
+                    return;
+                }
 
                 if (spawnedObject == null)
                 {
-                    if (anchorManager.TryAddAnchor(hitPose, out spawnedAnchor))
+                    // Use AddAnchor with lat, lon, alt, rotation from geographic pose
+                    spawnedAnchor = anchorManager.AddAnchor(
+                        geoPose.Value.position.x,
+                        geoPose.Value.position.z,
+                        geoPose.Value.position.y,
+                        geoPose.Value.rotation);
+
+                    if (spawnedAnchor != null)
                     {
                         spawnedObject = Instantiate(modelPrefabs[selectedModelIndex], spawnedAnchor.transform);
                         spawnedObject.transform.localPosition = Vector3.zero;
@@ -50,10 +66,25 @@ public class TapToPlaceWithPlanes : MonoBehaviour
                 }
                 else
                 {
-                    anchorManager.RemoveAnchor(spawnedAnchor);
-                    if (anchorManager.TryAddAnchor(hitPose, out spawnedAnchor))
+                    // Remove prior anchor by destroying its GameObject
+                    if (spawnedAnchor != null)
+                    {
+                        Destroy(spawnedAnchor.gameObject);
+                        spawnedAnchor = null;
+                    }
+
+                    // Place new anchor at geographic pose
+                    spawnedAnchor = anchorManager.AddAnchor(
+                        geoPose.Value.position.x,
+                        geoPose.Value.position.z,
+                        geoPose.Value.position.y,
+                        geoPose.Value.rotation);
+
+                    if (spawnedAnchor != null)
                     {
                         spawnedObject.transform.SetParent(spawnedAnchor.transform, false);
+                        spawnedObject.transform.localPosition = Vector3.zero;
+                        spawnedObject.transform.localRotation = Quaternion.identity;
                     }
                     else
                     {
@@ -62,6 +93,27 @@ public class TapToPlaceWithPlanes : MonoBehaviour
                 }
             }
         }
+    }
+
+    // Helper method: get geographic pose from ARTrackable (plane) by its TrackableId
+    private Pose? GetGeographicPose(TrackableId trackableId)
+    {
+        ARPlane plane = null;
+
+        foreach(var p in planeManager.trackables)
+        {
+            if (p.trackableId == trackableId)
+            {
+                plane = p;
+                break;
+            }
+        }
+
+        if (plane == null) return null;
+
+        var pose = new Pose(plane.transform.position, plane.transform.rotation);
+        // Note: Adjust this as needed for real lat/lon extraction, currently returns pose directly
+        return pose;
     }
 
     public void SetSelectedModel(int index)
@@ -82,7 +134,7 @@ public class TapToPlaceWithPlanes : MonoBehaviour
 
         if (spawnedAnchor != null)
         {
-            anchorManager.RemoveAnchor(spawnedAnchor);
+            Destroy(spawnedAnchor.gameObject);
             spawnedAnchor = null;
         }
 
