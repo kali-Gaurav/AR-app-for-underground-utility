@@ -155,18 +155,25 @@ public class ARPlacementManager : MonoBehaviour
             return;
         }
 
-        // Create an ARAnchor for stable placement
-        ARAnchor anchor = arAnchorManager.AddAnchor(hitPose);
+        // Create a new GameObject to hold the ARAnchor
+        GameObject anchorGameObject = new GameObject("ARAnchor");
+        anchorGameObject.transform.position = hitPose.position;
+        anchorGameObject.transform.rotation = hitPose.rotation;
+
+        // Add the ARAnchor component to the new GameObject
+        ARAnchor anchor = anchorGameObject.AddComponent<ARAnchor>();
 
         if (anchor == null)
         {
-            Debug.LogError("Failed to create ARAnchor. Model might not be stable.");
+            Debug.LogError("Failed to create ARAnchor component. Model might not be stable.");
+            Destroy(anchorGameObject); // Clean up the empty GameObject
             return;
         }
 
         // Instantiate the currently selected prefab as a child of the anchor
+        // Set its local position and rotation to identity to be relative to the anchor
         GameObject spawnedObject = Instantiate(placeablePrefab, anchor.transform);
-        spawnedObject.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity); // Reset local position/rotation
+        spawnedObject.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
 
         currentPlacedModel = spawnedObject;
         _isModelPlaced = true; // Mark that a model has been placed
