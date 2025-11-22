@@ -36,9 +36,9 @@ namespace GeospatialTesting
         [SerializeField]
         private float initialScale = 0.5f;
         [SerializeField]
-        private float minScale = 0.1f;
+        private float minScale = 0.01f;
         [SerializeField]
-        private float maxScale = 3.0f;
+        private float maxScale = 2.0f;
         // _currentScale now refers to the scale of the currently selected model
         private float _currentScale = 0.5f;
 
