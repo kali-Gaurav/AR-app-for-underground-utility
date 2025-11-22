@@ -88,7 +88,7 @@ public class GeospatialAdvancedTest
         Vector3 translation = new Vector3(5, 10, 15);
         var worldPoints = modelPoints.Select(p => (rotation * (p * scale)) + translation).ToList();
 
-        var (calcScale, calcRotation, calcTranslation) = AlignController.FindAbsoluteOrientation(modelPoints, worldPoints);
+        AlignController.FindAbsoluteOrientation(modelPoints, worldPoints, out float calcScale, out Quaternion calcRotation, out Vector3 calcTranslation);
         
         Assert.AreEqual(scale, calcScale, 1e-5f, "Scale was not calculated correctly.");
         Assert.AreEqual(0, Quaternion.Angle(rotation, calcRotation), 1e-5f, "Rotation was not calculated correctly.");
@@ -101,7 +101,7 @@ public class GeospatialAdvancedTest
         var modelPoints = new List<Vector3> { new Vector3(0, 0, 0), new Vector3(1, 0, 0), new Vector3(2, 0, 0) };
         var worldPoints = new List<Vector3> { new Vector3(10, 20, 30), new Vector3(12, 20, 30), new Vector3(14, 20, 30) };
         
-        var (scale, _, _) = AlignController.FindAbsoluteOrientation(modelPoints, worldPoints);
+        AlignController.FindAbsoluteOrientation(modelPoints, worldPoints, out float scale, out var _, out var _);
         Assert.AreEqual(0, scale, "Method should return a scale of 0 to indicate failure for collinear points.");
     }
     
