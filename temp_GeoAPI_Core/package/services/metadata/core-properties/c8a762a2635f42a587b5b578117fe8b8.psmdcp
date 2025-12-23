@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<coreProperties xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.openxmlformats.org/package/2006/metadata/core-properties">
+  <dc:creator>NetTopologySuite Team and Fabrício Godoy</dc:creator>
+  <dc:description>GeoAPI.NET project provides a common framework based on OGC/ISO standards to improve interoperability among .NET GIS projects.</dc:description>
+  <dc:identifier>GeoAPI.Core</dc:identifier>
+  <version>1.7.5</version>
+  <keywords>OGC SFS NTS GIS</keywords>
+  <lastModifiedBy>NuGet, Version=4.5.0.4, Culture=neutral, PublicKeyToken=31bf3856ad364e35;Microsoft Windows NT 6.2.9200.0;.NET Framework 4.5</lastModifiedBy>
+</coreProperties>

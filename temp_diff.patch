@@ -1,0 +1,14 @@
+-        {
+-            new UTMSurveyPoint { name = "Surveypoint01", easting = 689462.7245, northing = 1195481.0322, altitude = 117.0460 },
+-            new UTMSurveyPoint { name = "Surveypoint02", easting = 689445.0473, northing = 1195471.9084, altitude = 115.9715 },
+-            new UTMSurveyPoint { name = "Surveypoint03", easting = 689427.5100, northing = 1195502.1273, altitude = 117.2287 },
+-            new UTMSurveyPoint { name = "RTCM-Ref 0000", easting = 689454.7293, northing = 1195446.1159, altitude = 114.6817 }
+-        };
+=======
+        private readonly List<UTMSurveyPoint> utmSurveyPoints = new List<UTMSurveyPoint>()
+        {
+            new UTMSurveyPoint { name = "Surveypoint01", easting = 689462.7245, northing = 1195481.0322, altitude = 117.0460 },
+            new UTMSurveyPoint { name = "Surveypoint02", easting = 689445.0473, northing = 1195471.9084, altitude = 115.9715 },
+            new UTMSurveyPoint { name = "Surveypoint03", easting = 689427.5100, northing = 1195502.1273, altitude = 117.2287 },
+            new UTMSurveyPoint { name = "RTCM-Ref 0000", easting = 689454.7293, northing = 1195446.1159, altitude = 114.6817 }
+        };
