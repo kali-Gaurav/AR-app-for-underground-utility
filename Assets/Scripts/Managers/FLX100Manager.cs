@@ -1,62 +1,101 @@
-// Assets/Scripts/Managers/FLX100Manager.cs
-using BTP.Devices;
-using BTP.Interfaces;
+// In file: Assets/Scripts/Managers/FLX100Manager.cs
 using UnityEngine;
+using System.Collections;
+using UnityEngine.Networking;
+using System;
 
 namespace BTP.Managers
 {
+    // A simple data structure for the parsed GNSS data.
+    public struct GNSSData
+    {
+        public double Easting;
+        public double Northing;
+        public double Elevation;
+        public bool IsValid;
+        // As per recommendation, adding RTK status
+        public string Status; 
+    }
+
     public class FLX100Manager : MonoBehaviour
     {
-        private IFLX100Device flx100Device;
-        private float lastConnectionAttemptTime;
-        private const float ReconnectionInterval = 5.0f; // Time in seconds between reconnection attempts
+        [Header("Configuration")]
+        public BTP.DeviceSettings settings;
 
-        void Start()
+        // Public property to let other scripts know the connection status.
+        public bool IsConnected { get; private set; } = false;
+
+        // Event to broadcast new data. The Alignment_Manager will listen to this.
+        public static event Action<GNSSData> OnGNSSDataReceived;
+        
+        public static FLX100Manager Instance { get; private set; }
+
+        private void Awake()
         {
-            // For now, we are using the mock device.
-            // In the future, we can have a mechanism to switch between real and mock devices.
-            flx100Device = new MockFLX100Device();
-            flx100Device.Connect();
-            lastConnectionAttemptTime = Time.time;
-        }
-
-        void Update()
-        {
-            if (flx100Device == null)
+            if (Instance != null && Instance != this)
             {
-                return;
-            }
-
-            if (!flx100Device.IsConnected)
-            {
-                if (Time.time - lastConnectionAttemptTime > ReconnectionInterval)
-                {
-                    Debug.Log("Attempting to reconnect to FLX100...");
-                    flx100Device.Connect();
-                    lastConnectionAttemptTime = Time.time;
-                }
+                Destroy(gameObject);
             }
             else
             {
-                string data = flx100Device.ReadData();
-                if (data != null)
-                {
-                    Debug.Log("FLX100 Data: " + data);
-                }
+                Instance = this;
+                DontDestroyOnLoad(gameObject);
             }
         }
 
-        public bool IsDeviceConnected()
+        private void Start()
         {
-            return flx100Device != null && flx100Device.IsConnected;
+            if (settings == null)
+            {
+                Debug.LogError("DeviceSettings not assigned to FLX100Manager!");
+                return;
+            }
+            // Start trying to connect and get data.
+            StartCoroutine(StreamDataCoroutine());
+        }
+
+        private IEnumerator StreamDataCoroutine()
+        {
+            string url = $"http://{settings.Flx100_IPAddress}:{settings.Flx100_Port}/coordinates";
+            Debug.Log($"[FLX100Manager] Attempting to stream from: {url}");
+
+            while (true)
+            {
+                using (UnityWebRequest request = UnityWebRequest.Get(url))
+                {
+                    yield return request.SendWebRequest();
+
+                    if (request.result == UnityWebRequest.Result.Success)
+                    {
+                        IsConnected = true;
+                        // Try to parse the data. The server should return JSON like:
+                        // { "easting": 123.45, "northing": 678.90, "elevation": 10.0, "status": "RTK Fixed" }
+                        try
+                        {
+                            var text = request.downloadHandler.text;
+                            var jsonData = JsonUtility.FromJson<GNSSData>(text);
+                            jsonData.IsValid = true;
+                            OnGNSSDataReceived?.Invoke(jsonData); // Broadcast the new data.
+                        }
+                        catch (Exception e)
+                        {
+                            Debug.LogWarning($"[FLX100Manager] Error parsing data: {e.Message}");
+                        }
+                    }
+                    else
+                    {
+                        IsConnected = false;
+                        Debug.LogWarning($"[FLX100Manager] Connection error: {request.error}");
+                    }
+                }
+                // Wait for 1 second before trying again.
+                yield return new WaitForSeconds(1.0f);
+            }
         }
 
         void OnDestroy()
         {
-            if (flx100Device != null && flx100Device.IsConnected)
-            {
-                flx100Device.Disconnect();
-            }
+            // Cleanup if needed
         }
     }
 }

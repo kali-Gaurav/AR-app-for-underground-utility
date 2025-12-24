@@ -1,96 +1,123 @@
+// In file: Assets/Scripts/Geospatial/Ransac.cs
 using System.Collections.Generic;
 using UnityEngine;
-using System.Linq;
 
 namespace GeospatialTesting
 {
-    public class Ransac
+    public static class Ransac
     {
-        public static (List<Vector3> inlierModelPoints, List<Vector3> inlierWorldPoints, float[] optimalParameters)
-            Run(List<Vector3> modelPoints, List<Vector3> worldPoints, List<float> weights,
-                float minInlierTolerance, int maxIterations, int minSubsetSize)
+        /// <summary>
+        /// Finds the best rigid transformation (rotation and translation) between two sets of corresponding points
+        /// using the RANSAC algorithm to filter out outliers.
+        /// </summary>
+        /// <param name="modelPoints">The list of points in the model's local coordinate space.</param>
+        /// <param name="worldPoints">The corresponding list of points in the real-world coordinate space.</param>
+        /// <param name="iterations">The number of RANSAC iterations to perform.</param>
+        /// <param name="distanceThreshold">The maximum distance for a point to be considered an inlier.</param>
+        /// <param name="inliers">Output: The list of model points that were considered inliers for the best model.</param>
+        /// <returns>The best-fit transformation matrix, or Matrix4x4.identity if a solution could not be found.</returns>
+        public static Matrix4x4 FindBestTransform(
+            List<Vector3> modelPoints, 
+            List<Vector3> worldPoints, 
+            int iterations, 
+            float distanceThreshold,
+            out List<Vector3> inliers
+            )
         {
-            List<Vector3> bestInlierModelPoints = new List<Vector3>();
-            List<Vector3> bestInlierWorldPoints = new List<Vector3>();
-            float[] bestOptimalParameters = null;
-            int maxInliers = 0;
+            inliers = new List<Vector3>();
+            if (modelPoints.Count < 3)
+            {
+                Debug.LogError("RANSAC requires at least 3 points.");
+                return Matrix4x4.identity;
+            }
 
+            Matrix4x4 bestTransform = Matrix4x4.identity;
+            int bestInlierCount = 0;
+            
             System.Random random = new System.Random();
 
-            for (int i = 0; i < maxIterations; i++)
+            for (int i = 0; i < iterations; i++)
             {
-                // 1. Randomly select minSubsetSize points
-                List<int> sampleIndices = Enumerable.Range(0, modelPoints.Count).OrderBy(x => random.Next()).Take(minSubsetSize).ToList();
-
-                List<Vector3> sampleModelPoints = new List<Vector3>();
-                List<Vector3> sampleWorldPoints = new List<Vector3>();
-                List<float> sampleWeights = new List<float>();
-
-                foreach (int index in sampleIndices)
+                // 1. Randomly select 3 points to form a sample.
+                List<int> sampleIndices = new List<int>();
+                while (sampleIndices.Count < 3)
                 {
-                    sampleModelPoints.Add(modelPoints[index]);
-                    sampleWorldPoints.Add(worldPoints[index]);
-                    sampleWeights.Add(weights[index]);
+                    int randomIndex = random.Next(0, modelPoints.Count);
+                    if (!sampleIndices.Contains(randomIndex))
+                    {
+                        sampleIndices.Add(randomIndex);
+                    }
                 }
 
-                // 2. Fit a model to the subset (using Levenberg-Marquardt)
-                // Initial guess for parameters (scale=1, rotation=identity, translation=zero)
-                float[] initial_a = new float[7];
-                initial_a[0] = 1.0f; // Scale
-                initial_a[1] = 0.0f; // Rot_x
-                initial_a[2] = 0.0f; // Rot_y
-                initial_a[3] = 0.0f; // Rot_z
-                initial_a[4] = 0.0f; // Trans_x
-                initial_a[5] = 0.0f; // Trans_y
-                initial_a[6] = 0.0f; // Trans_z
+                List<Vector3> sampleModel = new List<Vector3> { modelPoints[sampleIndices[0]], modelPoints[sampleIndices[1]], modelPoints[sampleIndices[2]] };
+                List<Vector3> sampleWorld = new List<Vector3> { worldPoints[sampleIndices[0]], worldPoints[sampleIndices[1]], worldPoints[sampleIndices[2]] };
 
-                LevenbergMarquardtSolver.F f = (p, x_point) =>
-                {
-                    float scale = p[0];
-                    Quaternion rotation;
-                    // Handle potential zero magnitude for rotation axis
-                    Vector3 rotationAxis = new Vector3(p[1], p[2], p[3]);
-                    if (rotationAxis.magnitude > float.Epsilon)
-                    {
-                        rotation = Quaternion.AngleAxis(rotationAxis.magnitude, rotationAxis.normalized);
-                    }
-                    else
-                    {
-                        rotation = Quaternion.identity;
-                    }
-                    Vector3 translation = new Vector3(p[4], p[5], p[6]);
-                    return scale * (rotation * x_point) + translation;
-                };
+                // 2. Fit a model (calculate transformation) to the sample.
+                Matrix4x4 currentTransform = CalculateTransformation(sampleWorld, sampleModel);
+                if (currentTransform == Matrix4x4.identity) continue; // Avoid degenerate cases
 
-                float[] currentOptimalParameters = LevenbergMarquardtSolver.Solve(sampleModelPoints, sampleWorldPoints, sampleWeights, f, initial_a, 0.001f, 0.00001f, 50);
-
-                // 3. Count inliers
-                List<Vector3> currentInlierModelPoints = new List<Vector3>();
-                List<Vector3> currentInlierWorldPoints = new List<Vector3>();
-                int currentInliers = 0;
-
+                // 3. Count inliers for the current model.
+                int currentInlierCount = 0;
+                List<Vector3> currentInliers = new List<Vector3>();
                 for (int j = 0; j < modelPoints.Count; j++)
                 {
-                    Vector3 transformedModelPoint = f(currentOptimalParameters, modelPoints[j]);
-                    if (Vector3.Distance(transformedModelPoint, worldPoints[j]) < minInlierTolerance)
+                    Vector3 transformedPoint = currentTransform.MultiplyPoint3x4(modelPoints[j]);
+                    if (Vector3.Distance(transformedPoint, worldPoints[j]) < distanceThreshold)
                     {
-                        currentInlierModelPoints.Add(modelPoints[j]);
-                        currentInlierWorldPoints.Add(worldPoints[j]);
-                        currentInliers++;
+                        currentInlierCount++;
+                        currentInliers.Add(modelPoints[j]);
                     }
                 }
 
-                // 4. Keep track of the best model
-                if (currentInliers > maxInliers)
+                // 4. If this model is better, save it.
+                if (currentInlierCount > bestInlierCount)
                 {
-                    maxInliers = currentInliers;
-                    bestInlierModelPoints = currentInlierModelPoints;
-                    bestInlierWorldPoints = currentInlierWorldPoints;
-                    bestOptimalParameters = currentOptimalParameters;
+                    bestInlierCount = currentInlierCount;
+                    bestTransform = currentTransform;
+                    inliers = currentInliers;
                 }
             }
 
-            return (bestInlierModelPoints, bestInlierWorldPoints, bestOptimalParameters);
+            Debug.Log($"[RANSAC] Best fit found with {bestInlierCount}/{modelPoints.Count} inliers.");
+            return bestTransform;
+        }
+
+        /// <summary>
+        /// Calculates the transformation matrix to align the digital points to the real points.
+        /// </summary>
+        private static Matrix4x4 CalculateTransformation(List<Vector3> realPoints, List<Vector3> digitalPoints)
+        {
+            if (realPoints.Count != 3 || digitalPoints.Count != 3) return Matrix4x4.identity;
+            
+            Matrix4x4 realBasis = CreateBasis(realPoints[0], realPoints[1], realPoints[2]);
+            Matrix4x4 digitalBasis = CreateBasis(digitalPoints[0], digitalPoints[1], digitalPoints[2]);
+            
+            // Check if matrix is degenerate
+            if (digitalBasis.determinant == 0) return Matrix4x4.identity;
+
+            return realBasis * digitalBasis.inverse;
+        }
+
+        /// <summary>
+        /// Creates a coordinate system basis from 3 points.
+        /// </summary>
+        private static Matrix4x4 CreateBasis(Vector3 p1, Vector3 p2, Vector3 p3)
+        {
+            Vector3 forward = (p2 - p1).normalized;
+            // If p1, p2, p3 are collinear, Cross product will be zero.
+            if (forward == Vector3.zero) return Matrix4x4.identity;
+
+            Vector3 up = Vector3.Cross(forward, (p3 - p1).normalized).normalized;
+            if (up == Vector3.zero) return Matrix4x4.identity;
+
+            Vector3 right = Vector3.Cross(up, forward);
+
+            Matrix4x4 basis = Matrix4x4.identity;
+            basis.SetColumn(0, right);
+            basis.SetColumn(1, up);
+            basis.SetColumn(2, forward);
+            basis.SetColumn(3, new Vector4(p1.x, p1.y, p1.z, 1));
+            return basis;
         }
     }
 }
