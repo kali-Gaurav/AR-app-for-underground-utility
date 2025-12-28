@@ -57,10 +57,31 @@ public class GeospatialAdvancedTest
         _testGameObjects.Add(statusTextGo);
         statusText = statusTextGo.AddComponent<TextMeshProUGUI>();
         
-        // --- AlignController Setup ---
-        alignController.anchorManagerProvider = anchorManagerGo;
-        alignController.SendMessage("Awake"); 
+        var arSessionOriginGo = new GameObject("ARSessionOrigin");
+        _testGameObjects.Add(arSessionOriginGo);
+        var arSessionOrigin = arSessionOriginGo.AddComponent<Unity.XR.CoreUtils.XROrigin>();
+
+        var arInputManagerGo = new GameObject("ARInputManager");
+        _testGameObjects.Add(arInputManagerGo);
+        var arInputManager = arInputManagerGo.AddComponent<ARInputManager>();
+
+        var arEarthManagerGo = new GameObject("AREarthManager");
+        _testGameObjects.Add(arEarthManagerGo);
+        var arEarthManager = arEarthManagerGo.AddComponent<AREarthManager>();
+
+        var configService = new GeospatialTesting.Configuration.ConfigurationService();
+
+        var gnssManagerGo = new GameObject("GNSSManager");
+        _testGameObjects.Add(gnssManagerGo);
+        var gnssManager = gnssManagerGo.AddComponent<GeospatialTesting.Geospatial.MockGNSSManager>();
+
+        var flx100DeviceGo = new GameObject("FLX100Device");
+        _testGameObjects.Add(flx100DeviceGo);
+        var flx100Device = flx100DeviceGo.AddComponent<GeospatialTesting.Devices.MockFLX100Device>();
+
+        alignController.Construct(mockAnchorManager, arSessionOrigin, arInputManager, arEarthManager, configService, gnssManager, flx100Device);
         alignController.modelToAlign = modelToAlign.transform;
+        alignController.SendMessage("Awake"); 
     }
 
     [TearDown]
@@ -83,8 +104,9 @@ public class GeospatialAdvancedTest
         Quaternion rotation = Quaternion.Euler(0, 90, 0);
         Vector3 translation = new Vector3(5, 10, 15);
         var worldPoints = modelPoints.Select(p => (rotation * (p * scale)) + translation).ToList();
+        var surveyPoints = new List<SurveyPoint>();
 
-        AlignController.FindAbsoluteOrientation(modelPoints, worldPoints, out float calcScale, out Quaternion calcRotation, out Vector3 calcTranslation);
+        AlignController.FindAbsoluteOrientation(modelPoints, worldPoints, surveyPoints, out float calcScale, out Quaternion calcRotation, out Vector3 calcTranslation);
         
         Assert.AreEqual(scale, calcScale, 1e-5f, "Scale was not calculated correctly.");
         Assert.AreEqual(0, Quaternion.Angle(rotation, calcRotation), 1e-5f, "Rotation was not calculated correctly.");
@@ -96,8 +118,9 @@ public class GeospatialAdvancedTest
     {
         var modelPoints = new List<Vector3> { new Vector3(0, 0, 0), new Vector3(1, 0, 0), new Vector3(2, 0, 0) };
         var worldPoints = new List<Vector3> { new Vector3(10, 20, 30), new Vector3(12, 20, 30), new Vector3(14, 20, 30) };
+        var surveyPoints = new List<SurveyPoint>();
         
-        AlignController.FindAbsoluteOrientation(modelPoints, worldPoints, out float scale, out var _, out var _);
+        AlignController.FindAbsoluteOrientation(modelPoints, worldPoints, surveyPoints, out float scale, out var _, out var _);
         Assert.AreEqual(0, scale, "Method should return a scale of 0 to indicate failure for collinear points.");
     }
     
