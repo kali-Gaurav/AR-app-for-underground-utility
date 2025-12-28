@@ -1,0 +1,136 @@
+# Unity Scene Implementation Plan for Geospatial AR BIM Viewer
+
+This document provides a step-by-step guide to setting up the Unity scene for the Geospatial AR BIM Viewer project. Follow these instructions carefully to ensure all scripts and GameObjects are configured correctly.
+
+---
+
+### Step 1: Clean Up Redundant Scripts
+
+To avoid conflicts and simplify the project, it is highly recommended to **disable or remove** the following scripts. They appear to be older or alternative implementations.
+
+- **`Assets/Scripts/Input/Interaction_Manager.cs`**: Use `ObjectInteractionManager.cs` instead.
+- **`Assets/Scripts/Geospatial/GeospatialAligner.cs`**: Use `AlignController.cs` for a more advanced and robust alignment.
+- **`Assets/Scripts/Managers/AlignmentManager.cs`**: Use `AlignController.cs` as the primary alignment logic.
+
+---
+
+### Step 2: Scene Hierarchy Setup
+
+Create the following GameObject structure in your main scene.
+
+1.  **`AR Session Origin`**:
+    - This should be your standard AR Foundation setup.
+    - Ensure it contains the `AR Session Origin` component, `AR Session`, and the main `AR Camera`.
+    - Add all necessary AR managers:
+        - `AR Raycast Manager`
+        - `AR Plane Manager`
+        - `AR Anchor Manager` (for local anchors)
+        - `AR Earth Manager`
+        - A second `AR Anchor Manager` (configured for Geospatial Anchors)
+
+2.  **`AppManager` (Empty GameObject)**:
+    - This will be the central controller for the application.
+    - Attach the following scripts to it:
+        - `GeospatialTestManager.cs`
+        - `AlignController.cs`
+        - `GroundPlaneModelDropper.cs`
+
+3.  **`Managers` (Empty GameObject)**:
+    - This will hold your global, singleton-style services.
+    - Attach the following scripts to it:
+        - `BimDataManager.cs`
+        - `FLX100Manager.cs`
+        - `ObjectInteractionManager.cs`
+        - `XRayManager.cs` (Optional, if you are using the X-Ray effect)
+
+4.  **`UI` (Canvas)**:
+    - Create a `Canvas` for all your UI elements.
+    - Create a child empty GameObject named **`UIManager`**.
+    - Attach the `GeospatialUIManager.cs` script to the `UIManager` GameObject.
+    - Create your UI Panel for displaying detailed BIM information. Attach the `BimInfoUI.cs` script to the root of this panel.
+
+5.  **3D Model**:
+    - Place your 3D building model in the scene.
+    - **Survey Points**: For each survey point, create an empty child GameObject on your model at the **exact physical location** of that point. The name of each empty GameObject **must exactly match** the corresponding point name in your survey data file (e.g., "SP01").
+    - **BIM Components**: On each part of the model that should be interactive (e.g., walls, doors, windows), attach the `BimComponent.cs` script.
+
+---
+
+### Step 3: Inspector Assignments (Critical)
+
+This is the most important step. Select the GameObjects in your hierarchy and drag-and-drop the required components/assets to the public fields of each script in the Inspector window.
+
+**On the `AppManager` GameObject:**
+
+-   **`GeospatialTestManager` script:**
+    -   `Ar Raycast Manager`: Drag the `ARRaycastManager` component here.
+    -   `Ar Plane Manager`: Drag the `ARPlaneManager` component.
+    -   `Ar Local Anchor Manager`: Drag your first `ARAnchorManager`.
+    -   `Ar Earth Manager`: Drag the `AREarthManager` component.
+    -   `Ar Geospatial Anchor Manager`: Drag your second `ARAnchorManager`.
+    -   `Ar Camera`: Drag the main `AR Camera`.
+    -   `Available Models`: Create `ModelConfiguration` ScriptableObject assets for each model and assign them to this list.
+    -   `Ground Plane Model Dropper`: Drag the `GroundPlaneModelDropper` component from this same GameObject.
+    -   `Align Controller`: Drag the `AlignController` component from this same GameObject.
+    -   `UI Elements`: Drag all the required UI elements (`Button`, `TMP_Dropdown`, `Slider`, etc.) from your canvas to their respective fields.
+
+-   **`AlignController` script:**
+    -   `Model To Align`: Drag the **parent GameObject** of your 3D model here.
+    -   `Anchor Marker Prefab`: Create a simple prefab (e.g., a small sphere or cube) to visually represent placed anchors and assign it here.
+    -   `Alignment Log Text`: Drag the `TextMeshProUGUI` component you are using for the live alignment log.
+
+-   **`GroundPlaneModelDropper` script:**
+    -   `Raycast Manager`: Drag the `ARRaycastManager`.
+    -   `Plane Manager`: Drag the `ARPlaneManager`.
+
+
+**On the `Managers` GameObject:**
+
+-   **`BimDataManager` script:**
+    -   `Project Settings`: Create a `ProjectSettings` ScriptableObject asset and assign it.
+-   **`FLX100Manager` script:**
+    -   `Settings`: Create a `DeviceSettings` ScriptableObject asset and assign it.
+-   **`ObjectInteractionManager` script:**
+    -   `Ar Camera`: Drag the main `AR Camera`.
+-   **`XRayManager` script (if used):**
+    -   `Xray Box`: Assign the `Transform` of the GameObject you want to use to control the X-Ray effect.
+    -   `Xray Materials`: Assign all the materials that use your X-Ray shader.
+
+**On the `UI` Canvas / `UIManager` GameObject:**
+
+-   **`GeospatialUIManager` script:**
+    -   `Status Text`: Drag the `TextMeshProUGUI` component for general status updates.
+    -   `Object Info Text`: Drag the `TextMeshProUGUI` for displaying info about selected objects.
+-   **`BimInfoUI` script (on your BIM info panel):**
+    -   `Info Panel`: Drag the panel's root GameObject.
+    -   Assign all the child `TextMeshProUGUI` components (e.g., `ComponentNameText`, `CategoryText`).
+
+**On the 3D Model GameObjects:**
+
+-   **`BimComponent` script:**
+    -   `Component ID`: For each component, set this ID to match the `ComponentName` in your `combined_bim_schedule.csv` file.
+
+---
+
+### Step 4: Project Settings & ScriptableObjects
+
+-   You will need to create several `ScriptableObject` assets in your project. Right-click in the Project window and go to `Create > ...` to find them (assuming you have created the corresponding asset menu items in your scripts).
+    -   `ProjectSettings`
+    -   `DeviceSettings`
+    -   `ModelConfiguration` (one for each model)
+    -   `SurveyPointConfig` (if `AlignmentManager` is used; `AlignController` reads from a CSV directly)
+
+---
+
+### Step 5: Dependency Injection for `AlignController`
+
+-   The `AlignController.cs` script uses `[Inject]` attributes. This means it expects a Dependency Injection (DI) framework to provide its dependencies (`IAnchorManager`, `XROrigin`, etc.).
+-   **You must have a DI framework** (like Zenject or another custom solution) set up in your project to "inject" these dependencies when the scene starts.
+-   If you do **not** have a DI framework, you must modify `AlignController.cs`:
+    1.  Remove the `[Inject]` attributes and the `Construct` method.
+    2.  Create public fields for the dependencies (e.g., `public ARAnchorManager anchorManager;`).
+    3.  Assign these new fields manually in the Inspector, just like the other scripts.
+
+---
+
+Once these steps are completed, your scene should be correctly configured to run the application.

@@ -50,6 +50,12 @@ namespace GeospatialTesting
         [Header("Object Info Display")]
         [Tooltip("Text component to display selected object information.")]
         [SerializeField] private TextMeshProUGUI objectInfoText;
+
+        [Header("Realtime Coordinates Display")] // New Header
+        [Tooltip("Text component to display real-time geographic coordinates.")]
+        [SerializeField] private TextMeshProUGUI coordinatesText; // New field
+        [Tooltip("Text component to display real-time accuracy information.")]
+        [SerializeField] private TextMeshProUGUI accuracyText; // New field
         
         [Header("Timing Settings")]
         [Tooltip("How long to show temporary status messages (seconds).")]
@@ -153,6 +159,28 @@ namespace GeospatialTesting
             if (objectInfoText == null)
             {
                 Debug.LogWarning("[GeospatialUIManager] ObjectInfoText component was set to null.");
+            }
+        }
+
+        /// <summary>
+        /// Updates the UI with real-time geographic coordinates.
+        /// </summary>
+        public void UpdateRealtimeCoordinates(double latitude, double longitude, double altitude)
+        {
+            if (coordinatesText != null)
+            {
+                coordinatesText.text = $"Lat: {latitude:F6}\nLon: {longitude:F6}\nAlt: {altitude:F2}m";
+            }
+        }
+
+        /// <summary>
+        /// Updates the UI with real-time horizontal and vertical accuracy.
+        /// </summary>
+        public void UpdateRealtimeAccuracy(double horizontalAccuracy, double verticalAccuracy)
+        {
+            if (accuracyText != null)
+            {
+                accuracyText.text = $"H-Acc: {horizontalAccuracy:F2}m\nV-Acc: {verticalAccuracy:F2}m";
             }
         }
 

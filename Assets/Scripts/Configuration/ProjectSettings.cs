@@ -17,5 +17,8 @@ namespace GeospatialTesting.Configuration
         public float refinementErrorThreshold = 0.5f;
         public int refinementIterations = 10;
         public DataSourceMode dataSourceMode = DataSourceMode.Mock;
+        public AltitudeReference surveyAltitudeReference = AltitudeReference.Ellipsoid;
+        [Tooltip("Interval (in seconds) for applying continuous GNSS corrections.")]
+        public float continuousCorrectionInterval = 5.0f; // New field
     }
 }

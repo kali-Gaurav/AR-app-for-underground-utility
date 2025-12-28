@@ -1,16 +1,24 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.IO;
-using BTP.Interfaces;
-using BTP.Readers;
+using BTP.Interfaces; // Keep for ISurveyPointReader
+// Remove BTP.Readers as Flx100SurveyPointReader is now in GeospatialTesting.Readers
 using GeospatialTesting.Configuration;
+using GeospatialTesting.Devices; // Added for MockFLX100Device
+using GeospatialTesting.Readers; // Added for Flx100SurveyPointReader
 
 namespace GeospatialTesting
 {
-    // A simple class to hold the data for one row of the CSV.
-    public class BimData
+    // A comprehensive struct to hold BIM-related data,
+    // including geospatial survey point information.
+    // This replaces the previous BimData class.
+    public struct BimData
     {
-        public string ComponentName;
+        // Geospatial data (from FLX100 or CSV)
+        public UTMSurveyPoint UtmPoint; 
+
+        // BIM-specific properties (from CSV)
+        public string ComponentName; 
         public string Category;
         public string Type;
         public string Level;
@@ -32,7 +40,8 @@ namespace GeospatialTesting
                    $"Family: {Family}\n" +
                    $"Width: {Width}mm, Depth: {Depth}mm\n" +
                    $"Ordered: {OrderedDate}, Delivery: {DeliveryDate}\n" +
-                   $"Contractor: {ContractorName} ({ContractorEmail}, {ContractorPhone})";
+                   $"Contractor: {ContractorName} ({ContractorEmail}, {ContractorPhone})\n" +
+                   $"Geo (UTM): E:{UtmPoint.easting}, N:{UtmPoint.northing}, Alt:{UtmPoint.altitude}, HAcc:{UtmPoint.horizontalAccuracy}, VAcc:{UtmPoint.verticalAccuracy}";
         }
     }
 
@@ -73,9 +82,9 @@ namespace GeospatialTesting
             {
                 // The FLX100 device should be managed by a dedicated manager.
                 // For now, we'll just create a mock device here.
-                var flx100Device = new BTP.Devices.MockFLX100Device();
+                var flx100Device = new GeospatialTesting.Devices.MockFLX100Device(); // Fixed namespace
                 flx100Device.Connect();
-                surveyPointReader = new Flx100SurveyPointReader(flx100Device);
+                surveyPointReader = new Flx100SurveyPointReader(flx100Device); // Fixed namespace
             }
         }
 
@@ -85,9 +94,9 @@ namespace GeospatialTesting
             while (enumerator.MoveNext())
             {
                 var data = enumerator.Current;
-                if (data != null)
+                if (!string.IsNullOrEmpty(data.ComponentName)) // Fixed null check for struct
                 {
-                    if (!string.IsNullOrEmpty(data.ComponentName) && !_bimDataDictionary.ContainsKey(data.ComponentName))
+                    if (!_bimDataDictionary.ContainsKey(data.ComponentName))
                     {
                         _bimDataDictionary.Add(data.ComponentName, data);
                     }

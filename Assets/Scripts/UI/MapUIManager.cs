@@ -17,7 +17,7 @@ namespace BTP.UI
             if (mapFeatureManager == null)
             {
                 Debug.LogWarning("MapUIManager: MapFeatureManager is not assigned. Trying to find it in the scene.");
-                mapFeatureManager = FindObjectOfType<MapFeatureManager>();
+                mapFeatureManager = FindFirstObjectByType<MapFeatureManager>();
                 if (mapFeatureManager == null)
                 {
                     Debug.LogError("MapUIManager: Could not find MapFeatureManager in the scene. Feature filtering will not work.");

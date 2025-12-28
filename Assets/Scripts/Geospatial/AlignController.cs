@@ -1,5 +1,4 @@
-using GeospatialTesting.Core.Interfaces;
-using GeospatialTesting.Configuration;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -18,6 +17,9 @@ using ProjNet.CoordinateSystems.Transformations;
 using GeoAPI.CoordinateSystems;
 using GeoAPI.CoordinateSystems.Transformations;
 using GeospatialTesting.Core.DI;
+using GeospatialTesting.Core.Interfaces; // Explicitly added
+using GeospatialTesting.Configuration; // Explicitly added
+using GeospatialTesting.Devices; // Explicitly added
 
 namespace GeospatialTesting
 {
@@ -28,6 +30,8 @@ namespace GeospatialTesting
         public double latitude;
         public double longitude;
         public double altitude;
+        public double horizontalAccuracy; // New field
+        public double verticalAccuracy;   // New field
     }
 
     [System.Serializable]
@@ -37,6 +41,8 @@ namespace GeospatialTesting
         public double easting;
         public double northing;
         public double altitude;
+        public double horizontalAccuracy; // New field
+        public double verticalAccuracy;   // New field
     }
 
     [System.Serializable]
@@ -55,7 +61,7 @@ namespace GeospatialTesting
         private AREarthManager _arEarthManager;
 
         [Header("Scene Objects")]
-        public Transform modelToAlign; // This will typically be the parent of the BIM model
+        public Transform modelToAlign { get; set; }
         private Matrix4x4 _lastSuccessfulAlignmentTransform = Matrix4x4.identity; // Stores the local-to-world matrix of the last successful alignment
         
 		public List<UTMSurveyPoint> ProvidedUtmSurveyPoints { get; set; } = new List<UTMSurveyPoint>();
@@ -86,19 +92,26 @@ namespace GeospatialTesting
         private List<string> _logMessages = new List<string>();
         
         private readonly List<ARGeospatialAnchor> _placedAnchors = new List<ARGeospatialAnchor>();
+        public IReadOnlyList<ARGeospatialAnchor> PlacedAnchors => _placedAnchors;
         private bool _isProcessingAlignment = false; // Internal flag for processing
         public GeoPose InitialDeviceGeoPose { get; private set; }
         
+        private Coroutine _continuousCorrectionCoroutine; // New field to hold the coroutine reference
+        
         private IConfigurationService _configService;
+        private IGNSSManager _gnssManager; // New private field
+        private IFLX100Device _flx100Device; // New private field
 
         [Inject]
-        public void Construct(IAnchorManager anchorManager, XROrigin arSessionOrigin, ARInputManager arInputManager, AREarthManager arEarthManager, IConfigurationService configService)
+        public void Construct(IAnchorManager anchorManager, XROrigin arSessionOrigin, ARInputManager arInputManager, AREarthManager arEarthManager, IConfigurationService configService, IGNSSManager gnssManager, IFLX100Device flx100Device) // Modified parameter list
         {
             _anchorManager = anchorManager;
             _arSessionOrigin = arSessionOrigin;
             _arInputManager = arInputManager;
             _arEarthManager = arEarthManager;
             _configService = configService;
+            _gnssManager = gnssManager;
+            _flx100Device = flx100Device; // Assign the new manager
         }
 
         private void Awake()
@@ -127,6 +140,18 @@ namespace GeospatialTesting
                 enabled = false;
                 return;
             }
+            if (_gnssManager == null)
+            {
+                Debug.LogError("AlignController: IGNSSManager dependency not injected!");
+                enabled = false;
+                return;
+            }
+            if (_flx100Device == null) // New null check
+            {
+                Debug.LogError("AlignController: IFLX100Device dependency not injected!");
+                enabled = false;
+                return;
+            }
         }
 
         private void Start()
@@ -151,6 +176,11 @@ namespace GeospatialTesting
         private void OnDestroy()
         {
             MessageBus.Unsubscribe<GameStateChanged>(OnGameStateChanged);
+            if (_continuousCorrectionCoroutine != null)
+            {
+                StopCoroutine(_continuousCorrectionCoroutine);
+                _continuousCorrectionCoroutine = null;
+            }
         }
 
         private void OnGameStateChanged(GameStateChanged message)
@@ -198,58 +228,85 @@ namespace GeospatialTesting
 
         private async Task<bool> LoadSurveyPoints()
         {
-            // TODO: FLX100 Integration
-            // This method currently loads survey points from a CSV file.
-            // For FLX100 integration, this method should be modified to:
-            // 1. Connect to the FLX100 device.
-            // 2. Retrieve live survey point data (UTM coordinates).
-            // 3. Populate the 'ProvidedUtmSurveyPoints' list with the data from the device.
-            // The rest of the method, which matches points and converts them, can likely remain the same.
-            
             ProvidedUtmSurveyPoints.Clear();
-            string filePath = Path.Combine(Application.streamingAssetsPath, _configService.Settings.surveyDataFileName);
-            Log($"Loading survey points from: {filePath}");
 
-            if (!File.Exists(filePath))
+            if (_configService.Settings.dataSourceMode == DataSourceMode.Live)
             {
-                Log("ERROR: File not found!");
-                UpdateStatus($"Error: Survey data file not found at {filePath}", StatusType.Error);
-                return false;
-            }
-
-            try
-            {
-                string[] lines = await File.ReadAllLinesAsync(filePath);
-                for (int i = 1; i < lines.Length; i++)
+                Log("Loading survey points from live FLX100 device.");
+                if (_flx100Device == null)
                 {
-                    string line = lines[i];
-                    if (string.IsNullOrWhiteSpace(line)) continue;
-
-                    string[] values = line.Split(',');
-                    if (values.Length >= 4)
-                    {
-                        var point = new UTMSurveyPoint {
-                            name = values[0].Trim(),
-                            easting = double.Parse(values[1].Trim()),
-                            northing = double.Parse(values[2].Trim()),
-                            altitude = double.Parse(values[3].Trim())
-                        };
-                        ProvidedUtmSurveyPoints.Add(point);
-                    }
+                    Log("ERROR: FLX100 device not initialized!");
+                    UpdateStatus("FLX100 device not available for live data.", StatusType.Error);
+                    return false;
                 }
-                Log($"Loaded {ProvidedUtmSurveyPoints.Count} points from CSV.");
-            }
-            catch (Exception e)
-            {
-                Log($"ERROR reading CSV: {e.Message}");
-                UpdateStatus($"Error reading survey data file: {e.Message}", StatusType.Error);
-                return false;
-            }
 
+                if (!_flx100Device.IsConnected)
+                {
+                    Log("Attempting to connect to FLX100 device...");
+                    if (!_flx100Device.Connect())
+                    {
+                        Log("ERROR: Failed to connect to FLX100 device!");
+                        UpdateStatus("Failed to connect to FLX100 device.", StatusType.Error);
+                        return false;
+                    }
+                    Log("Connected to FLX100 device.");
+                }
+
+                // In a real live scenario, this would likely be an ongoing stream.
+                // For this implementation, we'll assume it provides a batch of points when queried.
+                ProvidedUtmSurveyPoints.AddRange(_flx100Device.GetSurveyPoints());
+                Log($"Loaded {ProvidedUtmSurveyPoints.Count} points from FLX100 device.");
+            }
+            else // Default to CSV loading for Mock or other modes
+            {
+                string filePath = Path.Combine(Application.streamingAssetsPath, _configService.Settings.surveyDataFileName);
+                Log($"Loading survey points from CSV: {filePath}");
+
+                if (!File.Exists(filePath))
+                {
+                    Log("ERROR: File not found!");
+                    UpdateStatus($"Error: Survey data file not found at {filePath}", StatusType.Error);
+                    return false;
+                }
+
+                try
+                {
+                    string[] lines = await File.ReadAllLinesAsync(filePath);
+                    for (int i = 1; i < lines.Length; i++)
+                    {
+                        string line = lines[i];
+                        if (string.IsNullOrWhiteSpace(line)) continue;
+
+                        string[] values = line.Split(',');
+                        // Expecting at least 4 values (name, easting, northing, altitude)
+                        // Optional 2 more values for horizontalAccuracy, verticalAccuracy
+                        if (values.Length >= 4)
+                        {
+                            var point = new UTMSurveyPoint {
+                                name = values[0].Trim(),
+                                easting = double.Parse(values[1].Trim()),
+                                northing = double.Parse(values[2].Trim()),
+                                altitude = double.Parse(values[3].Trim()),
+                                horizontalAccuracy = (values.Length >= 5 && double.TryParse(values[4].Trim(), out double hAcc)) ? hAcc : -1.0,
+                                verticalAccuracy = (values.Length >= 6 && double.TryParse(values[5].Trim(), out double vAcc)) ? vAcc : -1.0
+                            };
+                            ProvidedUtmSurveyPoints.Add(point);
+                        }
+                    }
+                    Log($"Loaded {ProvidedUtmSurveyPoints.Count} points from CSV.");
+                }
+                catch (Exception e)
+                {
+                    Log($"ERROR reading CSV: {e.Message}");
+                    UpdateStatus($"Error reading survey data file: {e.Message}", StatusType.Error);
+                    return false;
+                }
+            }
+            
             if (ProvidedUtmSurveyPoints.Count == 0)
             {
-                Log("ERROR: No valid points in CSV.");
-                UpdateStatus("No valid survey points loaded from file.", StatusType.Error);
+                Log("ERROR: No valid points loaded from data source.");
+                UpdateStatus("No valid survey points loaded from data source.", StatusType.Error);
                 return false;
             }
 
@@ -262,20 +319,20 @@ namespace GeospatialTesting
                 if (modelPointTransform != null)
                 {
                     modelSurveyPoints.Add(modelPointTransform);
-                    realWorldSurveyPoints.Add(ConvertUtmToWgs84(utmPoint.name, utmPoint.easting, utmPoint.northing, utmPoint.altitude));
+                    realWorldSurveyPoints.Add(ConvertUtmToWgs84(utmPoint.name, utmPoint.easting, utmPoint.northing, utmPoint.altitude, utmPoint.horizontalAccuracy, utmPoint.verticalAccuracy));
                 }
             }
 
             Log($"Matched {modelSurveyPoints.Count} points in the model.");
             if (modelSurveyPoints.Count < realWorldSurveyPoints.Count)
             {
-                UpdateStatus($"Warning: Found {realWorldSurveyPoints.Count} points in CSV, but only matched {modelSurveyPoints.Count} in the model.", StatusType.Warning);
+                UpdateStatus($"Warning: Found {ProvidedUtmSurveyPoints.Count} points in data source, but only matched {modelSurveyPoints.Count} in the model.", StatusType.Warning);
             }
 
             return modelSurveyPoints.Count >= 3;
         }
 
-        private SurveyPoint ConvertUtmToWgs84(string name, double easting, double northing, double height)
+        private SurveyPoint ConvertUtmToWgs84(string name, double easting, double northing, double height, double horizontalAccuracy, double verticalAccuracy)
         {
             var ctf = new CoordinateTransformationFactory();
 
@@ -283,7 +340,22 @@ namespace GeospatialTesting
             var utm = ProjectedCoordinateSystem.WGS84_UTM(_configService.Settings.utmZone, true);
             var transform = ctf.CreateFromCoordinateSystems(utm, wgs84);
 
-            double[] fromPoint = { easting, northing, height };
+            double currentHeight = height; // Use a temporary variable for height
+
+            // Apply geoid-ellipsoid conversion if necessary
+            if (_configService.Settings.surveyAltitudeReference == AltitudeReference.Geoid)
+            {
+                // TODO: Implement geoid-to-ellipsoid conversion here.
+                // This typically involves:
+                // 1. Determining the geoid undulation (N) at the given lat/lon.
+                // 2. ellipsoidal_height = orthometric_height (currentHeight) + geoid_undulation (N)
+                // For high accuracy, N would come from an EGM96 (or similar) model.
+                // This conversion is highly location-dependent.
+                // Example: currentHeight += GetGeoidUndulation(toPoint[1], toPoint[0]);
+                Debug.LogWarning("Geoid-to-ellipsoid conversion is needed but not yet implemented for high-accuracy. Using orthometric height as ellipsoidal.");
+            }
+
+            double[] fromPoint = { easting, northing, currentHeight }; // Use currentHeight for transformation
             double[] toPoint = transform.MathTransform.Transform(fromPoint);
 
             return new SurveyPoint
@@ -291,8 +363,34 @@ namespace GeospatialTesting
                 name = name,
                 latitude = toPoint[1] + latitudeOffset,
                 longitude = toPoint[0] + longitudeOffset,
-                altitude = toPoint[2] + altitudeOffset
+                altitude = toPoint[2] + altitudeOffset,
+                horizontalAccuracy = horizontalAccuracy, // Pass through accuracy
+                verticalAccuracy = verticalAccuracy     // Pass through accuracy
             };
+        }
+
+        public Vector3 GeoPoseToUnityPosition(GeoPose targetGeoPose, GeoPose originGeoPose)
+        {
+            // Use CoordinateConverter to convert WGS84 to Unity relative position.
+            // This assumes the Y-coordinate (altitude) is handled appropriately by CoordinateConverter.
+            // CoordinateConverter.ConvertWgs84ToUnity will calculate X and Z based on UTM.
+            // The Y (altitude) component will come directly from the targetGeoPose.altitude.
+            // CoordinateConverter.ConvertWgs84ToUnity does not currently handle altitude in its calculation of Y.
+            // For now, let's pass targetGeoPose.altitude as the Y component.
+
+            Vector3 unityPosXZ = CoordinateConverter.ConvertWgs84ToUnity(
+                targetGeoPose.latitude, targetGeoPose.longitude,
+                originGeoPose.latitude, originGeoPose.longitude);
+            
+            // Adjust for altitude directly
+            // This is a simplification. A more accurate approach would involve converting altitude difference
+            // between the target and origin GeoPose into Unity Y units, taking into account Earth curvature locally.
+            // For ARCore Anchors, ARCore handles the vertical placement based on its understanding of the world.
+            // Here we are providing a raw vertical offset.
+            // Let's assume the originGeoPose.altitude is our reference 0 in Unity Y space for now.
+            float y = (float)(targetGeoPose.altitude - originGeoPose.altitude);
+
+            return new Vector3(unityPosXZ.x, y, unityPosXZ.z);
         }
 
         // Helper to find a child transform by name, searching recursively
@@ -389,6 +487,101 @@ namespace GeospatialTesting
             StartCoroutine(AlignmentProcessCoroutine());
         }
 
+        public async void PerformAlignmentWithProvidedPoints(List<Transform> modelTransforms, List<GeoPose> realWorldGeoPoses)
+        {
+            if (_isProcessingAlignment)
+            {
+                UpdateStatus("Alignment is already in progress.", StatusType.Warning);
+                return;
+            }
+
+            if (modelTransforms.Count < 3 || realWorldGeoPoses.Count < 3 || modelTransforms.Count != realWorldGeoPoses.Count)
+            {
+                UpdateStatus($"Cannot perform alignment: Need at least 3 matching points. Provided {modelTransforms.Count}.", StatusType.Error);
+                return;
+            }
+
+            ClearLog();
+            Log("Starting alignment with provided points...");
+            _isProcessingAlignment = true;
+            MessageBus.Publish(new GameStateChanged(GameState.ProcessingAlignment));
+
+            CleanUpAnchors();
+
+            Log("Waiting for ARCore Earth tracking...");
+
+            if (_arEarthManager == null || _arEarthManager.EarthTrackingState != TrackingState.Tracking)
+            {
+                UpdateStatus("ARCore Earth Tracking not active. Cannot perform alignment.", StatusType.Error);
+                EndAlignmentProcess(GameState.Error);
+                return;
+            }
+
+            Log($"Earth Tracking is ACTIVE. Placing {realWorldGeoPoses.Count} anchors.");
+
+            // Populate internal lists from provided data
+            modelSurveyPoints.Clear();
+            realWorldSurveyPoints.Clear();
+            
+            // This is a simplified approach. Real-world survey points are GeoPose here,
+            // but PerformAlignment expects realWorldSurveyPoints to be SurveyPoint.
+            // Let's create dummy SurveyPoints from GeoPose. Accuracy will be unknown (-1.0).
+            for(int i = 0; i < realWorldGeoPoses.Count; i++)
+            {
+                modelSurveyPoints.Add(modelTransforms[i]); // Model transforms are already in Unity local space
+                realWorldSurveyPoints.Add(new SurveyPoint {
+                    name = modelTransforms[i].name, // Use model point name for survey point
+                    latitude = realWorldGeoPoses[i].latitude,
+                    longitude = realWorldGeoPoses[i].longitude,
+                    altitude = realWorldGeoPoses[i].altitude,
+                    horizontalAccuracy = -1.0, // Unknown accuracy from GeoPose
+                    verticalAccuracy = -1.0    // Unknown accuracy from GeoPose
+                });
+            }
+
+
+            // Place ARCore Geospatial Anchors for each realWorldGeoPose
+            foreach (var geoPose in realWorldGeoPoses)
+            {
+                Log($"Placing anchor for Lat: {geoPose.latitude:F6}, Lon: {geoPose.longitude:F6}...");
+                ARGeospatialAnchor geospatialAnchor = _anchorManager.AddAnchor(
+                    geoPose.latitude, geoPose.longitude, geoPose.altitude, Quaternion.identity);
+
+                if (geospatialAnchor != null)
+                {
+                    if (anchorMarkerPrefab != null)
+                    {
+                        Instantiate(anchorMarkerPrefab, geospatialAnchor.transform);
+                    }
+                    _placedAnchors.Add(geospatialAnchor);
+                    Log($"-> SUCCESS: Anchor placed. ({_placedAnchors.Count}/{realWorldGeoPoses.Count})");
+                    await Task.Yield(); // Allow frame to pass for anchor creation
+                }
+                else
+                {
+                    Log($"-> FATAL ERROR: Failed to create anchor for GeoPose: {geoPose.latitude}, {geoPose.longitude}, {geoPose.altitude}.");
+                    UpdateStatus($"FATAL: Failed to create geospatial anchor. Aborting.", StatusType.Error);
+                    EndAlignmentProcess(GameState.Error);
+                    return;
+                }
+            }
+            
+            if (_placedAnchors.Count < 3)
+            {
+                Log($"ERROR: Only {_placedAnchors.Count} anchors placed. Need at least 3.");
+                UpdateStatus($"Error: Only {_placedAnchors.Count} anchors were placed. Need at least 3 for alignment.", StatusType.Error);
+                EndAlignmentProcess(GameState.Error);
+                return;
+            }
+
+            Log("All anchors placed. Calculating transformation...");
+            PerformAlignment(); // Use the existing PerformAlignment method
+
+            Log("Alignment process finished.");
+            UpdateStatus("Alignment calculated. Press Drop to finalize.", StatusType.Success);
+            EndAlignmentProcess(GameState.Alignment);
+        }
+
         private IEnumerator AlignmentProcessCoroutine()
         {
             _isProcessingAlignment = true;
@@ -447,6 +640,9 @@ namespace GeospatialTesting
 
             PerformAlignment(); 
             
+            // After initial alignment, apply GNSS correction if available
+            ApplyGNSSCorrection(); // Call the new method here
+
             Log("Alignment process finished.");
             UpdateStatus("Alignment calculated. Press Drop to finalize.", StatusType.Success);
             EndAlignmentProcess(GameState.Alignment);
@@ -455,11 +651,33 @@ namespace GeospatialTesting
         private void PerformAlignment()
         {
             Log("Performing SVD Alignment calculation...");
+            
+            // --- Enhanced Logging: Initial Device Pose and GNSS Accuracy ---
+            if (_gnssManager != null && _gnssManager.IsGNSSDataAvailable)
+            {
+                GeoPose currentGnssPose = _gnssManager.GetLatestGeoPose();
+                Log($"GNSS Initial Device GeoPose: Lat={currentGnssPose.latitude:F7}, Lon={currentGnssPose.longitude:F7}, Alt={currentGnssPose.altitude:F3}m");
+                Log($"GNSS Accuracy (H/V): {_gnssManager.GetHorizontalAccuracy():F3}m / {_gnssManager.GetVerticalAccuracy():F3}m");
+            }
+            else
+            {
+                Log("GNSS data not available for initial device pose logging.");
+            }
+            if (_arEarthManager.EarthTrackingState == TrackingState.Tracking)
+            {
+                var cameraGeoPose = _arEarthManager.CameraGeospatialPose;
+                Log($"ARCore Initial Camera GeoPose: Lat={cameraGeoPose.Latitude:F7}, Lon={cameraGeoPose.Longitude:F7}, Alt={cameraGeoPose.Altitude:F3}m");
+                Log($"ARCore Accuracy (H/V): {cameraGeoPose.HorizontalAccuracy:F3}m / {cameraGeoPose.VerticalAccuracy:F3}m");
+            } else {
+                 Log("ARCore Earth tracking not active for initial camera pose logging.");
+            }
+            // ----------------------------------------------------------------
+
             var localPoints = modelSurveyPoints.Select(p => p.localPosition).ToList();
             var worldPoints = _placedAnchors.Select(a => a.transform.position).ToList();
             Log($"-> Using {localPoints.Count} local points and {worldPoints.Count} world points.");
 
-            FindAbsoluteOrientation(localPoints, worldPoints, out float calculatedScale, out Quaternion rotation, out Vector3 translation);
+            FindAbsoluteOrientation(localPoints, worldPoints, realWorldSurveyPoints, out float calculatedScale, out Quaternion rotation, out Vector3 translation);
 
             if (calculatedScale == 0)
             {
@@ -496,7 +714,7 @@ namespace GeospatialTesting
             if (_configService.Settings.enableIterativeRefinement && rmsError > _configService.Settings.refinementErrorThreshold)
             {
                 Log("RMS error > threshold. Starting refinement...");
-                IterativeRefinement(localPoints, worldPoints, calculatedScale, rotation, translation, _configService.Settings.refinementIterations, out calculatedScale, out rotation, out translation);
+                IterativeRefinement(localPoints, worldPoints, realWorldSurveyPoints, calculatedScale, rotation, translation, _configService.Settings.refinementIterations, out calculatedScale, out rotation, out translation);
                 
                 modelToAlign.localScale = new Vector3(calculatedScale, calculatedScale, calculatedScale);
                 modelToAlign.rotation = rotation;
@@ -508,6 +726,100 @@ namespace GeospatialTesting
             }
         }
 
+        // Add this private method to the AlignController class
+        private void ApplyGNSSCorrection()
+        {
+            if (_gnssManager == null || !_gnssManager.IsGNSSDataAvailable)
+            {
+                // No high-accuracy GNSS data available or manager not set up.
+                return;
+            }
+
+            if (_arEarthManager == null || _arEarthManager.EarthTrackingState != TrackingState.Tracking)
+            {
+                // ARCore Earth tracking not active, cannot get a reliable device pose.
+                return;
+            }
+
+            // Get high-accuracy GNSS pose
+            GeoPose gnssPose = _gnssManager.GetLatestGeoPose();
+            double gnssHAcc = _gnssManager.GetHorizontalAccuracy();
+            double gnssVAcc = _gnssManager.GetVerticalAccuracy();
+            
+            // Get current device pose from ARCore
+            var cameraGeospatialPose = _arEarthManager.CameraGeospatialPose;
+
+            // --- Enhanced Logging: Pre-correction State ---
+            Vector3 preCorrectionPosition = modelToAlign.position;
+            Log($"Applying GNSS Correction - Pre-Correction Model Pos: {preCorrectionPosition}");
+            Log($"GNSS Data used for correction: Lat={gnssPose.latitude:F7}, Lon={gnssPose.longitude:F7}, Alt={gnssPose.altitude:F3}m (HAcc:{gnssHAcc:F3}m, VAcc:{gnssVAcc:F3}m)");
+            Log($"ARCore Camera GeoPose: Lat={cameraGeospatialPose.Latitude:F7}, Lon={cameraGeospatialPose.Longitude:F7}, Alt={cameraGeospatialPose.Altitude:F3}m (HAcc:{cameraGeospatialPose.HorizontalAccuracy:F3}m, VAcc:{cameraGeospatialPose.VerticalAccuracy:F3}m)");
+            // ------------------------------------------------
+
+            // To convert GeoPose to Unity position, we can create a temporary ARGeospatialAnchor
+            // and get its world position.
+            // Create a temporary anchor at the GNSS pose
+            ARGeospatialAnchor gnssTempAnchor = _anchorManager.AddAnchor(
+                gnssPose.latitude,
+                gnssPose.longitude,
+                gnssPose.altitude,
+                Quaternion.identity 
+            );
+
+            // Create a temporary anchor at the ARCore camera pose
+            ARGeospatialAnchor arcoreTempAnchor = _anchorManager.AddAnchor(
+                cameraGeospatialPose.Latitude,
+                cameraGeospatialPose.Longitude,
+                cameraGeospatialPose.Altitude,
+                Quaternion.identity
+            );
+
+            if (gnssTempAnchor == null || arcoreTempAnchor == null)
+            {
+                Debug.LogWarning("Failed to create temporary anchors for GNSS correction calculation.");
+                if (gnssTempAnchor != null) Destroy(gnssTempAnchor.gameObject);
+                if (arcoreTempAnchor != null) Destroy(arcoreTempAnchor.gameObject);
+                return;
+            }
+
+            Vector3 gnssWorldPosition = gnssTempAnchor.transform.position;
+            Vector3 arcoreWorldPosition = arcoreTempAnchor.transform.position;
+
+            // Calculate the positional difference (GNSS - ARCore) in world space
+            Vector3 correctionVector = gnssWorldPosition - arcoreWorldPosition;
+
+            // Destroy temporary anchors
+            Destroy(gnssTempAnchor.gameObject);
+            Destroy(arcoreTempAnchor.gameObject);
+            
+            // Apply correction to the model
+            // This applies an instantaneous correction. A smoother approach might involve lerping.
+            modelToAlign.position += correctionVector;
+
+            // --- Enhanced Logging: Post-correction State ---
+            Vector3 postCorrectionPosition = modelToAlign.position;
+            Log($"Applied GNSS correction: {correctionVector.magnitude:F3}m. New Model Pos: {postCorrectionPosition}");
+            // ------------------------------------------------
+        }
+
+        // New Coroutine for continuous correction
+        private IEnumerator ContinuousCorrectionCoroutine()
+        {
+            while (true)
+            {
+                if (_configService.Settings.continuousCorrectionInterval > 0)
+                {
+                    yield return new WaitForSeconds(_configService.Settings.continuousCorrectionInterval);
+                    Log("Applying continuous GNSS correction...");
+                    ApplyGNSSCorrection();
+                }
+                else
+                {
+                    yield return null; // Wait for next frame if interval is 0 or less
+                }
+            }
+        }
+        
         private float CalculateRmsError(List<Vector3> modelPoints, List<Vector3> worldPoints, float scale, Quaternion rotation, Vector3 translation)
         {
             if (modelPoints.Count != worldPoints.Count || modelPoints.Count == 0) return -1f;
@@ -535,9 +847,28 @@ namespace GeospatialTesting
             _isProcessingAlignment = false;
             CleanUpAnchors(); // Always clean up anchors
             MessageBus.Publish(new GameStateChanged(nextState)); // Transition to the next state
+
+            if (nextState == GameState.Alignment) // Assuming GameState.Alignment means alignment is successfully established
+            {
+                if (_continuousCorrectionCoroutine != null)
+                {
+                    StopCoroutine(_continuousCorrectionCoroutine); // Ensure no old coroutine is running
+                }
+                _continuousCorrectionCoroutine = StartCoroutine(ContinuousCorrectionCoroutine());
+                Log("Started continuous GNSS correction.");
+            }
+            else
+            {
+                if (_continuousCorrectionCoroutine != null)
+                {
+                    StopCoroutine(_continuousCorrectionCoroutine);
+                    _continuousCorrectionCoroutine = null;
+                    Log("Stopped continuous GNSS correction.");
+                }
+            }
         }
 
-        private void IterativeRefinement(List<Vector3> modelPoints, List<Vector3> worldPoints, float initialScale, Quaternion initialRotation, Vector3 initialTranslation, int iterations, out float scale, out Quaternion rotation, out Vector3 translation)
+        private void IterativeRefinement(List<Vector3> modelPoints, List<Vector3> worldPoints, List<SurveyPoint> realWorldSurveyPoints, float initialScale, Quaternion initialRotation, Vector3 initialTranslation, int iterations, out float scale, out Quaternion rotation, out Vector3 translation)
         {
             scale = initialScale;
             rotation = initialRotation;
@@ -551,7 +882,7 @@ namespace GeospatialTesting
                     transformedPoints.Add(scale * (rotation * p) + translation);
                 }
 
-                FindAbsoluteOrientation(modelPoints, worldPoints,
+                FindAbsoluteOrientation(modelPoints, worldPoints, realWorldSurveyPoints,
                     out float newScale, out Quaternion newRotation, out Vector3 newTranslation);
 
                 // Update parameters; break if change is minimal
@@ -576,12 +907,24 @@ namespace GeospatialTesting
             {
                 StopAllCoroutines();
             }
+            if (_continuousCorrectionCoroutine != null) // Stop correction when going back
+            {
+                StopCoroutine(_continuousCorrectionCoroutine);
+                _continuousCorrectionCoroutine = null;
+                Log("Stopped continuous GNSS correction due to GoBack.");
+            }
             EndAlignmentProcess(GameState.Testing); // Exit alignment mode to model placement
             UpdateStatus("Exited Alignment Mode.", StatusType.Info);
         }
 
         public void OnResetButtonPressed() // This button now restarts the alignment process from scratch
         {
+            if (_continuousCorrectionCoroutine != null) // Stop correction when resetting
+            {
+                StopCoroutine(_continuousCorrectionCoroutine);
+                _continuousCorrectionCoroutine = null;
+                Log("Stopped continuous GNSS correction due to Reset.");
+            }
             UpdateStatus("Restarting alignment process due to inaccurate placement.", StatusType.Warning);
             StartCoroutine(AlignmentProcessCoroutine()); // Re-run alignment process
         }
@@ -644,7 +987,7 @@ namespace GeospatialTesting
             }
             return maxRadius > 0 ? maxRadius : defaultMarkerSize; // Return default if no spheres found
         }
-        public static void FindAbsoluteOrientation(List<Vector3> points1, List<Vector3> points2, out float scale, out Quaternion rotation, out Vector3 translation)
+        public static void FindAbsoluteOrientation(List<Vector3> points1, List<Vector3> points2, List<SurveyPoint> realWorldSurveyPoints, out float scale, out Quaternion rotation, out Vector3 translation)
         {
             if (points1.Count != points2.Count || points1.Count < 3)
             {
@@ -653,6 +996,60 @@ namespace GeospatialTesting
                 rotation = Quaternion.identity;
                 translation = Vector3.zero;
                 return;
+            }
+            // Ensure realWorldSurveyPoints count matches for meaningful comparison
+            if (realWorldSurveyPoints.Count != points1.Count)
+            {
+                Debug.LogWarning("FindAbsoluteOrientation: realWorldSurveyPoints count does not match model/world points. Accuracy logging might be inaccurate.");
+            }
+
+            // Log accuracy for each point and check for significant variations
+            double totalHorizontalAccuracy = 0;
+            double totalVerticalAccuracy = 0;
+            int validAccuracyPoints = 0;
+
+            for (int i = 0; i < realWorldSurveyPoints.Count; i++)
+            {
+                var point = realWorldSurveyPoints[i];
+                if (point.horizontalAccuracy > 0 && point.verticalAccuracy > 0)
+                {
+                    Debug.Log($"Point '{point.name}' - HAcc: {point.horizontalAccuracy:F3}m, VAcc: {point.verticalAccuracy:F3}m");
+                    totalHorizontalAccuracy += point.horizontalAccuracy;
+                    totalVerticalAccuracy += point.verticalAccuracy;
+                    validAccuracyPoints++;
+                }
+                else
+                {
+                    Debug.Log($"Point '{point.name}' - Accuracy data unavailable.");
+                }
+            }
+
+            if (validAccuracyPoints > 1)
+            {
+                double avgHAcc = totalHorizontalAccuracy / validAccuracyPoints;
+                double avgVAcc = totalVerticalAccuracy / validAccuracyPoints;
+
+                Debug.Log($"Average Horizontal Accuracy: {avgHAcc:F3}m, Average Vertical Accuracy: {avgVAcc:F3}m");
+
+                // Check for significant variation (e.g., if one point is much less accurate than others)
+                foreach (var point in realWorldSurveyPoints)
+                {
+                    if (point.horizontalAccuracy > 0 && point.verticalAccuracy > 0)
+                    {
+                        if (point.horizontalAccuracy > avgHAcc * 2 || point.verticalAccuracy > avgVAcc * 2) // Simple threshold
+                        {
+                            Debug.LogWarning($"Point '{point.name}' has significantly lower accuracy than average (HAcc: {point.horizontalAccuracy:F3}m, VAcc: {point.verticalAccuracy:F3}m). This might affect alignment quality.");
+                        }
+                    }
+                }
+            }
+            else if (validAccuracyPoints == 1)
+            {
+                Debug.LogWarning("Only one point with accuracy data available. Cannot assess accuracy variation.");
+            }
+            else
+            {
+                Debug.LogWarning("No accuracy data available for survey points. Cannot assess accuracy variation.");
             }
 
             if (ArePointsCollinear(points1) || ArePointsCollinear(points2))

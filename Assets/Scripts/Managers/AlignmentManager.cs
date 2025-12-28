@@ -90,10 +90,10 @@ namespace BTP.Managers
             // Check if we already captured this point
             if (_capturedPointNames.Contains(surveyPointName))
             {
-                return $"Warning: Point '{surveyPointName}' already captured. Overwriting.";
                 int index = _capturedPointNames.IndexOf(surveyPointName);
                 _capturedPointNames.RemoveAt(index);
                 _capturedRealPoints.RemoveAt(index);
+                return $"Warning: Point '{surveyPointName}' already captured. Overwriting."; // Return after overwrite
             }
 
             Vector3 capturedPoint = new Vector3(
@@ -181,7 +181,7 @@ namespace BTP.Managers
             string filePath = Path.Combine(profilesFolderPath, $"{profileName}.json");
             if (File.Exists(filePath))
             {
-                string json = File.ReadAllText(json);
+                string json = File.ReadAllText(filePath); // Fixed
                 AlignmentProfile profile = JsonUtility.FromJson<AlignmentProfile>(json);
                 Debug.Log($"Loaded alignment profile from {filePath}");
                 return profile;

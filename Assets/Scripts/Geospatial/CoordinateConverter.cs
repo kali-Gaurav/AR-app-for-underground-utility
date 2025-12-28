@@ -3,6 +3,7 @@ using UnityEngine;
 using ProjNet.CoordinateSystems;
 using ProjNet.CoordinateSystems.Transformations;
 using GeoAPI.CoordinateSystems;
+using GeoAPI.CoordinateSystems.Transformations; // Added
 using GeoAPI.Geometries;
 
 namespace GeospatialTesting

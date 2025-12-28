@@ -37,10 +37,10 @@ namespace BTP.UI
                 return;
             }
 
-            LogType? filter = null;
+            BTP.Data.LogType? filter = null; // Fully qualified name
             if (logTypeDropdown.value > 0)
             {
-                filter = (LogType)(logTypeDropdown.value - 1);
+                filter = (BTP.Data.LogType)(logTypeDropdown.value - 1); // Fully qualified name
             }
 
             List<LogMessage> logs = LogManager.Instance.GetLogs(filter);

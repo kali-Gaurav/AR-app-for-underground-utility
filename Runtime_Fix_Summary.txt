@@ -1,0 +1,15 @@
+### Test Environment Fix
+
+The refactoring to the Service Locator pattern introduced a compilation error in the test environment.
+
+**Problem:**
+- `Assets\Editor\GeospatialAdvancedTest.cs(85,25): error CS1061: 'AlignController' does not contain a definition for 'Construct'`.
+- This occurred because the `Construct` method was removed from `AlignController`, but the test script was still trying to call it.
+
+**Solution:**
+- Refactored the `Setup` method in `GeospatialAdvancedTest.cs` to align with the new Service Locator pattern.
+- Removed the call to `alignController.Construct()`.
+- Instead of manual injection, the test now registers all mock services (`MockARAnchorManager`, `MockConfigurationService`, etc.) with the static `ServiceLocator`.
+- Added a call to `alignController.SendMessage("Start")` in the test setup to ensure the `AlignController` resolves its dependencies during the test.
+
+This aligns the test environment with the application's runtime dependency resolution strategy, ensuring that tests remain valid.

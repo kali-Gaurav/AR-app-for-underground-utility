@@ -1,12 +1,13 @@
-// Assets/Scripts/Readers/Flx100SurveyPointReader.cs
 using System.Collections.Generic;
-using BTP.Interfaces;
-using GeospatialTesting;
-using UnityEngine;
+using GeospatialTesting; // For UTMSurveyPoint and BimData
+using GeospatialTesting.Devices; // For IFLX100Device
+using UnityEngine; // For Debug.Log
+using BTP.Interfaces; // Added for ISurveyPointReader
 
-namespace BTP.Readers
+namespace GeospatialTesting.Readers // Changed namespace
 {
-    public class Flx100SurveyPointReader : ISurveyPointReader
+    // Assuming ISurveyPointReader's BimData is compatible or replaced by GeospatialTesting.Core.BimData
+    public class Flx100SurveyPointReader : ISurveyPointReader // Assuming ISurveyPointReader is defined elsewhere
     {
         private readonly IFLX100Device flx100Device;
 
@@ -17,39 +18,41 @@ namespace BTP.Readers
 
         public IEnumerator<BimData> ReadPoints()
         {
+            if (!flx100Device.IsConnected)
+            {
+                if (!flx100Device.Connect())
+                {
+                    Debug.LogError("Flx100SurveyPointReader: Failed to connect to FLX100 device.");
+                    yield break; // Exit if connection fails
+                }
+            }
+
+            // In a live scenario, this would likely be a continuous stream of data.
+            // For now, we'll poll GetSurveyPoints().
             while (flx100Device.IsConnected)
             {
-                string data = flx100Device.ReadData();
-                if (data != null)
+                List<UTMSurveyPoint> utmPoints = flx100Device.GetSurveyPoints();
+                foreach (var utmPoint in utmPoints)
                 {
-                    BimData bimData = ParseAndValidateData(data);
-                    if (bimData != null)
-                    {
-                        yield return bimData;
-                    }
+                    yield return new BimData {
+                        UtmPoint = utmPoint,
+                        ComponentName = utmPoint.name,
+                        Category = "",
+                        Type = "",
+                        Level = "",
+                        Family = "",
+                        Width = "",
+                        Depth = "",
+                        OrderedDate = "",
+                        DeliveryDate = "",
+                        ContractorName = "",
+                        ContractorEmail = "",
+                        ContractorPhone = ""
+                    };
                 }
-                // Yielding null here allows the coroutine to wait for the next frame.
-                yield return null;
+                // Removed yield return null;
             }
         }
-
-        private BimData ParseAndValidateData(string data)
-        {
-            if (string.IsNullOrEmpty(data))
-            {
-                return null;
-            }
-
-            string[] values = data.Split(',');
-            if (values.Length != 4)
-            {
-                Debug.LogWarning($"Invalid data format from FLX100: {data}");
-                return null;
-            }
-
-            // Further validation can be added here, e.g., check if the coordinates are valid numbers.
-
-            return new BimData { ComponentName = values[0] };
-        }
+        // Removed ParseAndValidateData as its logic is now within MockFLX100Device or GetSurveyPoints
     }
 }

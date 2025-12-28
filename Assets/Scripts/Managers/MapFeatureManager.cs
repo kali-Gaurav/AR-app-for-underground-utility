@@ -1,8 +1,9 @@
-// In file: Assets/Scripts/Managers/MapFeatureManager.cs
 using UnityEngine;
 using Mapbox.Unity.Map;
 using System.Collections.Generic;
 using System.Linq;
+using Mapbox.Unity.MeshGeneration.Interfaces; // Still needed for VectorLayerVisualizer if casting is done somewhere.
+using Mapbox.Unity.SourceLayers; // Added for VectorSubLayerProperties
 
 namespace BTP.Managers
 {
@@ -14,8 +15,8 @@ namespace BTP.Managers
         [Tooltip("The main map object in the scene.")]
         public AbstractMap map;
 
-        // We can cache the visualizers for performance.
-        private Dictionary<string, VectorLayerVisualizer> _layerVisualizers;
+        // We will now cache VectorSubLayerProperties directly for managing their state.
+        private Dictionary<string, VectorSubLayerProperties> _layerPropertiesCache;
 
         void Start()
         {
@@ -26,7 +27,7 @@ namespace BTP.Managers
                 return;
             }
 
-            _layerVisualizers = new Dictionary<string, VectorLayerVisualizer>();
+            _layerPropertiesCache = new Dictionary<string, VectorSubLayerProperties>();
             
             // Wait for the map to be initialized before accessing layers.
             map.OnInitialized += InitializeLayerCache;
@@ -34,16 +35,27 @@ namespace BTP.Managers
 
         private void InitializeLayerCache()
         {
-            // The AbstractMap's visualizers are of type LayerVisualizerBase, so we need to find the VectorLayerVisualizers.
-            var vectorVisualizers = map.MapVisualizer.LayerVisualizers.OfType<VectorLayerVisualizer>();
-
-            foreach (var visualizer in vectorVisualizers)
+            if (map.VectorData == null)
             {
-                // The key for the visualizer is the name of the vector layer source.
-                if (!_layerVisualizers.ContainsKey(visualizer.Key))
+                Debug.LogError("MapFeatureManager: map.VectorData is null. Cannot initialize layer cache.");
+                return;
+            }
+
+            _layerPropertiesCache.Clear();
+
+            // Iterate through all feature sublayers exposed by IVectorDataLayer
+            foreach (var subLayerProperty in map.VectorData.GetAllFeatureSubLayers())
+            {
+                // The key should typically be subLayerProperty.coreOptions.sublayerName or layerName.
+                // Assuming coreOptions.layerName is meant to be the unique identifier.
+                if (!_layerPropertiesCache.ContainsKey(subLayerProperty.coreOptions.layerName))
                 {
-                    _layerVisualizers.Add(visualizer.Key, visualizer);
-                    Debug.Log($"[MapFeatureManager] Cached layer: {visualizer.Key}");
+                    _layerPropertiesCache.Add(subLayerProperty.coreOptions.layerName, subLayerProperty);
+                    Debug.Log($"[MapFeatureManager] Cached vector sublayer properties: {subLayerProperty.coreOptions.layerName}");
+                }
+                else
+                {
+                    Debug.LogWarning($"MapFeatureManager: Duplicate vector sublayer found with key: {subLayerProperty.coreOptions.layerName}.");
                 }
             }
         }
@@ -51,29 +63,29 @@ namespace BTP.Managers
         /// <summary>
         /// Sets the visibility of a map layer.
         /// </summary>
-        /// <param name="layerName">The name of the vector layer source (e.g., "mapbox.mapbox-streets-v8").</param>
+        /// <param name="layerName">The name of the vector layer source (e.g., "building", "road").</param>
         /// <param name="isVisible">True to show the layer, false to hide it.</param>
         public void SetLayerVisibility(string layerName, bool isVisible)
         {
-            if (_layerVisualizers == null)
+            if (_layerPropertiesCache == null)
             {
-                Debug.LogWarning("Layer cache not initialized yet. Please wait for the map to initialize.");
+                Debug.LogWarning("Layer properties cache not initialized yet. Please wait for the map to initialize.");
                 return;
             }
 
-            if (_layerVisualizers.TryGetValue(layerName, out VectorLayerVisualizer visualizer))
+            if (_layerPropertiesCache.TryGetValue(layerName, out VectorSubLayerProperties subLayerProperties))
             {
-                if (visualizer.SubLayerProperties.coreOptions.isActive != isVisible)
+                if (subLayerProperties.coreOptions.isActive != isVisible)
                 {
-                    visualizer.SubLayerProperties.coreOptions.isActive = isVisible;
+                    subLayerProperties.coreOptions.isActive = isVisible;
                     // This should trigger the visualizer to update itself.
-                    visualizer.SubLayerProperties.coreOptions.HasChanged = true;
+                    subLayerProperties.coreOptions.HasChanged = true;
                     Debug.Log($"[MapFeatureManager] Set layer '{layerName}' visibility to {isVisible}");
                 }
             }
             else
             {
-                Debug.LogWarning($"MapFeatureManager: Layer '{layerName}' not found.");
+                Debug.LogWarning($"MapFeatureManager: Vector sublayer properties for '{layerName}' not found in cache.");
             }
         }
     }

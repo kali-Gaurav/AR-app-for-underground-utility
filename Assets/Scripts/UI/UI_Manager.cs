@@ -27,11 +27,11 @@ namespace BTP.UI
             // Attempt to find managers if not assigned in inspector
             if (alignmentManager == null)
             {
-                alignmentManager = FindObjectOfType<AlignmentManager>();
+                alignmentManager = FindFirstObjectByType<AlignmentManager>(); // Changed FindObjectOfType
             }
             if (flx100Manager == null)
             {
-                flx100Manager = FindObjectOfType<FLX100Manager>();
+                flx100Manager = FindFirstObjectByType<FLX100Manager>(); // Changed FindObjectOfType
             }
         }
 
@@ -55,7 +55,8 @@ namespace BTP.UI
         {
             if (alignmentManager != null)
             {
-                string message = alignmentManager.CapturePoint();
+                Debug.LogWarning("UI_Manager: Calling CapturePoint with a placeholder name. Proper survey point selection UI is needed here.");
+                string message = alignmentManager.CapturePoint("PlaceholderPoint"); // Pass a placeholder name
                 statusText.text = message;
             }
         }

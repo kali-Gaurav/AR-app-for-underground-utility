@@ -9,7 +9,8 @@ using System.Collections.Generic;
 using System.Linq;
 using GeospatialTesting.Core;
 using GeospatialTesting.Core.Interfaces;
-using BTP.Data; // Added for BTP.Data.LogType
+using BTP.Data;
+using BTP.UI;
 
 namespace GeospatialTesting
 {
@@ -55,8 +56,6 @@ namespace GeospatialTesting
                 return;
             }
 
-            // Removed: _alignController = new AlignController(this, this);
-
             if (arEarthManager.EarthTrackingState == TrackingState.None || arEarthManager.EarthTrackingState == TrackingState.Limited)
             {
                 GeospatialUIManager.Instance.UpdateStatus("Geospatial tracking not available. Falling back to ground-plane only mode.", StatusType.Warning, true);
@@ -83,7 +82,7 @@ namespace GeospatialTesting
             alignButton?.onClick.AddListener(OnAlignButtonPressed);
             resetButton?.onClick.AddListener(OnResetButtonPressed);
             dropButton?.onClick.AddListener(OnDropButtonPressed);
-            backButton?.onClick.AddListener(OnBackButtonPressed);
+            backButton?.onClick.AddListener(OnGoBackButtonPressed);
             scaleSlider?.onValueChanged.AddListener(OnScaleSliderChanged);
         }
 
@@ -246,7 +245,7 @@ namespace GeospatialTesting
             }
         }
         
-        void OnDropButtonPressed()
+        public void OnDropButtonPressed()
         {
             if (_currentState == GameState.Testing)
             {
@@ -382,7 +381,7 @@ namespace GeospatialTesting
             if(arPlaneManager != null) arPlaneManager.enabled = false;
         }
 
-        void OnAlignButtonPressed()
+        public void OnAlignButtonPressed()
         {
             if (_activeModelIndex != -1)
             {
@@ -391,7 +390,7 @@ namespace GeospatialTesting
             ChangeState(GameState.Alignment);
         }
 
-        void OnBackButtonPressed()
+        public void OnGoBackButtonPressed()
         {
             if (_currentState == GameState.Alignment || _currentState == GameState.ProcessingAlignment)
             {
@@ -410,7 +409,7 @@ namespace GeospatialTesting
             }
         }
 
-        void OnResetButtonPressed()
+        public void OnResetButtonPressed()
         {
             if (confirmationDialog == null) 
             {
@@ -508,10 +507,10 @@ namespace GeospatialTesting
         }
         
         // IAlignmentUI and ILogManager implementations
-        public void Log(string message, LogType logType = LogType.Info)
+        public void Log(string message, BTP.Data.LogType logType = BTP.Data.LogType.Info)
         {
-            if (LogManager.Instance != null) LogManager.Instance.Log(message, logType);
-            else Debug.Log($"[{logType}] {message}");
+            // Simple implementation for the test manager
+            Debug.Log($"[{logType}] {message}");
         }
 
         public void UpdateStatus(string message, StatusType type) => GeospatialUIManager.Instance.UpdateStatus(message, type);
@@ -520,9 +519,9 @@ namespace GeospatialTesting
 
         public void SetAnchorColor(int anchorIndex, Color color)
         {
-            if (_alignController != null && anchorIndex < _alignController._placedAnchors.Count)
+            if (_alignController != null && anchorIndex < _alignController.PlacedAnchors.Count)
             {
-                var anchorRenderer = _alignController._placedAnchors[anchorIndex].GetComponent<Renderer>();
+                var anchorRenderer = _alignController.PlacedAnchors[anchorIndex].GetComponent<Renderer>();
                 if (anchorRenderer != null) anchorRenderer.material.color = color;
             }
         }

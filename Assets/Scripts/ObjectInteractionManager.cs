@@ -45,7 +45,7 @@ namespace GeospatialTesting
                     // Use the ID from the component to get the data
                     BimData data = BimDataManager.Instance.GetBimData(bimComponent.componentID);
 
-                    if (data != null)
+                    if (!string.IsNullOrEmpty(data.ComponentName)) // Correct check for struct
                     {
                         // Found data, display it
                         if (GeospatialUIManager.Instance != null)
