@@ -1,4 +1,6 @@
 using UnityEngine;
+using GeospatialTesting;
+using BTP.UI; // Add this if BimInfoUI is in the same namespace, or use the correct namespace
 
 namespace GeospatialTesting
 {
@@ -12,6 +14,9 @@ namespace GeospatialTesting
     {
         [Tooltip("The unique ID for this component. This must match the 'ComponentName' in the CSV file.")]
         public string componentID;
+
+
+        [SerializeField] private BimInfoUI bimInfoUI; // assign in inspector
 
         private void Awake()
         {
@@ -39,6 +44,14 @@ namespace GeospatialTesting
             }
         }
 
+        private void ShowInfo(string title, string details)
+        {
+            if (bimInfoUI != null)
+                bimInfoUI.Show(title, details);
+            else
+                Debug.LogWarning("BimInfoUI not assigned");
+        }
+
         /// <summary>
         /// Retrieves and displays the BIM information for this component.
         /// </summary>
@@ -58,13 +71,16 @@ namespace GeospatialTesting
 
             BimData data = BimDataManager.Instance.GetBimData(componentID);
 
-            if (data != null)
+            if (!string.IsNullOrEmpty(data.ComponentName)) // Correct check for struct
             {
-                Debug.Log($"BIM Information for {{gameObject.name}} (ID: {{componentID}}):\n{{data.ToString()}}", this);
+                Debug.Log($"BIM Information for {gameObject.name} (ID: {componentID}):\n{data.ToString()}", this);
+                // Optionally display this in a UI, e.g., using BimInfoUI.Instance.ShowInfo(componentID);
+                BimInfoUI.Instance?.ShowInfo(componentID); // Call the UI to display info
             }
             else
             {
-                Debug.LogWarning($"BimComponent: No BIM data found for ID: {{componentID}} in the CSV.", this);
+                Debug.LogWarning($"BimComponent: No BIM data found for ID: {componentID} in the CSV.", this);
+                BimInfoUI.Instance?.HideInfo(); // Hide info panel if no data
             }
         }
 
