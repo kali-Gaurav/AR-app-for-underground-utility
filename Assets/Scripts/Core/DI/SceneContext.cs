@@ -80,19 +80,34 @@ namespace GeospatialTesting.Core.DI
 
 
             var alignController = FindFirstObjectByType<AlignController>();
+            if (alignController == null)
+            {
+                Debug.LogError("SceneContext: AlignController not found in scene. Critical component missing.");
+                return;
+            }
+            
             // Use parameterless wrapper ctor; initialize wrapper if ARAnchorManager is required by ARAnchorManagerWrapper
             var anchorWrapper = new ARAnchorManagerWrapper();
             alignController.Construct(anchorWrapper, arSessionOrigin, arInputManager, arEarthManager, configService, gnssManagerInstance, flx100DeviceInstance);
             _container.Register<IAlignController>(alignController);
 
             var geospatialManager = FindFirstObjectByType<GeospatialTestManager>();
-            geospatialManager._alignController = alignController;
-            _container.Register<IGeospatialManager>(geospatialManager);
+            if (geospatialManager != null)
+            {
+                geospatialManager._alignController = alignController;
+                _container.Register<IGeospatialManager>(geospatialManager);
+                Debug.Log("Registered GeospatialTestManager as IGeospatialManager.");
+            }
+            else
+            {
+                Debug.LogWarning("SceneContext: GeospatialTestManager not found in scene. Geospatial features may be unavailable.");
+            }
 
             var liveRealigner = FindFirstObjectByType<LiveRealigner>();
             if(liveRealigner != null)
             {
                 liveRealigner.GeospatialManager = geospatialManager;
+                Debug.Log("Registered LiveRealigner.");
             }
 
             DontDestroyOnLoad(gameObject);

@@ -18,15 +18,48 @@ namespace GeospatialTesting.Configuration
 
         private void LoadSettings()
         {
-            string filePath = Path.Combine(Application.streamingAssetsPath, _configFileName);
-            if (File.Exists(filePath))
+            try
             {
-                string dataAsJson = File.ReadAllText(filePath);
-                _settings = JsonUtility.FromJson<ProjectSettings>(dataAsJson);
+                string filePath = Path.Combine(Application.streamingAssetsPath, _configFileName);
+                
+                // Try StreamingAssets first
+                if (File.Exists(filePath))
+                {
+                    string dataAsJson = File.ReadAllText(filePath);
+                    if (!string.IsNullOrWhiteSpace(dataAsJson))
+                    {
+                        _settings = JsonUtility.FromJson<ProjectSettings>(dataAsJson);
+                        if (_settings != null)
+                        {
+                            Debug.Log($"Configuration loaded from {filePath}");
+                            return;
+                        }
+                    }
+                }
+                
+                // Fallback: Try persistent data path
+                string persistentPath = Path.Combine(Application.persistentDataPath, _configFileName);
+                if (File.Exists(persistentPath))
+                {
+                    string dataAsJson = File.ReadAllText(persistentPath);
+                    if (!string.IsNullOrWhiteSpace(dataAsJson))
+                    {
+                        _settings = JsonUtility.FromJson<ProjectSettings>(dataAsJson);
+                        if (_settings != null)
+                        {
+                            Debug.Log($"Configuration loaded from {persistentPath}");
+                            return;
+                        }
+                    }
+                }
+                
+                // Create default settings if nothing found
+                Debug.LogWarning($"Configuration file not found at {filePath} or {persistentPath}. Using default settings.");
+                _settings = new ProjectSettings();
             }
-            else
+            catch (Exception e)
             {
-                Debug.LogWarning($"Configuration file not found at {filePath}. Using default settings.");
+                Debug.LogError($"Error loading configuration: {e.Message}. Using default settings.");
                 _settings = new ProjectSettings();
             }
         }

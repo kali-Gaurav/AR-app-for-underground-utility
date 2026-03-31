@@ -5,6 +5,9 @@ using System.IO;
 using System.Linq;
 using BTP.Data;
 using GeospatialTesting;
+using GeospatialTesting.Core.DI;
+using GeospatialTesting.Core.Interfaces;
+using GeospatialTesting.Configuration;
 
 namespace BTP.Managers
 {
@@ -21,7 +24,7 @@ namespace BTP.Managers
 
         [Header("RANSAC Parameters")]
         [Tooltip("Number of iterations for the RANSAC algorithm.")]
-        public int ransacIterations = 50;
+        public int ransacIterations = 500; // Increased default for robustness in field conditions
         [Tooltip("The maximum distance for a point to be considered an inlier.")]
         public float ransacDistanceThreshold = 0.5f; // Half a meter
         
@@ -77,9 +80,30 @@ namespace BTP.Managers
         {
             if (CurrentState == AlignmentState.Aligned) return "Already aligned. Reset to capture new points.";
 
-            if (!_hasNewData || !_lastReceivedData.IsValid || _lastReceivedData.Status != "RTK Fixed")
+            if (!_hasNewData || !_lastReceivedData.IsValid)
             {
-                return $"No valid 'RTK Fixed' data! Status: {(_lastReceivedData.IsValid ? _lastReceivedData.Status : "N/A")}";
+                return $"No recent GNSS data available.";
+            }
+
+            // Basic status check
+            if (!_lastReceivedData.Status.Equals("RTK Fixed", System.StringComparison.OrdinalIgnoreCase))
+            {
+                return $"GNSS status not RTK Fixed: {_lastReceivedData.Status}";
+            }
+
+            // Validate against configured accuracy thresholds if available
+            var configService = ServiceLocator.Resolve<IConfigurationService>();
+            if (configService != null)
+            {
+                var settings = configService.Settings;
+                if (_lastReceivedData.HorizontalAccuracy > 0 && _lastReceivedData.HorizontalAccuracy > settings.gnssHorizontalAccuracyThreshold)
+                {
+                    return $"Horizontal accuracy too large: {_lastReceivedData.HorizontalAccuracy:F2}m (threshold {settings.gnssHorizontalAccuracyThreshold}m)";
+                }
+                if (_lastReceivedData.VerticalAccuracy > 0 && _lastReceivedData.VerticalAccuracy > settings.gnssVerticalAccuracyThreshold)
+                {
+                    return $"Vertical accuracy too large: {_lastReceivedData.VerticalAccuracy:F2}m (threshold {settings.gnssVerticalAccuracyThreshold}m)";
+                }
             }
 
             // Check if the survey point name is valid
@@ -119,40 +143,60 @@ namespace BTP.Managers
                 return;
             }
 
-            // Create matched lists of digital and real points
-            List<Vector3> digitalPoints = new List<Vector3>();
-            foreach (string pointName in _capturedPointNames)
+            try
             {
-                digitalPoints.Add(surveyConfig.SurveyPoints.First(p => p.PointName == pointName).DigitalPoint);
-            }
-            
-            // --- Core Alignment Math ---
-            Matrix4x4 transformationMatrix;
-            
-            // Use RANSAC to get the best fit
-            transformationMatrix = Ransac.FindBestTransform(
-                digitalPoints, 
-                _capturedRealPoints, 
-                ransacIterations, 
-                ransacDistanceThreshold,
-                out List<Vector3> inliers
-            );
+                // Create matched lists of digital and real points
+                List<Vector3> digitalPoints = new List<Vector3>();
+                foreach (string pointName in _capturedPointNames)
+                {
+                    var surveyPoint = surveyConfig.SurveyPoints.FirstOrDefault(p => p.PointName == pointName);
+                    if (surveyPoint == null)
+                    {
+                        Debug.LogError($"Survey point '{pointName}' not found in configuration");
+                        return;
+                    }
+                    digitalPoints.Add(surveyPoint.DigitalPoint);
+                }
+                
+                // --- Core Alignment Math ---
+                Matrix4x4 transformationMatrix;
+                
+                // Use RANSAC to get the best fit
+                transformationMatrix = Ransac.FindBestTransform(
+                    digitalPoints, 
+                    _capturedRealPoints, 
+                    ransacIterations, 
+                    ransacDistanceThreshold,
+                    out List<Vector3> inliers
+                );
 
-            if (transformationMatrix == Matrix4x4.identity)
+                if (transformationMatrix == Matrix4x4.identity)
+                {
+                    Debug.LogError("Alignment failed: RANSAC could not find a valid transformation.");
+                    return;
+                }
+
+                // Apply this transformation to our model's parent GameObject
+                Vector3 position = transformationMatrix.GetColumn(3);
+                Quaternion rotation = transformationMatrix.rotation;
+
+                if (modelToAlign != null)
+                {
+                    modelToAlign.transform.position = position;
+                    modelToAlign.transform.rotation = rotation;
+                    
+                    CurrentState = AlignmentState.Aligned;
+                    Debug.Log($"[AlignmentManager] Model aligned with {inliers.Count}/{_capturedRealPoints.Count} inliers!");
+                }
+                else
+                {
+                    Debug.LogError("Model to align is not assigned!");
+                }
+            }
+            catch (Exception e)
             {
-                Debug.LogError("Alignment failed: RANSAC could not find a valid transformation.");
-                return;
+                Debug.LogError($"Error during alignment: {e.Message}\n{e.StackTrace}");
             }
-
-            // Apply this transformation to our model's parent GameObject
-            Vector3 position = transformationMatrix.GetColumn(3);
-            Quaternion rotation = transformationMatrix.rotation;
-
-            modelToAlign.transform.position = position;
-            modelToAlign.transform.rotation = rotation;
-            
-            CurrentState = AlignmentState.Aligned;
-            Debug.Log($"[AlignmentManager] Model aligned with {inliers.Count}/{_capturedRealPoints.Count} inliers!");
         }
 
         /// <summary>

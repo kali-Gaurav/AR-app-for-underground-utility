@@ -22,13 +22,24 @@ namespace BTP.UI
 
         void Update()
         {
-            if (flx100Manager != null && statusText != null)
+            if (flx100Manager == null || statusText == null)
+            {
+                return;
+            }
+
+            try
             {
                 // This is a simplified representation of the connection status.
                 // In a real implementation, the FLX100Manager would expose a more detailed status.
-                bool isConnected = flx100Manager.IsConnected; // Changed IsDeviceConnected() to IsConnected property
+                bool isConnected = flx100Manager.IsConnected;
                 statusText.text = "FLX100 Status: " + (isConnected ? "Connected" : "Disconnected");
                 statusText.color = isConnected ? Color.green : Color.red;
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"Error updating connection status: {e.Message}");
+                statusText.text = "FLX100 Status: Error";
+                statusText.color = Color.yellow;
             }
         }
     }

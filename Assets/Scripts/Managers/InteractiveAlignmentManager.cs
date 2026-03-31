@@ -38,6 +38,12 @@ namespace GeospatialTesting.Managers
 
         private void Update()
         {
+            // Safety check - disable if critical components are null
+            if (_alignController == null || _earthManager == null || _uiManager == null)
+            {
+                return;
+            }
+            
             // Handle model point selection when in the correct state
             if (CurrentState == AlignmentState.SelectingModelPoints)
             {
@@ -50,28 +56,40 @@ namespace GeospatialTesting.Managers
                 if (_earthManager.EarthTrackingState == TrackingState.Tracking) // Use ARCore's tracking state
                 {
                     var geospatialPose = _earthManager.CameraGeospatialPose;
-                    _uiManager.UpdateRealtimeCoordinates(geospatialPose.Latitude, geospatialPose.Longitude, geospatialPose.Altitude);
-                    _uiManager.UpdateRealtimeAccuracy(geospatialPose.HorizontalAccuracy, geospatialPose.VerticalAccuracy);
+                    if (_uiManager != null)
+                    {
+                        _uiManager.UpdateRealtimeCoordinates(geospatialPose.Latitude, geospatialPose.Longitude, geospatialPose.Altitude);
+                        _uiManager.UpdateRealtimeAccuracy(geospatialPose.HorizontalAccuracy, geospatialPose.VerticalAccuracy);
+                    }
                 }
                 else if (Input.location.status == LocationServiceStatus.Running) // Fallback to raw GNSS if Earth tracking is not active
                 {
                     var loc = Input.location.lastData;
-                    _uiManager.UpdateRealtimeCoordinates(loc.latitude, loc.longitude, loc.altitude);
-                    // Input.location.lastData does not provide accuracy, use placeholder or don't update
-                    _uiManager.UpdateRealtimeAccuracy(-1.0, -1.0); // -1.0 to indicate unknown accuracy
+                    if (_uiManager != null)
+                    {
+                        _uiManager.UpdateRealtimeCoordinates(loc.latitude, loc.longitude, loc.altitude);
+                        // Input.location.lastData does not provide accuracy, use placeholder or don't update
+                        _uiManager.UpdateRealtimeAccuracy(-1.0, -1.0); // -1.0 to indicate unknown accuracy
+                    }
                 }
                 else
                 {
                     // Clear UI if no tracking/location is available
-                    _uiManager.UpdateRealtimeCoordinates(0, 0, 0);
-                    _uiManager.UpdateRealtimeAccuracy(0, 0);
+                    if (_uiManager != null)
+                    {
+                        _uiManager.UpdateRealtimeCoordinates(0, 0, 0);
+                        _uiManager.UpdateRealtimeAccuracy(0, 0);
+                    }
                 }
             }
             else
             {
                 // Clear UI if not in awaiting capture state
-                _uiManager.UpdateRealtimeCoordinates(0, 0, 0);
-                _uiManager.UpdateRealtimeAccuracy(0, 0);
+                if (_uiManager != null)
+                {
+                    _uiManager.UpdateRealtimeCoordinates(0, 0, 0);
+                    _uiManager.UpdateRealtimeAccuracy(0, 0);
+                }
             }
         }
 

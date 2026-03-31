@@ -267,7 +267,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   arRaycastManager: {fileID: 714436192}
   arPlaneManager: {fileID: 714436188}
-  arLocalAnchorManager: {fileID: 403191382}
+  arLocalAnchorManager: {fileID: 0}
   arEarthManager: {fileID: 714436193}
   arGeospatialAnchorManager: {fileID: 714436191}
   arCamera: {fileID: 2078268852}
@@ -286,7 +286,9 @@ MonoBehaviour:
   modelSelectionDropdown: {fileID: 1083467081}
   infoText: {fileID: 231692092}
   joystickControls: {fileID: 864996949}
-  scaleSlider: {fileID: 0}
+  scaleSlider: {fileID: 1051390480}
+  confirmationDialog: {fileID: 0}
+  _alignController: {fileID: 27381035}
 --- !u!114 &27381030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -367,16 +369,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 261a06966e529d2419bd48725dee6abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anchorManagerProvider: {fileID: 403191380}
-  modelToAlign: {fileID: 6991338590649793678, guid: 04b9f392d7d902e418be52422428ec6a, type: 3}
-  utmZone: 43
-  surveyDataFileName: survey_points.csv
   latitudeOffset: 0
   longitudeOffset: 0
   altitudeOffset: 0
-  enableIterativeRefinement: 1
-  refinementIterations: 10
-  refinementErrorThreshold: 0.5
   modelSurveyPoints:
   - {fileID: 0}
   - {fileID: 0}
@@ -386,14 +381,20 @@ MonoBehaviour:
     latitude: 0
     longitude: 0
     altitude: 0
+    horizontalAccuracy: 0
+    verticalAccuracy: 0
   - name: SurveyPoint02
     latitude: 0
     longitude: 0
     altitude: 0
+    horizontalAccuracy: 0
+    verticalAccuracy: 0
   - name: SurveyPoint03
     latitude: 0
     longitude: 0
     altitude: 0
+    horizontalAccuracy: 0
+    verticalAccuracy: 0
   anchorMarkerPrefab: {fileID: 189413763999085297, guid: 752c11afccb0ca644a21028eab63ab03, type: 3}
   defaultMarkerSize: 0.4
   alignmentLogText: {fileID: 661302388}
@@ -422,6 +423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 056b372eae2c5a648ae9decc2fbb3737, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  projectSettings: {fileID: 0}
 --- !u!114 &27381040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -525,7 +527,6 @@ MonoBehaviour:
   alignController: {fileID: 27381035}
   modelToRealign: {fileID: 6991338590649793678, guid: 04b9f392d7d902e418be52422428ec6a, type: 3}
   xrOrigin: {fileID: 714436190}
-  geospatialTestManager: {fileID: 27381028}
   positionThreshold: 0.1
   headingThreshold: 1
 --- !u!114 &27381049
@@ -547,6 +548,8 @@ MonoBehaviour:
   warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   processingColor: {r: 1, g: 1, b: 1, a: 1}
   objectInfoText: {fileID: 231692092}
+  coordinatesText: {fileID: 661302388}
+  accuracyText: {fileID: 231692092}
   statusMessageDuration: 5
 --- !u!1 &84230710
 GameObject:
@@ -1016,72 +1019,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 283192683}
   m_CullTransparentMesh: 1
---- !u!1 &403191380
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 403191384}
-  - component: {fileID: 403191383}
-  - component: {fileID: 403191382}
-  m_Layer: 0
-  m_Name: AnchorProvider
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &403191382
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 403191380}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 728ad7fae8e460a4ba41265c7308d757, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <trackablesChanged>k__BackingField:
-    m_PersistentCalls:
-      m_Calls: []
-  m_AnchorPrefab: {fileID: 189413763999085297, guid: 752c11afccb0ca644a21028eab63ab03, type: 3}
---- !u!114 &403191383
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 403191380}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0cb9aa70a22847b5925ee5f067c10a9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Camera: {fileID: 2078268852}
-  m_OriginBaseGameObject: {fileID: 403191380}
-  m_CameraFloorOffsetObject: {fileID: 1712328562}
-  m_RequestedTrackingOriginMode: 1
-  m_CameraYOffset: 1.1176
---- !u!4 &403191384
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 403191380}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &409619323
 GameObject:
   m_ObjectHideFlags: 0
@@ -3564,79 +3501,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1508401504}
   m_CullTransparentMesh: 1
---- !u!1 &1532844153
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1532844156}
-  - component: {fileID: 1532844155}
-  - component: {fileID: 1532844154}
-  m_Layer: 0
-  m_Name: AppManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1532844154
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1532844153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 056b372eae2c5a648ae9decc2fbb3737, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1532844155
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1532844153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a2e4a0a2af718f4e8adf8b764445677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  arRaycastManager: {fileID: 0}
-  arPlaneManager: {fileID: 0}
-  arLocalAnchorManager: {fileID: 0}
-  arEarthManager: {fileID: 0}
-  arGeospatialAnchorManager: {fileID: 0}
-  arCamera: {fileID: 0}
-  availableModels: []
-  groundPlaneModelDropper: {fileID: 0}
-  alignButton: {fileID: 0}
-  backButton: {fileID: 0}
-  resetButton: {fileID: 0}
-  dropButton: {fileID: 0}
-  modelSelectionDropdown: {fileID: 0}
-  infoText: {fileID: 0}
-  joystickControls: {fileID: 0}
-  scaleSlider: {fileID: 0}
---- !u!4 &1532844156
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1532844153}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1565819566
 GameObject:
   m_ObjectHideFlags: 0
@@ -5460,5 +5324,3 @@ SceneRoots:
   - {fileID: 854905694}
   - {fileID: 612057250}
   - {fileID: 27381025}
-  - {fileID: 403191384}
-  - {fileID: 1532844156}
